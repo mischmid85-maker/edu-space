@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room de Noël</title>
+<meta name="claude:search" content="Un escape room de Noël en français très simple pour débutants. Les élèves résolvent cinq énigmes (mots, chiffres, lutins, message codé, chemin du traîneau) en 40 minutes, avec deux indices par énigme. Ambiance atelier du Père Noël, vert sapin, rouge et or, neige qui tombe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, playful, clear for 12-year-old beginners
+   IDEA: a night in Santa's workshop; each riddle is a padlocked gift tag
+   PICTURE: the working puzzle itself, on a paper tag under a row of 5 padlocks
+   COLOUR and TYPE: pine green night, cranberry red, gold; Fredoka + Nunito
+   LAYOUT: sticky top bar (timer + locks), one centred card per riddle */
+:root{color-scheme:dark;--bg:#0f3324;--bg2:#174a34;--paper:#fffdf8;--ink:#1d2420;--soft:#5b6660;--red:#c8102e;--gold:#f2b632;--goldS:#fff2cc;--ok:#1f8a4c;--line:#e3ddd0}
+*{box-sizing:border-box;min-width:0}
+html{background:#0f3324}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:#fff;font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px);background:rgba(10,36,25,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--red)}
+.brand{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px}
+.locks{display:flex;gap:6px}
+.lk{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:20px;border:2px solid transparent}
+.lk.cur{border-color:var(--gold)}
+.lk.done{background:var(--ok)}
+.clock{font-family:Fredoka,sans-serif;font-size:24px;font-weight:700;white-space:nowrap;background:var(--red);padding:4px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+.clock.over{background:#7a0a1c}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">🎄 L'atelier du Père Noël</div>
+  <div class="locks" id="locks" aria-label="Progression"></div>
+  <div class="clock" id="clock" title="Temps">40:00</div>
+</header>
+
+<style>
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,12px) 60px}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(18px,3.5vw,36px);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--bg2)}
+.kicker{color:var(--red);font-weight:800;font-size:15px;margin-bottom:4px}
+.card h2{font-size:clamp(28px,4.5vw,40px);color:#123d2b}
+.task{font-size:18px;background:#f4f8f2;border-left:5px solid var(--ok);padding:12px 16px;border-radius:0 12px 12px 0;margin:10px 0 22px}
+.task p{margin:.2em 0}
+.btn{border:0;border-radius:14px;padding:12px 22px;min-height:48px;font-weight:800;font-size:18px;background:var(--red);color:#fff;box-shadow:0 4px 0 #8a0b20}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a0b20}
+.btn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 #a87a10}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.intro p{font-size:19px;margin:.4em 0}
+.intro .big{font-size:64px;text-align:center;margin:0}
+.field{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.field input{flex:1 1 220px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:18px;min-height:48px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:16px 0}
+.rules div{background:#f4f1e8;border-radius:14px;padding:10px 14px;font-weight:700}
+</style>
+<main>
+
+<!-- INTRO -->
+<section id="s-intro" class="card intro">
+  <p class="big">🎅🔒🎁</p>
+  <h2 style="text-align:center">Escape Room de Noël</h2>
+  <p><b>Oh non !</b> 😱 C'est le 24 décembre. Tu es dans l'atelier du Père Noël.</p>
+  <p>La porte est fermée 🔒. Les cadeaux ne sont pas prêts !</p>
+  <p>Le Père Noël a besoin d'aide. Il y a <b>5 énigmes</b>. Chaque énigme a un <b>code</b>.</p>
+  <p>Trouve les 5 codes et ouvre la porte !</p>
+  <div class="rules">
+    <div>⏱️ Tu as 40 minutes.</div>
+    <div>💡 Indice 1 : après 5 minutes.</div>
+    <div>💡 Indice 2 : après 10 minutes.</div>
+  </div>
+  <div class="field">
+    <input id="team" maxlength="40" placeholder="Le nom de ton équipe" aria-label="Le nom de ton équipe">
+    <button class="btn" id="start">C'est parti ! 🚀</button>
+  </div>
+</section>
+
+<style>
+.puzzle{margin:4px 0 8px}
+.lock{margin-top:24px;background:#123d2b;color:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lock label{font-weight:800;font-family:Fredoka,sans-serif;font-size:20px}
+.lock input.ans{flex:1 1 180px;padding:10px 14px;border-radius:12px;border:0;font-size:20px;min-height:48px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.msg{min-height:1.6em;font-weight:800;margin-top:10px}
+.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.tip{border:2px dashed #d8cfb8;border-radius:16px;padding:12px 14px;background:#fffaf0}
+.tip button{width:100%;border:0;border-radius:12px;min-height:46px;font-weight:800;background:var(--goldS);color:#5a4100}
+.tip button:not(:disabled){background:var(--gold);color:#3b2a00}
+.tip button:disabled{cursor:not-allowed}
+.tip .txt{margin-top:10px;font-size:17px}
+.solved{margin-top:20px;background:#e7f6ec;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-weight:800;color:var(--ok);font-size:20px}
+</style>
+<section id="s-game" class="card hidden">
+  <div class="kicker" id="kick">Énigme 1 / 5</div>
+  <h2 id="ptitle"></h2>
+  <div class="task" id="ptask"></div>
+  <div class="puzzle" id="parea"></div>
+  <form class="lock" id="lockform" autocomplete="off">
+    <label for="ans">🔒 Le code :</label>
+    <input class="ans" id="ans" autocomplete="off" spellcheck="false">
+    <button class="btn gold" type="submit">Ouvrir</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="solved hidden" id="solved"><span>✅ Bravo ! Le cadenas est ouvert !</span><button class="btn" id="next">Énigme suivante ➜</button></div>
+  <div class="tips" id="tips"></div>
+</section>
+
+<style>
+.words{display:grid;gap:12px}
+.wrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrow .pic{font-size:40px;width:56px;text-align:center}
+.wrow .art{font-weight:800;color:var(--soft);width:2.2em}
+.boxes{display:flex;gap:5px;flex-wrap:wrap}
+.boxes input{width:42px;height:48px;text-align:center;font-size:22px;font-weight:800;text-transform:uppercase;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0}
+.boxes input.key{background:var(--goldS);border-color:var(--gold)}
+.wrow.ok .boxes input{border-color:var(--ok);background:#e7f6ec;color:var(--ok)}
+.wrow.ok .boxes input.key{background:var(--gold);color:#3b2a00}
+.wrow .tick{font-size:24px}
+@media(max-width:480px){.boxes input{width:36px;height:44px;font-size:19px}.wrow .pic{font-size:32px;width:42px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.ccard{border-radius:16px;padding:14px;color:#fff;font-weight:700;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.ccard .e{font-size:34px;display:block}
+.c-r{background:#c8102e}.c-g{background:#1f8a4c}.c-b{background:#1f5fbf}.c-y{background:#f2c230;color:#2b2200}
+.digits{display:flex;gap:10px;flex-wrap:wrap}
+.digits div{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800}
+.digits input{width:56px;height:60px;text-align:center;font-size:28px;font-weight:800;border-radius:12px;border:0}
+</style>
+
+<style>
+.elves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.elf{background:#eef4ea;border:3px solid transparent;border-radius:16px;padding:6px 4px 10px;text-align:center;font-weight:800;font-size:18px;color:var(--ink)}
+.elf:hover:not(:disabled){border-color:var(--gold)}
+.elf svg{width:100%;height:150px;display:block}
+.elf.no{opacity:.45}
+.clues{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.clues li{background:#fff4d6;border-radius:12px;padding:8px 14px;font-weight:800;font-size:18px}
+.clues li::before{content:"🔎 "}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-bottom:18px}
+.keygrid div{background:#f4f1e8;border-radius:10px;padding:6px;text-align:center;font-weight:800;font-size:20px;white-space:nowrap}
+.code{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.cword{display:flex;gap:4px}
+.cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cl span{font-size:30px;line-height:1}
+.cl input{width:38px;height:42px;text-align:center;font-size:20px;font-weight:800;text-transform:uppercase;border:2px solid var(--line);border-radius:8px;padding:0}
+.qmark{font-size:34px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:460px;margin:0 auto 16px;background:#dfeaf2;padding:8px;border-radius:16px}
+.cell{aspect-ratio:1;border:0;border-radius:10px;background:#fff;font-family:Fredoka,sans-serif;font-size:clamp(18px,4vw,26px);font-weight:700;color:#123d2b;display:grid;place-items:center}
+.cell.mark{background:var(--gold);color:#3b2a00}
+.cell.start{background:var(--red);font-size:clamp(20px,4.5vw,30px)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.steps li{counter-increment:s;background:#f4f1e8;border-radius:12px;padding:8px 14px;font-weight:800;font-size:18px}
+.steps li::before{content:counter(s) ". ";color:var(--red)}
+</style>
+
+<!-- END -->
+<style>
+.end{text-align:center}
+.end .big{font-size:72px;margin:0}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0}
+.stats div{background:#f4f1e8;border-radius:16px;padding:12px 20px;font-weight:800;font-size:20px}
+.stats b{display:block;font-family:Fredoka,sans-serif;font-size:34px;color:var(--red)}
+.foot{text-align:center;margin-top:26px;font-size:14px;color:#cfe3d6}
+.foot button{background:none;border:1px solid #7fa995;color:#cfe3d6;border-radius:999px;padding:8px 16px;min-height:40px}
+</style>
+<section id="s-end" class="card end hidden">
+  <p class="big">🎉🚪🎁</p>
+  <h2>Bravo ! La porte est ouverte !</h2>
+  <p style="font-size:20px" id="endtxt">Les cadeaux sont prêts. Le Père Noël dit : « Merci ! »</p>
+  <div class="stats">
+    <div><b id="st-time">--:--</b>Temps</div>
+    <div><b id="st-tips">0</b>Indices</div>
+  </div>
+  <p style="font-size:30px;font-family:Fredoka,sans-serif;color:#123d2b">🎄 Joyeux Noël ! 🎄</p>
+</section>
+
+<div class="foot"><button id="reset">↺ Recommencer</button></div>
+</main>
+
+<script>
+{
+const KEY='escapeNoel_v1', TOTAL=40*60*1000, T1=5*60*1000, T2=10*60*1000;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const h=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
+const $=id=>document.getElementById(id);
+const fmt=ms=>{const t=Math.floor(Math.abs(ms)/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+
+/* ---------- Elf drawing ---------- */
+const HAT={rouge:'#d62828',vert:'#2a9d47',bleu:'#1f6fd1'};
+function elf(e){
+  const s=e.tall?1:0.72;
+  return `<svg viewBox="0 0 100 160" aria-hidden="true"><ellipse cx="50" cy="152" rx="30" ry="5" fill="#000" opacity=".12"/>
+  <g transform="translate(50,152) scale(${s}) translate(-50,-152)">
+  <rect x="40" y="124" width="8" height="24" fill="#2b5d3a"/><rect x="52" y="124" width="8" height="24" fill="#2b5d3a"/>
+  <ellipse cx="42" cy="149" rx="8" ry="4" fill="#5a3216"/><ellipse cx="58" cy="149" rx="8" ry="4" fill="#5a3216"/>
+  <polygon points="34,128 66,128 59,88 41,88" fill="#8d5a3b"/>
+  <rect x="36" y="112" width="28" height="5" fill="#222"/><rect x="47" y="111" width="6" height="7" fill="#f2b632"/>
+  <line x1="41" y1="94" x2="30" y2="114" stroke="#8d5a3b" stroke-width="7" stroke-linecap="round"/>
+  <line x1="59" y1="94" x2="70" y2="114" stroke="#8d5a3b" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="30" cy="115" r="4" fill="#f5c9a0"/><circle cx="70" cy="115" r="4" fill="#f5c9a0"/>
+  <polygon points="36,70 26,60 37,78" fill="#f0b98c"/><polygon points="64,70 74,60 63,78" fill="#f0b98c"/>
+  <circle cx="50" cy="73" r="16" fill="#f5c9a0"/>
+  <circle cx="44" cy="72" r="2" fill="#222"/><circle cx="56" cy="72" r="2" fill="#222"/>
+  <path d="M44 80 Q50 85 56 80" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="41" cy="78" r="2.5" fill="#f19c9c" opacity=".7"/><circle cx="59" cy="78" r="2.5" fill="#f19c9c" opacity=".7"/>
+  ${e.glasses?'<circle cx="44" cy="72" r="5.5" fill="none" stroke="#222" stroke-width="2"/><circle cx="56" cy="72" r="5.5" fill="none" stroke="#222" stroke-width="2"/><line x1="49.5" y1="72" x2="50.5" y2="72" stroke="#222" stroke-width="2"/>':''}
+  <polygon points="33,62 67,62 55,22" fill="${HAT[e.hat]}"/>
+  <rect x="31" y="57" width="38" height="8" rx="4" fill="#fff"/><circle cx="55" cy="20" r="6" fill="#fff"/>
+  ${e.scarf?'<rect x="37" y="86" width="26" height="8" rx="4" fill="#8e44ad"/><rect x="54" y="90" width="7" height="20" rx="3" fill="#8e44ad"/>':''}
+  </g></svg>`;
+}
+
+/* ---------- Puzzles ---------- */
+const WORDS=[{e:'🔔',a:'la',w:'CLOCHE',k:1},{e:'🎁',a:'le',w:'CADEAU',k:5},{e:'⭐',a:"l'",w:'ETOILE',k:1},{e:'🕯️',a:'la',w:'BOUGIE',k:4},{e:'❄️',a:'la',w:'NEIGE',k:0}];
+const ELVES=[
+ {n:'Pif',tall:1,glasses:1,hat:'vert',scarf:0},{n:'Paf',tall:1,glasses:1,hat:'rouge',scarf:1},
+ {n:'Pouf',tall:1,glasses:0,hat:'bleu',scarf:0},{n:'Zip',tall:0,glasses:1,hat:'rouge',scarf:0},
+ {n:'Zap',tall:1,glasses:1,hat:'bleu',scarf:0},{n:'Zou',tall:0,glasses:0,hat:'vert',scarf:1}];
+const CIPH={A:'🎄',B:'🎁',C:'⭐',D:'🔔',E:'❄️',F:'🦌',G:'⛄',H:'🧦',I:'🍪',L:'🎅',M:'🕯️',N:'🧤',O:'🌙',P:'🍬',Q:'🎀',R:'🧣',S:'🏠',T:'🛷',U:'🥕',V:'🎶'};
+const KEYORDER='SNAQEHTLBORMUGVCIDPF';
+const MESSAGE=['DE','QUELLE','COULEUR','EST','LA','NEIGE'];
+const GRID=['MEASTR','BNOULP','CAFDIS','TVNIAO','RLEMUG','*OUHCE'];
+
+const P=[
+{title:'Les mots de Noël',lock:'🔒 Le code :',ans:['3llt4f','1brvn4s'],
+ task:`<p>Regarde les images. 👀 Écris les mots en français.</p><p>Les cases dorées ⭐ cachent le code.</p>`,
+ render(){return `<div class="words">${WORDS.map((o,i)=>`<div class="wrow" data-i="${i}"><span class="pic">${o.e}</span><span class="art">${o.a}</span><span class="boxes">${[...o.w].map((_,j)=>`<input maxlength="1" data-j="${j}" class="${j===o.k?'key':''}" aria-label="mot ${i+1}, lettre ${j+1}">`).join('')}</span><span class="tick"></span></div>`).join('')}</div>`},
+ tips:[`Les premières lettres :<br>🔔 C… · 🎁 C… · ⭐ É… · 🕯️ B… · ❄️ N…`,
+       `🔔 = la cloche · 🕯️ = la bougie.<br>Le code est un petit homme 🧝. Il aide le Père Noël.`]},
+{title:'Le coffre des chiffres',lock:'🧰 Le coffre :',ans:['yhtbyk'],digits:['bleu','jaune','vert','rouge'],
+ task:`<p>Le coffre 🧰 a un code à <b>4 chiffres</b>.</p><p>Lis les cartes. Regarde bien le coffre.</p>`,
+ render(){return `<div class="cards">
+ <div class="ccard c-r"><span class="e">🦌</span>Le Père Noël a huit rennes. Trois rennes dorment. Combien de rennes ne dorment pas ?</div>
+ <div class="ccard c-g"><span class="e">📅</span>Noël, c'est le vingt-cinq décembre. Aujourd'hui, c'est le dix-sept décembre. Encore combien de jours ?</div>
+ <div class="ccard c-b"><span class="e">🧤</span>Un lutin a deux mains. Combien de mains ont trois lutins ?</div>
+ <div class="ccard c-y"><span class="e">🎄</span>Le sapin a douze boules. Le chat 🐱 joue. Dix boules tombent. Combien de boules restent sur le sapin ?</div></div>`},
+ tips:[`Les couleurs : 🟥 rouge · 🟩 vert · 🟦 bleu · 🟨 jaune.<br>Le chiffre de la carte bleue va dans la case « bleu ».`,
+       `🟥 8 − 3 · 🟩 25 − 17 · 🟦 2 × 3 · 🟨 12 − 10<br>Écris les chiffres dans l'ordre du coffre.`]},
+{title:'Qui a la clé ?',click:true,ans:['376sjy'],
+ task:`<p>Un lutin a la clé 🔑 de l'atelier. Qui ?</p><p>Lis les indices. Clique sur le bon lutin.</p><p>⚠️ Attention : une erreur = 30 secondes d'attente !</p>`,
+ render(){return `<ul class="clues"><li>Il n'est pas petit.</li><li>Il a des lunettes.</li><li>Son bonnet n'est pas vert.</li><li>Il ne porte pas d'écharpe.</li></ul>
+ <div class="elves">${ELVES.map(e=>`<button class="elf" data-n="${e.n}">${elf(e)}${e.n}</button>`).join('')}</div>`},
+ tips:[`👓 = les lunettes · 🧣 = l'écharpe · le bonnet = sur la tête<br>petit ↔ grand · « ne … pas » = ❌`,
+       `Le bonnet du lutin est bleu 🟦.`]},
+{title:'Le message secret',lock:'🔒 Ta réponse :',ans:['3h56jr','kys59m'],
+ task:`<p>Le Père Noël a un message secret. 🔐</p><p>Utilise la clé. Lis le message. Réponds en français !</p>`,
+ render(){return `<div class="keygrid">${[...KEYORDER].map(l=>`<div>${CIPH[l]} = ${l}</div>`).join('')}</div>
+ <div class="code">${MESSAGE.map((w,i)=>`<div class="cword">${[...w].map((l,j)=>`<div class="cl"><span>${CIPH[l]}</span><input maxlength="1" aria-label="mot ${i+1}, lettre ${j+1}"></div>`).join('')}</div>`).join('')}<span class="qmark">?</span></div>`},
+ tips:[`Le message est une question ❓.<br>Le premier mot : 🔔❄️ = D E.`,
+       `La question : « DE QUELLE COULEUR EST LA … ? »<br>Le dernier mot commence par 🧤 ❄️. La réponse est une couleur.`]},
+{title:'Le chemin du traîneau',lock:'🔒 Le mot :',ans:['3numjp'],
+ task:`<p>Le traîneau 🛷 part de la case du Père Noël 🎅.</p><p>Suis le chemin. À chaque arrêt, note la lettre. Quel est le mot ?</p><p>Tu peux cliquer sur les cases.</p>`,
+ render(){return `<ol class="steps"><li>Va trois cases à droite.</li><li>Va deux cases en haut.</li><li>Va deux cases à gauche.</li><li>Va trois cases en haut.</li><li>Va quatre cases à droite.</li></ol>
+ <div class="grid">${GRID.map(r=>[...r].map(c=>c==='*'?`<div class="cell start" aria-label="Départ">🎅</div>`:`<button class="cell">${c}</button>`).join('')).join('')}</div>`},
+ tips:[`➡️ à droite · ⬅️ à gauche · ⬆️ en haut · ⬇️ en bas<br>Compte les cases : un, deux, trois… Clique sur les arrêts !`,
+       `Arrêt 1 : H · Arrêt 2 : I · Continue !`]}
+];
+
+/* ---------- State ---------- */
+let S;
+const fresh=()=>({started:0,start:0,cur:0,solved:[],pstart:{},tips:{},team:'',end:0,wait:0});
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Snow ---------- */
+const sn=$('snow');
+for(let i=0;i<36;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3?'•':'❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';sn.appendChild(f)}
+
+/* ---------- Render ---------- */
+function locks(){
+  $('locks').innerHTML=P.map((_,i)=>`<div class="lk ${S.solved.includes(i)?'done':''} ${S.started&&!S.end&&i===S.cur?'cur':''}" title="Énigme ${i+1}">${S.solved.includes(i)?'🔓':'🔒'}</div>`).join('');
+}
+function show(){
+  $('s-intro').classList.toggle('hidden',!!S.started);
+  $('s-game').classList.toggle('hidden',!S.started||!!S.end);
+  $('s-end').classList.toggle('hidden',!S.end);
+  locks();
+  if(S.end){
+    $('st-time').textContent=fmt(S.end-S.start);
+    $('st-tips').textContent=Object.values(S.tips).reduce((a,b)=>a+b.length,0);
+    $('endtxt').textContent=(S.team?'Équipe « '+S.team+' » : ':'')+'Les cadeaux sont prêts. Le Père Noël dit : « Merci ! »';
+    return;
+  }
+  if(!S.started)return;
+  const i=S.cur,p=P[i];
+  if(!S.pstart[i]){S.pstart[i]=Date.now();save()}
+  $('kick').textContent=`Énigme ${i+1} / ${P.length}`;
+  $('ptitle').textContent=p.title;
+  $('ptask').innerHTML=p.task;
+  $('parea').innerHTML=p.render();
+  $('msg').textContent='';$('msg').className='msg';
+  const done=S.solved.includes(i);
+  $('solved').classList.toggle('hidden',!done);
+  $('next').textContent=i===P.length-1?'Ouvrir la porte 🚪':'Énigme suivante ➜';
+  const lf=$('lockform');
+  lf.classList.toggle('hidden',!!p.click||done);
+  if(!p.click){
+    lf.querySelector('label').textContent=p.lock;
+    const ans=$('ans');
+    if(p.digits){
+      ans.classList.add('hidden');
+      let d=lf.querySelector('.digits');
+      if(!d){d=document.createElement('div');d.className='digits';lf.insertBefore(d,ans)}
+      d.innerHTML=p.digits.map(c=>`<div><input inputmode="numeric" maxlength="1" aria-label="${c}">${c}</div>`).join('');
+      bindBoxes(d.querySelectorAll('input'),/[0-9]/);
+    }else{
+      ans.classList.remove('hidden');ans.value='';
+      const d=lf.querySelector('.digits');if(d)d.remove();
+    }
+  }
+  wire(i);
+  tipsRender();
+}
+function bindBoxes(list,re){
+  const a=[...list];
+  a.forEach((inp,k)=>{
+    inp.addEventListener('input',()=>{inp.value=norm(inp.value).slice(-1);if(re&&!re.test(inp.value))inp.value='';if(inp.value&&a[k+1])a[k+1].focus();inp.dispatchEvent(new Event('boxchange',{bubbles:true}))});
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Backspace'&&!inp.value&&a[k-1]){a[k-1].focus()}});
+  });
+}
+function wire(i){
+  const area=$('parea');
+  if(i===0){
+    area.querySelectorAll('.wrow').forEach(row=>{
+      const w=WORDS[row.dataset.i],ins=row.querySelectorAll('input');
+      bindBoxes(ins,/[A-Z]/);
+      row.addEventListener('boxchange',()=>{
+        if([...ins].map(x=>x.value).join('')===w.w){row.classList.add('ok');row.querySelector('.tick').textContent='✅';ins.forEach(x=>x.readOnly=true);const n=row.nextElementSibling;if(n)n.querySelector('input').focus()}
+      });
+    });
+  }
+  if(i===3)bindBoxes(area.querySelectorAll('.cl input'),/[A-Z]/);
+  if(i===4)area.querySelectorAll('button.cell').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('mark')));
+  if(i===2)area.querySelectorAll('.elf').forEach(b=>b.addEventListener('click',()=>{
+    if(S.solved.includes(2))return;
+    if(Date.now()<S.wait)return;
+    if(P[2].ans.includes(h(norm(b.dataset.n))))return win();
+    b.classList.add('no');
+    S.wait=Date.now()+30000;save();
+    fail(`❌ Non, ce n'est pas ${b.dataset.n}. Relis les indices !`);
+  }));
+}
+function fail(t){const m=$('msg');m.textContent=t;m.className='msg bad';const c=$('s-game');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+function win(){
+  if(!S.solved.includes(S.cur))S.solved.push(S.cur);save();
+  $('msg').textContent='';$('solved').classList.remove('hidden');$('lockform').classList.add('hidden');
+  $('parea').querySelectorAll('.elf').forEach(b=>{b.disabled=true;if(P[2].ans.includes(h(norm(b.dataset.n))))b.style.borderColor='var(--ok)'});
+  locks();
+}
+$('lockform').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const p=P[S.cur];
+  const d=$('lockform').querySelector('.digits');
+  const v=norm(d?[...d.querySelectorAll('input')].map(x=>x.value).join(''):$('ans').value);
+  if(!v)return;
+  if(p.ans.includes(h(v)))win();else fail('❌ Ce n\'est pas le bon code. Essaie encore !');
+});
+$('next').addEventListener('click',()=>{
+  if(S.cur<P.length-1){S.cur++;save();show();window.scrollTo({top:0,behavior:'smooth'})}
+  else{S.end=Date.now();save();show()}
+});
+
+/* ---------- Tips ---------- */
+function tipsRender(){
+  const i=S.cur;
+  $('tips').innerHTML=[0,1].map(t=>`<div class="tip"><button data-t="${t}"></button><div class="txt ${(S.tips[i]||[]).includes(t)?'':'hidden'}">${P[i].tips[t]}</div></div>`).join('');
+  $('tips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const t=+b.dataset.t;S.tips[i]=S.tips[i]||[];
+    if(!S.tips[i].includes(t)){S.tips[i].push(t);save()}
+    b.nextElementSibling.classList.remove('hidden');tick();
+  }));
+  tick();
+}
+function tick(){
+  if(!S.started)return;
+  const now=Date.now();
+  const left=TOTAL-((S.end||now)-S.start);
+  const c=$('clock');c.textContent=(left<0?'+':'')+fmt(left);c.classList.toggle('over',left<0);
+  if(S.end)return;
+  const i=S.cur,el=now-(S.pstart[i]||now);
+  $('tips').querySelectorAll('button').forEach(b=>{
+    const t=+b.dataset.t,need=t?T2:T1,open=(S.tips[i]||[]).includes(t);
+    if(open){b.disabled=true;b.textContent=`💡 Indice ${t+1}`}
+    else if(el>=need){b.disabled=false;b.textContent=`💡 Voir l'indice ${t+1}`}
+    else{b.disabled=true;b.textContent=`🔒 Indice ${t+1} dans ${fmt(need-el)}`}
+  });
+  if(i===2&&!S.solved.includes(2)){
+    const w=S.wait-now,m=$('msg');
+    if(w>0){m.className='msg bad';m.textContent=`❌ Ce n'est pas le bon lutin. ⏳ Attends ${Math.ceil(w/1000)} secondes…`;$('parea').querySelectorAll('.elf').forEach(b=>b.disabled=true)}
+    else if(m.textContent.includes('⏳')){m.textContent='';$('parea').querySelectorAll('.elf').forEach(b=>b.disabled=false)}
+  }
+}
+setInterval(tick,1000);
+
+$('start').addEventListener('click',()=>{S=fresh();S.started=1;S.start=Date.now();S.team=$('team').value.trim();save();show()});
+let armed=0;
+$('reset').addEventListener('click',()=>{
+  if(!armed){armed=1;$('reset').textContent='Vraiment recommencer ? Clique encore.';setTimeout(()=>{armed=0;$('reset').textContent='↺ Recommencer'},4000);return}
+  armed=0;$('reset').textContent='↺ Recommencer';S=fresh();save();$('clock').textContent='40:00';$('clock').classList.remove('over');show();
+});
+
+show();tick();
+}
+</script>
+</body>
+</html>

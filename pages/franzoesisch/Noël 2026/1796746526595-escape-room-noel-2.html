@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room de Noël 2</title>
+<meta name="claude:search" content="Un deuxième escape room de Noël en français très simple pour débutants, avec des énigmes plus difficiles : calendrier de l'Avent, logique des cadeaux, lettre codée, rennes dans l'étable et devinettes. Cinq énigmes en 40 minutes, deux indices par énigme. Ambiance nuit de Noël, rouge baie, or et vert sapin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but a step more serious – a mission at night
+   IDEA: Santa's magic sleigh engine with five padlocks; each riddle is a paper tag
+   PICTURE: the working puzzle itself on a paper card
+   COLOUR and TYPE: deep cranberry night, gold, pine green; Fredoka + Nunito
+   LAYOUT: sticky top bar (timer + locks), one centred card per riddle */
+:root{color-scheme:dark;--bg:#3a0b16;--bg2:#5a1424;--paper:#fffdf8;--ink:#1d2420;--soft:#5b6660;--red:#c8102e;--green:#1f7a46;--gold:#f2b632;--goldS:#fff2cc;--ok:#1f8a4c;--line:#e3ddd0}
+*{box-sizing:border-box;min-width:0}
+html{background:#3a0b16}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:#fff;font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px);background:rgba(40,6,14,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--gold)}
+.brand{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px}
+.locks{display:flex;gap:6px}
+.lk{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:20px;border:2px solid transparent}
+.lk.cur{border-color:var(--gold)}
+.lk.done{background:var(--ok)}
+.clock{font-family:Fredoka,sans-serif;font-size:24px;font-weight:700;white-space:nowrap;background:var(--green);padding:4px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+.clock.over{background:var(--red)}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">🛷 Le traîneau magique</div>
+  <div class="locks" id="locks" aria-label="Progression"></div>
+  <div class="clock" id="clock" title="Temps">40:00</div>
+</header>
+
+<style>
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,12px) 60px}
+.card{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(18px,3.5vw,36px);box-shadow:0 18px 40px rgba(0,0,0,.4);position:relative}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--bg2)}
+.kicker{color:var(--red);font-weight:800;font-size:15px;margin-bottom:4px}
+.card h2{font-size:clamp(28px,4.5vw,40px);color:#5a1424}
+.task{font-size:18px;background:#fbf1ee;border-left:5px solid var(--red);padding:12px 16px;border-radius:0 12px 12px 0;margin:10px 0 22px}
+.task p{margin:.2em 0}
+.btn{border:0;border-radius:14px;padding:12px 22px;min-height:48px;font-weight:800;font-size:18px;background:var(--green);color:#fff;box-shadow:0 4px 0 #0f4a29}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0f4a29}
+.btn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 #a87a10}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.intro p{font-size:19px;margin:.4em 0}
+.intro .big{font-size:64px;text-align:center;margin:0}
+.field{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.field input{flex:1 1 220px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:18px;min-height:48px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:16px 0}
+.rules div{background:#f4f1e8;border-radius:14px;padding:10px 14px;font-weight:700}
+</style>
+<main>
+
+<section id="s-intro" class="card intro">
+  <p class="big">🌙🛷🎁</p>
+  <h2 style="text-align:center">Escape Room de Noël 2 : Le traîneau magique</h2>
+  <p>C'est la nuit de Noël. 🌙 Le Père Noël veut partir avec les cadeaux.</p>
+  <p><b>Mais attention !</b> Le traîneau ne vole pas. 😱</p>
+  <p>Le moteur magique a <b>5 cadenas</b> 🔒. Les énigmes sont <b>difficiles</b>. Travaille bien avec ton équipe !</p>
+  <p>Trouve les 5 codes. Le traîneau vole et les enfants ont leurs cadeaux !</p>
+  <div class="rules">
+    <div>⏱️ Tu as 40 minutes.</div>
+    <div>💡 Indice 1 : après 5 minutes.</div>
+    <div>💡 Indice 2 : après 10 minutes.</div>
+    <div>📝 Prends une feuille et un stylo !</div>
+  </div>
+  <div class="field">
+    <input id="team" maxlength="40" placeholder="Le nom de ton équipe" aria-label="Le nom de ton équipe">
+    <button class="btn" id="start">C'est parti ! 🚀</button>
+  </div>
+</section>
+
+<style>
+.puzzle{margin:4px 0 8px}
+.lock{margin-top:24px;background:#5a1424;color:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lock label{font-weight:800;font-family:Fredoka,sans-serif;font-size:20px}
+.lock input.ans{flex:1 1 180px;padding:10px 14px;border-radius:12px;border:0;font-size:20px;min-height:48px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.msg{min-height:1.6em;font-weight:800;margin-top:10px}
+.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.tip{border:2px dashed #d8cfb8;border-radius:16px;padding:12px 14px;background:#fffaf0}
+.tip button{width:100%;border:0;border-radius:12px;min-height:46px;font-weight:800;background:var(--goldS);color:#5a4100}
+.tip button:not(:disabled){background:var(--gold);color:#3b2a00}
+.tip button:disabled{cursor:not-allowed}
+.tip .txt{margin-top:10px;font-size:17px}
+.solved{margin-top:20px;background:#e7f6ec;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-weight:800;color:var(--ok);font-size:20px}
+</style>
+<section id="s-game" class="card hidden">
+  <div class="kicker" id="kick">Énigme 1 / 5</div>
+  <h2 id="ptitle"></h2>
+  <div class="task" id="ptask"></div>
+  <div class="puzzle" id="parea"></div>
+  <form class="lock" id="lockform" autocomplete="off">
+    <label for="ans" id="lklabel">🔒 Le code :</label>
+    <input class="ans" id="ans" autocomplete="off" spellcheck="false">
+    <button class="btn gold" type="submit" id="lkbtn">Ouvrir</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="solved hidden" id="solved"><span>✅ Bravo ! Le cadenas est ouvert !</span><button class="btn" id="next">Énigme suivante ➜</button></div>
+  <div class="tips" id="tips"></div>
+</section>
+
+<style>
+/* 1 calendar */
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:#1f7a46;padding:12px;border-radius:18px;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.12) 0 2px,transparent 3px);background-size:40px 40px}
+.door{aspect-ratio:1;border:0;border-radius:10px;background:#fffdf8;color:#5a1424;font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(18px,4vw,28px);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.door:nth-child(3n){background:#ffe9e9}.door:nth-child(4n){background:#fff4d6}
+.door.open{background:var(--gold);color:#3b2a00;font-size:clamp(22px,5vw,34px)}
+.door.open small{display:block;font-size:11px;font-family:Nunito,sans-serif;line-height:1}
+.info{font-weight:800;font-size:19px;background:#fff4d6;border-radius:12px;padding:10px 14px;margin:0 0 12px;text-align:center}
+.steps{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;counter-reset:s}
+.steps li{counter-increment:s;background:#f4f1e8;border-radius:12px;padding:8px 14px;font-weight:800;font-size:18px}
+.steps li::before{content:counter(s) ". ";color:var(--red)}
+@media(max-width:420px){.cal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 2 gifts */
+.clues{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;counter-reset:c}
+.clues li{counter-increment:c;background:#fff4d6;border-radius:12px;padding:8px 14px;font-weight:800;font-size:18px}
+.clues li::before{content:"🔎 " counter(c) ". "}
+.scroll{overflow-x:auto}
+table.lg{border-collapse:collapse;margin:0 auto 16px;font-weight:800}
+.lg th,.lg td{border:1px solid #d8cfb8;text-align:center;padding:0}
+.lg th{padding:6px 8px;background:#f4f1e8;font-size:15px;white-space:nowrap}
+.lg th.k{text-align:left}
+.lg td button{width:44px;height:44px;border:0;background:#fff;font-size:20px}
+.lg .sep{border-left:3px solid #5a1424}
+.pick{display:grid;gap:8px;margin-top:6px}
+.pick .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f4f1e8;border-radius:12px;padding:8px 12px}
+.pick b{width:4.2em;font-size:18px}
+.pick select{min-height:44px;border-radius:10px;border:2px solid var(--line);padding:4px 8px;font-size:16px;flex:1 1 130px;background:#fff;color:var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+/* 3 letter */
+.letter{background:#fffaf0 repeating-linear-gradient(transparent 0 34px,#e9dfc8 34px 35px);border:1px solid #e3d6b8;border-radius:6px;padding:18px 20px;font-family:Fredoka,sans-serif;font-size:clamp(20px,4vw,28px);letter-spacing:.12em;box-shadow:4px 6px 0 rgba(0,0,0,.08);transform:rotate(-.6deg);margin-bottom:16px}
+.letter .sig{text-align:right;margin-top:10px}
+.abc{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-bottom:16px}
+.abc span{width:28px;height:32px;display:grid;place-items:center;background:#f4f1e8;border-radius:6px;font-weight:800}
+.code{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.cword{display:flex;gap:3px}
+.cl{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cl span{font-family:Fredoka,sans-serif;font-size:22px;font-weight:700;color:#5a1424}
+.cl input{width:34px;height:40px;text-align:center;font-size:19px;font-weight:800;text-transform:uppercase;border:2px solid var(--line);border-radius:8px;padding:0}
+.qmark{font-size:30px;font-weight:800}
+</style>
+
+<style>
+/* 4 stable */
+.stable{background:#7a4a2a;border-radius:18px;padding:14px 10px 10px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 26px)}
+.roof{height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:26px solid #5a1424;margin:0 -10px 10px}
+.stalls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stall{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stall .num{color:#ffe;font-weight:800;font-size:14px}
+.rd{width:100%;border:3px solid transparent;border-radius:12px;background:#fff7e8;padding:8px 2px;font-weight:800;font-size:clamp(12px,2.6vw,16px);color:var(--ink)}
+.rd .e{font-size:clamp(28px,7vw,44px);display:block;line-height:1.1}
+.rd.sel{border-color:var(--gold);background:var(--goldS);transform:translateY(-4px)}
+.hint{font-size:15px;color:var(--soft);margin:8px 0 14px;text-align:center}
+/* 5 riddles */
+.rid{display:grid;gap:14px}
+.rrow{background:#f4f1e8;border-radius:14px;padding:12px 14px}
+.rrow p{margin:0 0 8px;font-weight:700;font-size:18px}
+.rrow .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rrow .art{font-weight:800;color:var(--soft)}
+.boxes{display:flex;gap:5px;flex-wrap:wrap}
+.boxes input{width:42px;height:48px;text-align:center;font-size:22px;font-weight:800;text-transform:uppercase;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0}
+.boxes input.key{background:var(--goldS);border-color:var(--gold)}
+.rrow.ok .boxes input{border-color:var(--ok);background:#e7f6ec;color:var(--ok)}
+.rrow.ok .boxes input.key{background:var(--gold);color:#3b2a00}
+.tick{font-size:24px}
+@media(max-width:480px){.boxes input{width:36px;height:44px;font-size:19px}}
+/* end */
+.end{text-align:center}
+.end .big{font-size:72px;margin:0}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0}
+.stats div{background:#f4f1e8;border-radius:16px;padding:12px 20px;font-weight:800;font-size:20px}
+.stats b{display:block;font-family:Fredoka,sans-serif;font-size:34px;color:var(--red)}
+.foot{text-align:center;margin-top:26px;font-size:14px;color:#f1d6dc}
+.foot button{background:none;border:1px solid #b77a87;color:#f1d6dc;border-radius:999px;padding:8px 16px;min-height:40px}
+</style>
+<section id="s-end" class="card end hidden">
+  <p class="big">🎉🛷✨</p>
+  <h2>Bravo ! Le traîneau vole !</h2>
+  <p style="font-size:20px" id="endtxt">Les enfants ont leurs cadeaux. Le Père Noël dit : « Merci beaucoup ! »</p>
+  <div class="stats">
+    <div><b id="st-time">--:--</b>Temps</div>
+    <div><b id="st-tips">0</b>Indices</div>
+  </div>
+  <p style="font-size:30px;font-family:Fredoka,sans-serif;color:#5a1424">🎄 Joyeux Noël ! 🎄</p>
+</section>
+
+<div class="foot"><button id="reset">↺ Recommencer</button></div>
+</main>
+
+<script>
+{
+const KEY='escapeNoel2_v1', TOTAL=40*60*1000, T1=5*60*1000, T2=10*60*1000;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const h=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x.toString(36)};
+const $=id=>document.getElementById(id);
+const fmt=ms=>{const t=Math.floor(Math.abs(ms)/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+
+/* ---------- Data ---------- */
+const DOORS={1:'R',2:'O',3:'T',4:'S',5:'G',6:'P',7:'E',8:'I',9:'L',10:'L',11:'N',12:'B',13:'E',14:'O',15:'F',16:'D',17:'N',18:'C',19:'M',20:'A',21:'U',22:'H',23:'V',24:'J'};
+const DORDER=[13,5,22,9,1,17,24,3,11,20,7,15,2,19,8,23,6,12,18,4,14,10,21,16];
+const KIDS=['Léa','Noah','Emma','Louis'];
+const GIFTS=[['LIVRE','📚','un livre'],['GUITARE','🎸','une guitare'],['VELO','🚲','un vélo'],['BALLON','⚽','un ballon']];
+const COLS=[['ROUGE','#c8102e','rouge'],['VERT','#1f8a4c','vert'],['BLEU','#1f5fbf','bleu'],['DORE','#e0a100','doré']];
+const LETTER=['RVFM','FTU','MF','NPJT','BQSFT','EFDFNCSF'];
+const RD0=['Biscuit','Caramel','Tornade','Plume','Flocon'];
+const RD=RD0.slice();
+const RID=[
+ {t:"Je suis blanche et froide. Je tombe du ciel en hiver. Avec moi, les enfants font un bonhomme.",a:'la',w:'NEIGE',k:3},
+ {t:"Je brille dans le ciel la nuit. À Noël, je suis aussi en haut du sapin.",a:"l'",w:'ETOILE',k:0},
+ {t:"Je suis un animal. J'ai quatre pattes et des bois sur la tête. Je tire le traîneau.",a:'le',w:'RENNE',k:2},
+ {t:"Je suis orange et long. Je suis un légume. Je suis le nez du bonhomme de neige.",a:'la',w:'CAROTTE',k:1}];
+
+/* ---------- Puzzles ---------- */
+const P=[
+{title:"Le calendrier de l'Avent",lock:'🔒 Le code :',ans:['3glvpl'],
+ task:`<p>Le Père Noël a un calendrier de l'Avent. Derrière chaque porte, il y a une lettre.</p><p>Lis les phrases. Ouvre les bonnes portes. Note les lettres dans l'ordre.</p>`,
+ render(){return `<p class="info">📅 Cette année, le 1er décembre est un mardi.</p>
+ <ol class="steps"><li>Ouvre la porte du premier samedi.</li><li>Ouvre la porte du deuxième mercredi.</li><li>Ouvre la porte du troisième dimanche.</li><li>Ouvre la porte du dernier vendredi du calendrier.</li><li>Ouvre la porte du jour avant le deuxième lundi.</li></ol>
+ <div class="cal">${DORDER.map(n=>`<button class="door" data-n="${n}" aria-label="porte ${n}">${n}</button>`).join('')}</div>`},
+ tips:[`Le 1er décembre = mardi, le 2 = mercredi, le 3 = jeudi…<br>📝 Écris les 24 jours sur une feuille !`,
+       `Le premier samedi = le 5. Le deuxième mercredi = le 9. Continue !`]},
+{title:'Les cadeaux des enfants',lock:'🎁',ans:['al95rr'],check:true,
+ task:`<p>Quatre enfants reçoivent un cadeau. Chaque cadeau a un papier d'une couleur différente.</p><p>Qui a quel cadeau ? Quelle couleur ? Lis les indices.</p>`,
+ render(){
+  const opt=(arr)=>`<option value="">?</option>`+arr.map(a=>`<option value="${a[0]}">${a[2]}</option>`).join('');
+  return `<ul class="clues"><li>Noah joue de la musique. 🎵</li><li>La guitare est dans le papier doré.</li><li>Louis n'a pas de livre et pas de vélo.</li><li>Le vélo est dans le papier vert.</li><li>Le papier vert n'est pas pour Léa.</li><li>Le papier de Louis n'est pas rouge.</li></ul>
+  <p class="hint">📝 Le tableau t'aide : clique sur une case (❌ / ✅).</p>
+  <div class="scroll"><table class="lg"><thead><tr><th class="k"></th>${GIFTS.map(g=>`<th title="${g[2]}">${g[1]}</th>`).join('')}${COLS.map((c,i)=>`<th class="${i?'':'sep'}"><span class="dot" style="background:${c[1]}"></span> ${c[2]}</th>`).join('')}</tr></thead>
+  <tbody>${KIDS.map(k=>`<tr><th class="k">${k}</th>${[0,1,2,3,4,5,6,7].map(i=>`<td class="${i===4?'sep':''}"><button type="button" aria-label="${k}"></button></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="pick">${KIDS.map((k,i)=>`<div class="row"><b>${k}</b><select data-g="${i}" aria-label="cadeau de ${k}">${opt(GIFTS)}</select><select data-c="${i}" aria-label="couleur de ${k}">${opt(COLS)}</select></div>`).join('')}</div>`},
+ get(){return [0,1,2,3].map(i=>document.querySelector(`[data-g="${i}"]`).value+document.querySelector(`[data-c="${i}"]`).value).join('')},
+ tips:[`Commence avec Noah : regarde les indices 1 et 2. 🎸<br>Après, regarde Louis : il reste quel cadeau ?`,
+       `Noah = 🎸 + doré. Louis = ⚽.<br>Maintenant, regarde le vélo 🚲 et le papier vert.`]},
+{title:'La lettre bizarre',lock:'🔒 Ta réponse :',ans:['1adh2i0'],
+ task:`<p>Sur le traîneau, il y a une lettre. Elle est bizarre… 🤔</p><p>Décode le message. Réponds à la question !</p>`,
+ render(){return `<div class="letter">${LETTER.join(' ')} ?<div class="sig">— QFSF OPFM 🎅</div></div>
+ <div class="abc" aria-hidden="true">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>`<span>${l}</span>`).join('')}</div>
+ <div class="code">${LETTER.map((w,i)=>`<div class="cword">${[...w].map((l,j)=>`<div class="cl"><span>${l}</span><input maxlength="1" aria-label="mot ${i+1}, lettre ${j+1}"></div>`).join('')}</div>`).join('')}<span class="qmark">?</span></div>`},
+ tips:[`Regarde la signature 🎅. Qui écrit la lettre ?<br>QFSF OPFM = P _ _ _  N _ _ _`,
+       `Q → P · F → E · S → R : chaque lettre recule d'une place (B → A).<br>Le message commence par « QUEL ».`]},
+{title:"Les rennes dans l'étable",lock:'🦌',ans:['byt2v6'],check:true,pen:20,
+ task:`<p>Les cinq rennes sont dans l'étable. Mais dans quel ordre ?</p><p>Lis les indices. Change les places des rennes. ⚠️ Une erreur = 20 secondes d'attente !</p>`,
+ render(){return `<ul class="clues"><li>Tornade est entre Flocon et Biscuit.</li><li>Biscuit est à droite de Tornade.</li><li>Plume est à gauche de Flocon.</li><li>Caramel n'est pas à côté de Flocon.</li><li>Plume a deux voisins.</li></ul>
+ <p class="hint">👆 Clique sur un renne, puis sur un autre : ils changent de place.</p>
+ <div class="stable"><div class="roof"></div><div class="stalls" id="stalls"></div></div>`},
+ get(){return RD.join('')},
+ tips:[`⬅️ à gauche · ➡️ à droite · entre = au milieu de deux<br>à côté de = juste à gauche ou juste à droite · un voisin = un renne juste à côté`,
+       `Flocon, Tornade et Biscuit sont ensemble, dans cet ordre : Flocon – Tornade – Biscuit.`]},
+{title:'Les devinettes',lock:'🔒 Le dernier code :',ans:['yjjhxk','1dpincj'],
+ task:`<p>Dernier cadenas ! Lis les devinettes. Qui suis-je ?</p><p>Les lettres dorées ⭐ forment le dernier code.</p>`,
+ render(){return `<div class="rid">${RID.map((o,i)=>`<div class="rrow" data-i="${i}"><p>${o.t}</p><div class="line"><span class="art">${o.a}</span><span class="boxes">${[...o.w].map((_,j)=>`<input maxlength="1" class="${j===o.k?'key':''}" aria-label="devinette ${i+1}, lettre ${j+1}">`).join('')}</span><span class="tick"></span></div></div>`).join('')}</div>`},
+ tips:[`Les mots (dans le désordre) : 🥕 · 🦌 · ❄️ · ⭐<br>Attention : les lettres dorées sont dans le désordre aussi ! 🔀`,
+       `Le code a 4 lettres. Il commence par A. Il a des ailes. 👼`]}
+];
+
+/* ---------- State ---------- */
+let S;
+const fresh=()=>({started:0,start:0,cur:0,solved:[],pstart:{},tips:{},team:'',end:0,wait:0,order:RD0.slice()});
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(Array.isArray(S.order)&&S.order.length===5){RD.splice(0,5,...S.order)}
+
+const sn=$('snow');
+for(let i=0;i<36;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3?'•':'❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';sn.appendChild(f)}
+
+function locks(){
+  $('locks').innerHTML=P.map((_,i)=>`<div class="lk ${S.solved.includes(i)?'done':''} ${S.started&&!S.end&&i===S.cur?'cur':''}" title="Énigme ${i+1}">${S.solved.includes(i)?'🔓':'🔒'}</div>`).join('');
+}
+function show(){
+  $('s-intro').classList.toggle('hidden',!!S.started);
+  $('s-game').classList.toggle('hidden',!S.started||!!S.end);
+  $('s-end').classList.toggle('hidden',!S.end);
+  locks();
+  if(S.end){
+    $('st-time').textContent=fmt(S.end-S.start);
+    $('st-tips').textContent=Object.values(S.tips).reduce((a,b)=>a+b.length,0);
+    $('endtxt').textContent=(S.team?'Équipe « '+S.team+' » : ':'')+'Les enfants ont leurs cadeaux. Le Père Noël dit : « Merci beaucoup ! »';
+    return;
+  }
+  if(!S.started)return;
+  const i=S.cur,p=P[i];
+  if(!S.pstart[i]){S.pstart[i]=Date.now();save()}
+  $('kick').textContent=`Énigme ${i+1} / ${P.length}`;
+  $('ptitle').textContent=p.title;
+  $('ptask').innerHTML=p.task;
+  $('parea').innerHTML=p.render();
+  $('msg').textContent='';$('msg').className='msg';
+  const done=S.solved.includes(i);
+  $('solved').classList.toggle('hidden',!done);
+  $('next').textContent=i===P.length-1?'Faire voler le traîneau 🛷':'Énigme suivante ➜';
+  $('lockform').classList.toggle('hidden',done);
+  $('lklabel').textContent=p.lock;
+  $('ans').classList.toggle('hidden',!!p.check);$('ans').value='';
+  $('lkbtn').textContent=p.check?'Vérifier ✔':'Ouvrir';
+  wire(i);
+  tipsRender();
+}
+function bindBoxes(list,re){
+  const a=[...list];
+  a.forEach((inp,k)=>{
+    inp.addEventListener('input',()=>{inp.value=norm(inp.value).slice(-1);if(re&&!re.test(inp.value))inp.value='';if(inp.value&&a[k+1])a[k+1].focus();inp.dispatchEvent(new Event('boxchange',{bubbles:true}))});
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Backspace'&&!inp.value&&a[k-1])a[k-1].focus()});
+  });
+}
+let sel=-1;
+function stalls(){
+  const el=$('stalls');if(!el)return;
+  el.innerHTML=RD.map((n,k)=>`<div class="stall"><span class="num">${k+1}</span><button type="button" class="rd ${k===sel?'sel':''}" data-k="${k}"><span class="e">🦌</span>${n}</button></div>`).join('');
+  el.querySelectorAll('.rd').forEach(b=>b.addEventListener('click',()=>{
+    if(S.solved.includes(3))return;
+    const k=+b.dataset.k;
+    if(sel<0){sel=k}else if(sel===k){sel=-1}else{[RD[sel],RD[k]]=[RD[k],RD[sel]];sel=-1;S.order=RD.slice();save()}
+    stalls();
+  }));
+}
+function wire(i){
+  const area=$('parea');
+  if(i===0)area.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>{
+    const n=b.dataset.n;b.classList.toggle('open');
+    b.innerHTML=b.classList.contains('open')?`<span><small>${n}</small>${DOORS[n]}</span>`:n;
+  }));
+  if(i===1){
+    const marks=['','❌','✅'];
+    area.querySelectorAll('.lg td button').forEach(b=>b.addEventListener('click',()=>{b.textContent=marks[(marks.indexOf(b.textContent)+1)%3]}));
+  }
+  if(i===2)bindBoxes(area.querySelectorAll('.cl input'),/[A-Z]/);
+  if(i===3){sel=-1;stalls()}
+  if(i===4)area.querySelectorAll('.rrow').forEach(row=>{
+    const o=RID[row.dataset.i],ins=row.querySelectorAll('input');
+    bindBoxes(ins,/[A-Z]/);
+    row.addEventListener('boxchange',()=>{
+      if([...ins].map(x=>x.value).join('')===o.w){row.classList.add('ok');row.querySelector('.tick').textContent='✅';ins.forEach(x=>x.readOnly=true);const n=row.nextElementSibling;if(n)n.querySelector('input').focus()}
+    });
+  });
+}
+function fail(t){const m=$('msg');m.textContent=t;m.className='msg bad';const c=$('s-game');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+function win(){
+  if(!S.solved.includes(S.cur))S.solved.push(S.cur);save();
+  $('msg').textContent='';$('solved').classList.remove('hidden');$('lockform').classList.add('hidden');
+  locks();
+}
+$('lockform').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const p=P[S.cur];
+  if(Date.now()<S.wait)return;
+  const v=norm(p.get?p.get():$('ans').value);
+  if(!v)return;
+  if(p.ans.includes(h(v)))return win();
+  if(p.pen){S.wait=Date.now()+p.pen*1000;save();tick();return}
+  fail(p.check?'❌ Ce n\'est pas juste. Relis les indices !':'❌ Ce n\'est pas le bon code. Essaie encore !');
+});
+$('next').addEventListener('click',()=>{
+  if(S.cur<P.length-1){S.cur++;S.wait=0;save();show();window.scrollTo({top:0,behavior:'smooth'})}
+  else{S.end=Date.now();save();show()}
+});
+
+function tipsRender(){
+  const i=S.cur;
+  $('tips').innerHTML=[0,1].map(t=>`<div class="tip"><button data-t="${t}"></button><div class="txt ${(S.tips[i]||[]).includes(t)?'':'hidden'}">${P[i].tips[t]}</div></div>`).join('');
+  $('tips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const t=+b.dataset.t;S.tips[i]=S.tips[i]||[];
+    if(!S.tips[i].includes(t)){S.tips[i].push(t);save()}
+    b.nextElementSibling.classList.remove('hidden');tick();
+  }));
+  tick();
+}
+function tick(){
+  if(!S.started)return;
+  const now=Date.now();
+  const left=TOTAL-((S.end||now)-S.start);
+  const c=$('clock');c.textContent=(left<0?'+':'')+fmt(left);c.classList.toggle('over',left<0);
+  if(S.end)return;
+  const i=S.cur,el=now-(S.pstart[i]||now);
+  $('tips').querySelectorAll('button').forEach(b=>{
+    const t=+b.dataset.t,need=t?T2:T1,open=(S.tips[i]||[]).includes(t);
+    if(open){b.disabled=true;b.textContent=`💡 Indice ${t+1}`}
+    else if(el>=need){b.disabled=false;b.textContent=`💡 Voir l'indice ${t+1}`}
+    else{b.disabled=true;b.textContent=`🔒 Indice ${t+1} dans ${fmt(need-el)}`}
+  });
+  if(!S.solved.includes(i)){
+    const w=S.wait-now,m=$('msg');
+    if(w>0){m.className='msg bad';m.textContent=`❌ Ce n'est pas le bon ordre. ⏳ Attends ${Math.ceil(w/1000)} secondes…`;$('lkbtn').disabled=true}
+    else if(m.textContent.includes('⏳')){m.textContent='';$('lkbtn').disabled=false}
+  }
+}
+setInterval(tick,1000);
+
+$('start').addEventListener('click',()=>{S=fresh();RD.splice(0,5,...S.order);S.started=1;S.start=Date.now();S.team=$('team').value.trim();save();show()});
+let armed=0;
+$('reset').addEventListener('click',()=>{
+  if(!armed){armed=1;$('reset').textContent='Vraiment recommencer ? Clique encore.';setTimeout(()=>{armed=0;$('reset').textContent='↺ Recommencer'},4000);return}
+  armed=0;$('reset').textContent='↺ Recommencer';S=fresh();RD.splice(0,5,...S.order);save();$('clock').textContent='40:00';$('clock').classList.remove('over');$('lkbtn').disabled=false;show();
+});
+
+show();tick();
+}
+</script>
+</body>
+</html>

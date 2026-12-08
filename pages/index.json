@@ -94,7 +94,12 @@
       }
     },
     "franzoesisch": {
-      "files": [],
+      "files": [
+        {
+          "name": "1796726006638-escape-room-atelier-du-pere-noel.html",
+          "path": "pages/franzoesisch/1796726006638-escape-room-atelier-du-pere-noel.html"
+        }
+      ],
       "folders": {
         "dd7 Unité 1": {
           "files": [

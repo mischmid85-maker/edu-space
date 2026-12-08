@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulaire de Noël</title>
+<meta name="claude:search" content="Eine Lern-App für französisches Weihnachtsvokabular für Anfänger. Die Lernenden üben mit Karteikarten, einem Quiz mit vier Antworten, einem Schreibtraining und einer Wortliste, gefiltert nach Kategorien. Weihnachtliche Gestaltung in Tannengrün, Rot und Gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, calm, for 12-year-old beginners
+   IDEA: a stack of Christmas gift tags to flip, pick and write
+   PICTURE: the big flashcard / question card itself, centre stage
+   COLOUR and TYPE: pine green night, cranberry red, gold; Fredoka + Nunito
+   LAYOUT: header with progress, category chips, mode tabs, one big card */
+:root{color-scheme:dark;--bg:#0f3324;--bg2:#174a34;--paper:#fffdf8;--ink:#1d2420;--soft:#5b6660;--red:#c8102e;--gold:#f2b632;--goldS:#fff2cc;--ok:#1f8a4c;--line:#e3ddd0}
+*{box-sizing:border-box;min-width:0}
+html{background:#0f3324}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 8px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(28px,5vw,40px)}
+header p{margin:2px 0 0;color:#cfe3d6;font-size:15px}
+.prog{flex:1 1 220px;max-width:320px}
+.prog .bar{height:14px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.prog .bar div{height:100%;background:var(--gold);border-radius:999px;transition:width .4s}
+.prog small{display:block;margin-top:4px;font-weight:800;font-size:14px}
+</style>
+<header>
+  <div><h1>🎄 Vocabulaire de Noël</h1><p>Weihnachtswörter für die Escape Rooms</p></div>
+  <div class="prog"><div class="bar"><div id="pbar" style="width:0"></div></div><small id="ptxt">Je connais 0 mots</small></div>
+</header>
+
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,12px) 50px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:thin}
+.chip{flex:none;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#3b2a00}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.25);padding:6px;border-radius:16px;margin-bottom:16px}
+.tab{border:0;border-radius:12px;background:transparent;color:#fff;min-height:52px;font-weight:800;font-size:16px;line-height:1.1;padding:6px 4px}
+.tab small{display:block;font-weight:700;font-size:12px;opacity:.75}
+.tab.on{background:var(--paper);color:#123d2b}
+.panel{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(16px,3.5vw,32px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:50px;font-weight:800;font-size:18px;background:var(--ok);color:#fff;box-shadow:0 4px 0 #11522c}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #11522c}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #8a0b20}
+.btn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 #a87a10}
+.btn.ghost{background:#f1ede2;color:var(--ink);box-shadow:0 4px 0 #d6cfbd}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--soft);font-size:15px;margin-bottom:12px}
+.toggle{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;color:#123d2b;min-height:40px}
+.empty{text-align:center;padding:20px 0}
+.empty .e{font-size:64px}
+</style>
+<div class="wrap">
+  <div class="chips" id="chips" role="tablist" aria-label="Catégories"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-m="cards">🃏 Cartes<small>Karteikarten</small></button>
+    <button class="tab" data-m="quiz">❓ Quiz<small>Auswählen</small></button>
+    <button class="tab" data-m="write">✍️ Écrire<small>Schreiben</small></button>
+    <button class="tab" data-m="list">📋 Liste<small>Alle Wörter</small></button>
+  </div>
+  <main class="panel" id="panel"></main>
+  <p style="text-align:center;margin-top:22px"><button class="chip" id="reset">↺ Fortschritt löschen</button></p>
+</div>
+
+<style>
+.scene{perspective:1200px;max-width:520px;margin:0 auto 18px}
+.flash{position:relative;width:100%;aspect-ratio:3/2;min-height:220px;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .5s}
+.flash.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.front{background:#fff;color:var(--ink);border:3px solid var(--gold)}
+.back{background:#123d2b;color:#fff;transform:rotateY(180deg)}
+.face .e{font-size:clamp(48px,12vw,72px);line-height:1}
+.face .w{font-family:Fredoka,sans-serif;font-size:clamp(24px,5.5vw,38px);font-weight:700;text-align:center;line-height:1.15}
+.face .l{font-size:13px;font-weight:800;text-transform:none;opacity:.6}
+.face .hint{font-size:14px;opacity:.6;font-weight:700}
+.qcard{text-align:center;margin-bottom:16px}
+.qcard .e{font-size:56px;line-height:1}
+.qcard .w{font-family:Fredoka,sans-serif;font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:56px;padding:10px 14px;font-weight:800;font-size:18px;color:var(--ink);text-align:left}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.good{background:#e7f6ec;border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:#fde8eb;border-color:var(--red);color:var(--red)}
+.fb{min-height:1.6em;text-align:center;font-weight:800;font-size:18px;margin:14px 0 8px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.winput{background:#fff;color:var(--ink);width:100%;max-width:460px;display:block;margin:0 auto 12px;padding:14px 16px;border:3px solid var(--line);border-radius:14px;font-size:22px;font-weight:800;text-align:center}
+.winput.good{border-color:var(--ok);background:#e7f6ec}.winput.bad{border-color:var(--red);background:#fde8eb}
+.acc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.acc button{width:44px;height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:800;font-size:19px;color:var(--ink)}
+.score{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.score span{background:#f4f1e8;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+</style>
+
+<style>
+.list h3{font-family:Fredoka,sans-serif;font-size:21px;color:#123d2b;margin:18px 0 8px}
+.list h3:first-child{margin-top:0}
+.list table{width:100%;border-collapse:collapse}
+.list td{padding:8px 10px;border-bottom:1px solid #eee6d4;vertical-align:middle}
+.list td.e{width:44px;font-size:24px;text-align:center}
+.list td.f{font-weight:800;width:46%}
+.list td.k{width:40px;text-align:center}
+.list tr.known td.f::after{content:" ✅";font-size:14px}
+.list.hide-d td.d,.list.hide-f td.f{color:transparent;background:#f4f1e8;border-radius:8px;cursor:pointer}
+.list.hide-d td.d.show,.list.hide-f td.f.show{color:inherit;background:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg .toggle.on{background:#123d2b;border-color:#123d2b;color:#fff}
+.list .note{margin:0 0 10px;color:var(--soft);font-weight:700;font-size:15px}
+@media(max-width:520px){.list td{padding:7px 6px;font-size:15px}.list td.e{width:34px;font-size:20px}}
+</style>
+
+<script>
+{
+const CATS=[
+ {id:'choses',name:'🎁 Les choses',items:[
+  ['le sapin','der Tannenbaum','🎄'],['la boule','die Christbaumkugel','🔴'],["l'étoile (f)",'der Stern','⭐'],['la bougie','die Kerze','🕯️'],
+  ['la cloche','die Glocke','🔔'],['le cadeau','das Geschenk','🎁'],["le calendrier de l'Avent",'der Adventskalender','📅'],['le traîneau','der Schlitten','🛷'],
+  ["l'atelier (m)",'die Werkstatt','🔨'],["l'étable (f)",'der Stall','🛖'],['la porte','die Tür','🚪'],['la clé','der Schlüssel','🔑'],
+  ['le cadenas','das Vorhängeschloss','🔒'],['le coffre','die Truhe, der Tresor','🧰'],['la lettre','der Brief; der Buchstabe','✉️'],['le papier','das (Geschenk-)Papier','📜'],
+  ['le livre','das Buch','📚'],['le vélo','das Velo','🚲'],['le ballon','der Ball','⚽'],['la guitare','die Gitarre','🎸']]},
+ {id:'pers',name:'🎅 Personnes et animaux',items:[
+  ['le Père Noël','der Weihnachtsmann, der Samichlaus','🎅'],['le lutin','der Wichtel','🧝'],["l'ange (m)",'der Engel','👼'],["l'enfant (m/f)",'das Kind','🧒'],
+  ['le bonhomme de neige','der Schneemann','⛄'],['le renne','das Rentier','🦌'],['le chat','die Katze','🐱'],['la tête','der Kopf','🙂'],
+  ['le nez','die Nase','👃'],['la main','die Hand','✋'],['la patte','das Bein, die Pfote (bei Tieren)','🐾'],['les bois (m)','das Geweih','🦌'],['les ailes (f)','die Flügel','🕊️']]},
+ {id:'hiver',name:'❄️ Hiver et couleurs',items:[
+  ["l'hiver (m)",'der Winter','❄️'],['la neige','der Schnee','🌨️'],['froid / froide','kalt','🥶'],['la nuit','die Nacht','🌙'],
+  ['le ciel','der Himmel','🌌'],['tomber','fallen','⬇️'],['briller','leuchten, glänzen','✨'],['le bonnet','die Mütze','🧢'],
+  ["l'écharpe (f)",'der Schal','🧣'],['les lunettes (f)','die Brille','👓'],['porter','tragen','👕'],['grand / grande','gross','🦒'],['petit / petite','klein','🐭'],
+  ['rouge','rot','🟥'],['vert / verte','grün','🟩'],['bleu / bleue','blau','🟦'],['jaune','gelb','🟨'],['blanc / blanche','weiss','⬜'],['doré / dorée','golden','🏅']]},
+ {id:'cal',name:'📅 Calendrier',items:[
+  ['lundi','Montag','📅'],['mardi','Dienstag','📅'],['mercredi','Mittwoch','📅'],['jeudi','Donnerstag','📅'],['vendredi','Freitag','📅'],['samedi','Samstag','📅'],['dimanche','Sonntag','📅'],
+  ['janvier','Januar','🗓️'],['février','Februar','🗓️'],['mars','März','🗓️'],['avril','April','🗓️'],['mai','Mai','🗓️'],['juin','Juni','🗓️'],
+  ['juillet','Juli','🗓️'],['août','August','🗓️'],['septembre','September','🗓️'],['octobre','Oktober','🗓️'],['novembre','November','🗓️'],['décembre','Dezember','🗓️'],
+  ['le jour','der Tag','☀️'],['le mois','der Monat','🗓️'],["aujourd'hui",'heute','📍'],['avant','vor','⏮️'],['après','nach','⏭️'],
+  ['premier / première','erste','1️⃣'],['deuxième','zweite','2️⃣'],['troisième','dritte','3️⃣'],['dernier / dernière','letzte','🔚'],['combien de','wie viele','❓']]},
+ {id:'enig',name:'🧩 Mots des énigmes',items:[
+  ["l'énigme (f)",'das Rätsel','🧩'],['la devinette','das Ratespiel («Wer bin ich?»)','🤔'],["l'indice (m)",'der Hinweis, der Tipp','💡'],['la case','das Kästchen, das Feld','🔲'],
+  ["l'ordre (m)",'die Reihenfolge','🔢'],['à gauche','links','⬅️'],['à droite','rechts','➡️'],['en haut','oben','⬆️'],['en bas','unten','⬇️'],
+  ['entre','zwischen','↔️'],['à côté de','neben','👫'],['le voisin','der Nachbar','🏘️'],['ne … pas','nicht','❌'],['qui','wer','🙋'],['quel / quelle','welche(r)','❓'],
+  ['trouve','finde','🔍'],['lis','lies','📖'],['écris','schreib','✍️'],['note','notiere','📝'],['regarde','schau','👀'],['ouvre','öffne','🔓'],
+  ['clique','klicke','👆'],['réponds','antworte','💬'],['va','geh','🚶'],['change','tausche','🔄']]}
+];
+const ALL=CATS.flatMap(c=>c.items.map(([fr,de,e])=>({fr,de,e,cat:c.id,id:c.id+':'+fr})));
+const KEY='vocNoel_v1';
+let S={known:[],cat:'all',mode:'cards',dir:'fr'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>S.cat==='all'?ALL:ALL.filter(w=>w.cat===S.cat);
+const isKnown=w=>S.known.includes(w.id);
+const clean=s=>s.replace(/\s*\((m|f|m\/f)\)/g,'').trim();
+const gender=s=>(s.match(/\((m|f|m\/f)\)/)||[])[1];
+const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+const ARTS=/^(le |la |les |l')/;
+
+function progress(){
+  const n=ALL.length,k=ALL.filter(isKnown).length;
+  $('pbar').style.width=(k/n*100)+'%';
+  $('ptxt').textContent=`Je connais ${k} / ${n} mots`;
+}
+function chips(){
+  $('chips').innerHTML=[{id:'all',name:'⭐ Tous les mots'},...CATS].map(c=>`<button class="chip ${S.cat===c.id?'on':''}" data-c="${c.id}">${c.name}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;save();chips();render()});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();render()});
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  progress();
+  ({cards,quiz,write,list})[S.mode]();
+}
+
+/* ---------- Cartes ---------- */
+let deck=[],cur=null;
+function cards(){
+  const p=pool();
+  deck=shuffle(p.filter(w=>!isKnown(w)));
+  nextCard();
+}
+function nextCard(){
+  const P=$('panel');
+  if(!deck.length){
+    P.innerHTML=`<div class="empty"><div class="e">🎉</div><h2 style="color:#123d2b">Bravo ! Tu connais tous ces mots.</h2><p>Du kennst alle Wörter dieser Kategorie.</p><div class="row"><button class="btn gold" id="again">↺ Encore une fois</button></div></div>`;
+    $('again').onclick=()=>{const ids=pool().map(w=>w.id);S.known=S.known.filter(x=>!ids.includes(x));save();render()};
+    return;
+  }
+  cur=deck[0];
+  const frF=S.dir==='fr';
+  const front=frF?`<span class="w">${esc(clean(cur.fr))}</span>${gender(cur.fr)?`<span class="l">(${gender(cur.fr)})</span>`:''}`:`<span class="w">${esc(cur.de)}</span>`;
+  const back=frF?`<span class="w">${esc(cur.de)}</span>`:`<span class="w">${esc(clean(cur.fr))}</span>${gender(cur.fr)?`<span class="l">(${gender(cur.fr)})</span>`:''}`;
+  const left=pool().filter(w=>!isKnown(w)).length;
+  P.innerHTML=`<div class="meta"><span>🃏 Encore ${left} cartes</span><button class="toggle" id="dir">${frF?'🇫🇷 → 🇩🇪':'🇩🇪 → 🇫🇷'}</button></div>
+  <div class="scene"><button class="flash" id="flash" aria-label="Tourner la carte">
+   <div class="face front"><span class="e">${cur.e}</span>${front}<span class="hint">👆 Clique pour tourner</span></div>
+   <div class="face back"><span class="e">${cur.e}</span>${back}</div></button></div>
+  <div class="row"><button class="btn red" id="no">🔁 Encore</button><button class="btn" id="yes">✅ Je sais !</button></div>`;
+  $('flash').onclick=()=>$('flash').classList.toggle('flip');
+  $('dir').onclick=()=>{S.dir=frF?'de':'fr';save();nextCard()};
+  $('yes').onclick=()=>{if(!isKnown(cur))S.known.push(cur.id);save();deck.shift();progress();nextCard()};
+  $('no').onclick=()=>{deck.push(deck.shift());if(deck.length>3){const w=deck.pop();deck.splice(3,0,w)}nextCard()};
+}
+
+/* ---------- Quiz ---------- */
+let qs={ok:0,tot:0,streak:0};
+function quiz(){qs={ok:0,tot:0,streak:0};nextQ()}
+function nextQ(){
+  const p=pool(),w=p[Math.floor(Math.random()*p.length)];
+  const toFr=Math.random()<.6;
+  const same=ALL.filter(x=>x.cat===w.cat&&x.id!==w.id);
+  const others=shuffle(same.length>=3?same:ALL.filter(x=>x.id!==w.id)).slice(0,3);
+  const opts=shuffle([w,...others]);
+  const lab=x=>toFr?esc(clean(x.fr)):esc(x.de);
+  $('panel').innerHTML=`<div class="score"><span>✅ ${qs.ok} / ${qs.tot}</span><span>🔥 Série : ${qs.streak}</span></div>
+  <div class="qcard"><div class="e">${w.e}</div><div class="w">${toFr?esc(w.de):esc(clean(w.fr))}</div><p style="margin:4px 0 0;color:var(--soft);font-weight:700">${toFr?'C\'est quoi en français ?':'Was heisst das auf Deutsch?'}</p></div>
+  <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${lab(o)}</button>`).join('')}</div>
+  <div class="fb" id="fb" role="status"></div><div class="row"><button class="btn gold hidden" id="nq">Suivant ➜</button></div>`;
+  $('panel').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.i];qs.tot++;
+    $('panel').querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(opts[i]===w)x.classList.add('good')});
+    if(o===w){qs.ok++;qs.streak++;$('fb').className='fb good';$('fb').textContent=qs.streak>=5?`🔥 Super ! ${qs.streak} de suite !`:'✅ Bravo !'}
+    else{qs.streak=0;b.classList.add('bad');$('fb').className='fb bad';$('fb').textContent=`❌ Non : ${clean(w.fr)} = ${w.de}`}
+    $('nq').classList.remove('hidden');$('nq').focus();
+  });
+  $('nq').onclick=nextQ;
+}
+
+/* ---------- Écrire ---------- */
+let ws={ok:0,tot:0},wcur=null,wtries=0;
+function write(){ws={ok:0,tot:0};nextW()}
+function nextW(){
+  const p=pool();wcur=p[Math.floor(Math.random()*p.length)];wtries=0;
+  const g=gender(wcur.fr);
+  $('panel').innerHTML=`<div class="score"><span>✅ ${ws.ok} / ${ws.tot}</span></div>
+  <div class="qcard"><div class="e">${wcur.e}</div><div class="w">${esc(wcur.de)}</div><p style="margin:4px 0 0;color:var(--soft);font-weight:700">Écris le mot en français.${ARTS.test(wcur.fr)?' Avec l\'article ! (le / la / l\' / les)':''}</p></div>
+  <form id="wf" autocomplete="off"><input class="winput" id="wi" spellcheck="false" autocapitalize="off" aria-label="Ta réponse">
+  <div class="acc">${['é','è','ê','à','â','ç','î','ô','û','ë'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
+  <div class="row"><button class="btn ghost" type="button" id="skip">Je ne sais pas</button><button class="btn" type="submit" id="ok">Vérifier ✔</button></div></form>
+  <div class="fb" id="fb" role="status"></div><div class="row"><button class="btn gold hidden" id="nw">Suivant ➜</button></div>`;
+  const wi=$('wi');wi.focus();
+  $('panel').querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{const s=wi.selectionStart??wi.value.length;wi.value=wi.value.slice(0,s)+b.dataset.c+wi.value.slice(wi.selectionEnd??s);wi.focus();wi.setSelectionRange(s+1,s+1)});
+  $('wf').onsubmit=ev=>{ev.preventDefault();checkW()};
+  $('skip').onclick=()=>finishW(false,`💡 La réponse : ${clean(wcur.fr)}`);
+  $('nw').onclick=nextW;
+}
+function checkW(){
+  const v=$('wi').value.trim();if(!v)return;
+  const sol=clean(wcur.fr);
+  const base=sol.replace(/^(le |la |les |l')/,'');
+  const alts=sol.split(' / ').map(s=>s.trim());
+  const ex=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-zà-ÿœ' ]/g,'').replace(/\s+/g,' ').trim();
+  const exact=alts.some(a=>ex(a)===ex(v));
+  const loose=alts.some(a=>plain(a)===plain(v));
+  if(exact)return finishW(true,'✅ Parfait !');
+  if(loose)return finishW(true,`✅ Bravo ! Attention aux accents : ${sol}`);
+  if(ARTS.test(sol)&&plain(v)===plain(base)){$('fb').className='fb bad';$('fb').textContent='🤏 Presque ! N\'oublie pas l\'article (le / la / l\' / les).';$('wi').className='winput bad';return}
+  wtries++;
+  if(wtries<2){$('fb').className='fb bad';$('fb').textContent=`❌ Pas encore. Indice : ça commence par « ${base.slice(0,2)} … »`;$('wi').className='winput bad';$('wi').select();return}
+  finishW(false,`❌ La réponse : ${sol}`);
+}
+function finishW(good,t){
+  ws.tot++;if(good)ws.ok++;
+  $('fb').className='fb '+(good?'good':'bad');$('fb').textContent=t;
+  $('wi').className='winput '+(good?'good':'bad');$('wi').readOnly=true;
+  $('ok').disabled=true;$('skip').disabled=true;
+  $('nw').classList.remove('hidden');$('nw').focus();
+  $('panel').querySelector('.score span').textContent=`✅ ${ws.ok} / ${ws.tot}`;
+}
+
+/* ---------- Liste ---------- */
+let cover='';
+function list(){
+  const cats=S.cat==='all'?CATS:CATS.filter(c=>c.id===S.cat);
+  const opt=[['','👁️ Tout voir'],['f','🙈 Cacher le français'],['d','🙈 Cacher l\'allemand']];
+  $('panel').innerHTML=`<div class="meta"><span>📋 ${pool().length} mots</span><div class="seg">${opt.map(([k,t])=>`<button class="toggle ${cover===k?'on':''}" data-cv="${k}" aria-pressed="${cover===k}">${t}</button>`).join('')}</div></div>
+  <div class="list ${cover?'hide-'+cover:''}">${cover?'<p class="note">👆 Clique sur une case grise : le mot apparaît.</p>':''}${cats.map(c=>`<h3>${c.name}</h3><table>${c.items.map(([fr,de,e])=>{const w=ALL.find(x=>x.id===c.id+':'+fr);return `<tr class="${isKnown(w)?'known':''}"><td class="e">${e}</td><td class="f" ${cover==='f'?'tabindex="0" role="button"':''}>${esc(fr)}</td><td class="d" ${cover==='d'?'tabindex="0" role="button"':''}>${esc(de)}</td></tr>`}).join('')}</table>`).join('')}</div>`;
+  $('panel').querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{cover=b.dataset.cv;list()});
+  if(cover)$('panel').querySelectorAll('td.'+cover).forEach(td=>{
+    td.onclick=()=>td.classList.toggle('show');
+    td.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();td.classList.toggle('show')}};
+  });
+}
+
+let armed=0;
+$('reset').onclick=()=>{
+  if(!armed){armed=1;$('reset').textContent='Sicher? Nochmals klicken.';setTimeout(()=>{armed=0;$('reset').textContent='↺ Fortschritt löschen'},4000);return}
+  armed=0;$('reset').textContent='↺ Fortschritt löschen';S.known=[];save();render();
+};
+
+chips();render();
+}
+</script>
+</body>
+</html>

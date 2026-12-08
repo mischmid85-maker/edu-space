@@ -119,7 +119,16 @@
           "folders": {}
         },
         "Noël 2026": {
-          "files": [],
+          "files": [
+            {
+              "name": "1796746523944-escape-room-noel.html",
+              "path": "pages/franzoesisch/Noël 2026/1796746523944-escape-room-noel.html"
+            },
+            {
+              "name": "1796746526595-escape-room-noel-2.html",
+              "path": "pages/franzoesisch/Noël 2026/1796746526595-escape-room-noel-2.html"
+            }
+          ],
           "folders": {}
         }
       }

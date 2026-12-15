@@ -1,26 +1,33 @@
 [
   {
+    "color": 0,
     "key": "deutsch",
     "label": "Deutsch",
-    "emoji": "🥨",
-    "color": 0
+    "emoji": "🥨"
   },
   {
+    "color": 1,
     "key": "englisch",
     "label": "Englisch",
-    "emoji": "🫅",
-    "color": 1
+    "emoji": "🫅"
   },
   {
+    "color": 2,
     "key": "franzoesisch",
     "label": "Französisch",
-    "emoji": "🥐",
-    "color": 2
+    "emoji": "🥐"
   },
   {
     "key": "denkspiele",
-    "label": "Denkspiele",
+    "label": "Spiele",
     "emoji": "💡",
     "color": 3
+  },
+  {
+    "color": 4,
+    "key": "privat",
+    "label": "Privat",
+    "emoji": "🔒",
+    "private": true
   }
 ]

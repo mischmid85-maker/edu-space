@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some, any, no – Welcome back 2027</title>
+<meta name="claude:search" content="An interactive English grammar practice page for lower secondary students on some, any and no and their compounds with -thing, -body and -where, including nothing, nobody and nowhere. Learners click answers, fill gaps, find mistakes and write New Year's resolutions, with instant feedback and a points counter. Bright tomato-red New Year design with a sports-nutrition plate illustration, linked to a sports nutrition textbook unit. Also called a grammar worksheet, quiz or self-check exercise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1714,#f4eee9);--mut:light-dark(#6b605a,#b3a89f);--line:light-dark(#e6dfda,#3a312c);--soft:light-dark(#fff3ee,#2a1d18);--red:light-dark(#e4572e,#b9401c);--grn:light-dark(#22804f,#4fc285);--grnbg:light-dark(#e3f5ea,#163626);--bad:light-dark(#c42b1c,#ff7a6b);--badbg:light-dark(#fde6e3,#3d1d19);--yel:#ffc914}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:24px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{max-width:68ch;color:var(--mut);margin:0 0 24px}
+.tip{font-size:15px;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:40px 0 32px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,76px)}
+.hero .big{font-size:clamp(70px,13vw,150px);color:var(--yel);display:block;line-height:.9}
+.hero p{max-width:46ch;font-size:18px;margin:0 0 14px}
+.date{display:inline-block;background:rgba(0,0,0,.18);padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;margin-bottom:18px}
+.hero svg{width:100%;height:auto;display:block}
+.go{display:inline-block;background:var(--yel);color:#1d1714;font-weight:800;padding:12px 22px;border-radius:999px;text-decoration:none;margin-top:6px}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+  <div class="w">
+    <div>
+      <span class="date">Monday, 4 January 2027</span>
+      <h1>Welcome back! <span class="big">2027</span></h1>
+      <p>A new year – and something new on your plate? Let's start the year with <b>some</b>, <b>any</b> and <b>no</b>: with food, sports and your holidays.</p>
+      <p class="tip" style="color:#ffe9df">Open World 1 · Unit 3 · Chapter 7: Sports nutrition</p>
+      <a class="go" href="#rules">Let's go</a>
+    </div>
+    <svg viewBox="0 0 540 400" role="img" aria-label="A sports plate with some vegetables, some pasta and some fish, a bottle of water and no sweets, with New Year confetti">
+      <g fill="#ffc914"><rect x="30" y="40" width="10" height="18" rx="2" transform="rotate(25 35 49)"/><rect x="480" y="30" width="10" height="18" rx="2" transform="rotate(-30 485 39)"/><circle cx="70" cy="330" r="6"/><circle cx="505" cy="230" r="5"/><rect x="250" y="12" width="9" height="16" rx="2" transform="rotate(60 254 20)"/></g>
+      <g fill="#fff" opacity=".8"><circle cx="110" cy="30" r="4"/><circle cx="20" cy="200" r="5"/><rect x="420" y="370" width="9" height="16" rx="2" transform="rotate(-40 424 378)"/><circle cx="390" cy="20" r="4"/><rect x="40" y="260" width="8" height="14" rx="2" transform="rotate(15 44 267)"/></g>
+      <g stroke="#ffc914" stroke-width="4" stroke-linecap="round"><path d="M470 80 l0 -22 M470 80 l18 -12 M470 80 l-18 -12 M470 80 l22 4 M470 80 l-22 4"/><path d="M60 110 l0 -18 M60 110 l14 -10 M60 110 l-14 -10 M60 110 l18 3 M60 110 l-18 3"/></g>
+      <circle cx="220" cy="210" r="168" fill="#fff"/>
+      <circle cx="220" cy="210" r="168" fill="none" stroke="#f1c9bb" stroke-width="6"/>
+      <path d="M220 60 A150 150 0 0 0 220 360 Z" fill="#cfeedb"/>
+      <path d="M220 210 L220 60 A150 150 0 0 1 370 210 Z" fill="#ffe7a3"/>
+      <path d="M220 210 L370 210 A150 150 0 0 1 220 360 Z" fill="#ffd6cc"/>
+      <g fill="#2e9a5e"><circle cx="130" cy="160" r="16"/><circle cx="152" cy="150" r="14"/><circle cx="140" cy="140" r="13"/><rect x="138" y="160" width="8" height="30" rx="3"/><circle cx="110" cy="260" r="9"/><circle cx="128" cy="275" r="9"/><circle cx="148" cy="262" r="9"/><circle cx="170" cy="280" r="9"/></g>
+      <path d="M160 300 L200 230 L210 238 Z" fill="#f28b2c"/><path d="M200 230 l6 -14 M204 233 l12 -8" stroke="#2e9a5e" stroke-width="4" stroke-linecap="round"/>
+      <g fill="none" stroke="#e0a400" stroke-width="7" stroke-linecap="round"><path d="M250 110 q15 -15 30 0 t30 0 t30 0"/><path d="M245 135 q15 -15 30 0 t30 0 t30 0"/><path d="M255 160 q15 -15 30 0 t30 0"/></g>
+      <ellipse cx="290" cy="270" rx="52" ry="26" fill="#f58b74"/><path d="M338 270 l24 -18 l0 36 Z" fill="#f58b74"/><circle cx="262" cy="264" r="4" fill="#fff"/><path d="M285 252 q8 18 0 36 M305 252 q8 18 0 36" stroke="#fff" stroke-width="3" fill="none"/>
+      <g font-family="Nunito,sans-serif" font-weight="800" font-size="17" text-anchor="middle">
+        <rect x="80" y="196" width="140" height="28" rx="14" fill="#1d1714"/><text x="150" y="216" fill="#fff">some vegetables</text>
+        <rect x="246" y="176" width="110" height="28" rx="14" fill="#1d1714"/><text x="301" y="196" fill="#fff">some pasta</text>
+        <rect x="240" y="306" width="96" height="28" rx="14" fill="#1d1714"/><text x="288" y="326" fill="#fff">some fish</text>
+      </g>
+      <rect x="440" y="110" width="40" height="110" rx="12" fill="#bfe6ff" stroke="#fff" stroke-width="4"/><rect x="450" y="96" width="20" height="16" rx="3" fill="#fff"/><rect x="440" y="150" width="40" height="24" fill="#fff" opacity=".7"/>
+      <text x="460" y="246" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#fff" text-anchor="middle">some water</text>
+      <g transform="translate(460 320)"><path d="M-26 0 l-14 -12 l0 24 Z M26 0 l14 -12 l0 24 Z" fill="#ff8fc8"/><ellipse rx="26" ry="16" fill="#ff5fae"/><circle r="40" fill="none" stroke="#fff" stroke-width="7"/><path d="M-28 28 L28 -28" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+      <text x="460" y="388" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#fff" text-anchor="middle">no sweets!</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:8px}
+.links{display:flex;gap:6px;white-space:nowrap}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
+.links a:hover{background:var(--soft)}
+.score{flex:none;display:flex;align-items:center;gap:10px;font-weight:800}
+.meter{width:110px;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
+@media(max-width:600px){.meter{width:60px}.links a{font-size:14px;padding:8px 9px}}
+</style>
+<nav class="bar" aria-label="Sections">
+  <div class="w">
+    <div class="links scroll">
+      <a href="#rules">Rules</a><a href="#holiday">A Holidays</a><a href="#fridge">B Fridge</a><a href="#words">C -thing/-body/-where</a><a href="#twoways">D Two ways</a><a href="#detective">E Detective</a><a href="#resolutions">F 2027</a>
+    </div>
+    <div class="score" aria-live="polite"><span class="meter"><i id="meter"></i></span><span id="pts">0 / 39</span></div>
+  </div>
+</nav>
+
+<style>
+.rules{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px}
+.grid .hd{font-weight:800;font-size:14px;padding:8px 6px;line-height:1.25}
+.grid .hd b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px}
+.grid .rl{font-weight:800;color:var(--mut);display:flex;align-items:center;font-size:14px;padding-right:2px}
+.cell{min-height:52px;border:2px solid var(--line);background:var(--bg);border-radius:12px;font-weight:800;font-size:clamp(13px,3.4vw,18px);padding:4px}
+.cell:hover{border-color:var(--red)}
+.cell[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.c-some{--h:#22804f}.c-any{--h:#c45f00}.c-no{--h:#c42b1c}
+.grid .hd.c-some b,.grid .hd.c-any b,.grid .hd.c-no b{color:var(--h)}
+.ex{background:var(--soft);border-radius:18px;padding:22px 24px}
+.ex .w1{font-family:"Barlow Condensed",sans-serif;font-size:40px;color:var(--red);line-height:1}
+.ex .en{font-size:20px;font-weight:700;margin:10px 0 4px}
+.ex .de{color:var(--mut);margin:0}
+.box{margin-top:18px;border-left:6px solid var(--yel);padding:12px 16px;background:var(--bg);border-radius:0 12px 12px 0}
+.box p{margin:4px 0}
+.x{color:var(--bad);text-decoration:line-through}.v{color:var(--grn);font-weight:800}
+</style>
+<section id="rules">
+  <div class="w">
+    <h2>The rules at a glance</h2>
+    <p class="lead">Click a word in the table to see an example. Tipp: Mit <b>-body</b> und <b>-one</b> meinst du dasselbe (somebody = someone).</p>
+    <div class="rules">
+      <div>
+        <div class="grid" role="group" aria-label="some any no table">
+          <div class="hd"></div>
+          <div class="hd c-some"><b>some</b>+ Satz, Angebot, Bitte</div>
+          <div class="hd c-any"><b>any</b>Frage, Satz mit not</div>
+          <div class="hd c-no"><b>no</b>Verneinung ohne not</div>
+          <div id="gridCells" style="display:contents"></div>
+        </div>
+      </div>
+      <div>
+        <div class="ex" id="example" aria-live="polite"></div>
+        <div class="box">
+          <p><b>Only one "no" in a sentence!</b> Im Englischen gibt es keine doppelte Verneinung.</p>
+          <p><span class="x">I didn't eat nothing.</span> → <span class="v">I didn't eat anything.</span> / <span class="v">I ate nothing.</span></p>
+        </div>
+        <div class="box">
+          <p><b>Offers and requests</b> (Angebot, Bitte) take <b>some</b> – even though they are questions:</p>
+          <p><span class="v">Would you like some juice?</span> · <span class="v">Can I have some water, please?</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ex-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.ex-head .p{font-weight:800;color:var(--mut)}
+.items{display:grid;gap:10px;counter-reset:n;padding:0;margin:0;list-style:none}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.it::before{counter-increment:n;content:counter(n);font-weight:800;color:#fff;background:var(--red);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;margin-top:2px}
+.it.ok{border-color:var(--grn);background:var(--grnbg)}.it.bad{border-color:var(--bad);background:var(--badbg)}
+.s{font-size:18px}
+.gap{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--mut);text-align:center;font-weight:800;padding:0 4px}
+.it.ok .gap{border-color:var(--grn);color:var(--grn)}.it.bad .gap{border-color:var(--bad);color:var(--bad)}
+.opts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:800}
+.opt:hover{border-color:var(--red)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb{grid-column:2;font-size:15px;margin:4px 0 0;font-weight:600}
+.it.ok .fb{color:var(--grn)}.it.bad .fb{color:var(--bad)}
+.who{font-weight:800;color:var(--red)}
+</style>
+<section id="holiday">
+  <div class="w">
+    <div class="ex-head"><h2>A · Holiday talk</h2><span class="p" id="pA"></span></div>
+    <p class="lead">Mia and Luca meet again at school after the holidays. Choose <b>some</b> or <b>any</b>.</p>
+    <ol class="items" id="listA"></ol>
+  </div>
+</section>
+
+<style>
+.fr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.fr{grid-template-columns:minmax(0,1fr)}.fridge{position:static}}
+.fridge{position:sticky;top:76px;background:light-dark(#eef3f6,#222a2f);border:6px solid light-dark(#c9d4db,#3c474e);border-radius:22px;padding:14px;position:relative}
+.fridge h3{font-size:22px;margin:0 0 8px}
+.shelf{display:flex;flex-wrap:wrap;gap:6px;border-bottom:5px solid light-dark(#c9d4db,#3c474e);padding:10px 0 8px;min-height:60px;align-items:flex-end}
+.food{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:800}
+.food svg{width:46px;height:40px}
+.fridge .note{font-size:14px;color:var(--mut);margin:10px 0 0}
+</style>
+<section id="fridge">
+  <div class="w">
+    <div class="ex-head"><h2>B · The fridge check</h2><span class="p" id="pB"></span></div>
+    <p class="lead">Emma plays football. After the holidays she looks into her fridge before training. Look at the fridge and choose <b>some</b>, <b>any</b> or <b>no</b>.</p>
+    <div class="fr">
+      <div class="fridge" aria-label="Emma's fridge">
+        <h3>Emma's fridge</h3>
+        <div class="shelf" id="sh1"></div>
+        <div class="shelf" id="sh2"></div>
+        <div class="shelf" id="sh3"></div>
+        <p class="note">Everything Emma has is in the picture. What you can't see isn't there.</p>
+      </div>
+      <ol class="items" id="listB"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--soft);font-weight:800;border:2px solid transparent;min-height:40px}
+.chip:hover{border-color:var(--red)}
+.inp{font:inherit;font-size:16px;font-weight:800;width:9.5em;max-width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.it.ok .inp{border-color:var(--grn);color:var(--grn)}.it.bad .inp{border-color:var(--bad);color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:46px;padding:8px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:800}
+.btn.alt{background:var(--soft);color:var(--ink)}
+</style>
+<section id="words">
+  <div class="w">
+    <div class="ex-head"><h2>C · -thing, -body, -where</h2><span class="p" id="pC"></span></div>
+    <p class="lead">New Year at the sports club. Type the right word. Click a word below to put it into the gap you are working on. Then click <b>Check</b>.</p>
+    <div class="bank" id="bank"></div>
+    <ol class="items" id="listC"></ol>
+    <div class="act"><button class="btn" id="checkC">Check</button><button class="btn alt" id="clearC">Clear wrong answers</button></div>
+  </div>
+</section>
+
+<section id="twoways">
+  <div class="w">
+    <div class="ex-head"><h2>D · Two ways to say it</h2><span class="p" id="pD"></span></div>
+    <p class="lead"><b>not … any</b> = <b>no</b> · <b>not … anything</b> = <b>nothing</b> · <b>not … anybody</b> = <b>nobody</b> · <b>not … anywhere</b> = <b>nowhere</b>. Which sentence means the same?</p>
+    <ol class="items" id="listD"></ol>
+  </div>
+</section>
+
+<section id="detective">
+  <div class="w">
+    <div class="ex-head"><h2>E · Grammar detective</h2><span class="p" id="pE"></span></div>
+    <p class="lead">Luca wrote these sentences in his holiday diary. Are they <b>right</b> or <b>wrong</b>?</p>
+    <ol class="items" id="listE"></ol>
+  </div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:220px;font:inherit;font-size:17px;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{padding:4px 12px;border-radius:999px;font-weight:800;font-size:15px;background:var(--line);color:var(--mut)}
+.tag.on{background:var(--grn);color:#fff}
+.goal{font-weight:800;font-size:18px}
+.ideas{background:var(--soft);border-radius:18px;padding:18px 22px}
+.ideas ul{margin:8px 0 0;padding-left:20px}.ideas li{margin:6px 0}
+</style>
+<section id="resolutions">
+  <div class="w">
+    <div class="ex-head"><h2>F · My resolutions for 2027</h2></div>
+    <p class="lead">What do you want to do (or not do) in 2027? Write 4–6 sentences about sports, food or school. Try to use at least <b>5 different</b> words from the list.</p>
+    <div class="res">
+      <div>
+        <label for="res" class="tip">My plans for 2027</label>
+        <textarea id="res" placeholder="In 2027, I want to …"></textarea>
+        <p class="goal" id="goal"></p>
+        <div class="found" id="found"></div>
+        <div class="act"><button class="btn" id="copy">Copy my text</button><span id="copied" class="tip" aria-live="polite"></span></div>
+      </div>
+      <div class="ideas">
+        <h3>Ideas</h3>
+        <ul>
+          <li>I want to eat <b>some</b> fruit every day.</li>
+          <li>I won't drink <b>any</b> energy drinks before a match.</li>
+          <li>I'll learn <b>something</b> new – maybe a new sport.</li>
+          <li><b>Nothing</b> will stop me!</li>
+          <li>I want to go <b>somewhere</b> new in the summer holidays.</li>
+          <li>I'll help <b>somebody</b> in my class.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--red);color:#fff;padding:48px 0;text-align:center}
+.end h2{font-size:clamp(36px,6vw,60px)}
+.end p{font-size:19px;max-width:52ch;margin:0 auto 18px}
+.end .btn{background:var(--yel);color:#1d1714}
+</style>
+<footer class="end">
+  <div class="w">
+    <h2 id="endT">Happy New Year!</h2>
+    <p id="endP"></p>
+    <button class="btn" id="reset">Start again</button>
+  </div>
+</footer>
+
+<script>
+{
+const A=[
+ {t:"<span class='who'>Luca:</span> Hi Mia! Did you get ___ nice presents?",k:"any",w:"Frage → any"},
+ {t:"<span class='who'>Mia:</span> Yes, I got ___ new football boots!",k:"some",w:"Positiver Satz → some"},
+ {t:"<span class='who'>Mia:</span> But I didn't get ___ sweets this year.",k:"any",w:"Satz mit not (didn't) → any"},
+ {t:"<span class='who'>Luca:</span> Would you like ___ of my Christmas cookies?",k:"some",w:"Angebot (Would you like …?) → some"},
+ {t:"<span class='who'>Mia:</span> Thanks! Did you do ___ sport in the holidays?",k:"any",w:"Frage → any"},
+ {t:"<span class='who'>Luca:</span> Yes, I went skiing with ___ friends.",k:"some",w:"Positiver Satz → some"},
+ {t:"<span class='who'>Mia:</span> Cool! There wasn't ___ snow in our village.",k:"any",w:"Satz mit not (wasn't) → any"},
+ {t:"<span class='who'>Luca:</span> Can I have ___ water, please? I'm thirsty.",k:"some",w:"Bitte (Can I have …?) → some"}
+];
+const FOOD={
+ eggs:"<svg viewBox='0 0 46 40'><ellipse cx='14' cy='24' rx='9' ry='12' fill='#fff' stroke='#d9c6b0' stroke-width='2'/><ellipse cx='32' cy='24' rx='9' ry='12' fill='#f4e2c8' stroke='#d9c6b0' stroke-width='2'/></svg>",
+ yoghurt:"<svg viewBox='0 0 46 40'><path d='M10 10h26l-3 28H13z' fill='#fff' stroke='#7bb4e6' stroke-width='2'/><rect x='8' y='6' width='30' height='6' rx='2' fill='#7bb4e6'/></svg>",
+ cheese:"<svg viewBox='0 0 46 40'><path d='M4 32L40 14v18z' fill='#ffd34d' stroke='#e0a400' stroke-width='2'/><circle cx='28' cy='26' r='3' fill='#e0a400'/><circle cx='18' cy='29' r='2' fill='#e0a400'/></svg>",
+ carrots:"<svg viewBox='0 0 46 40'><path d='M12 36L20 8l6 2z' fill='#f28b2c'/><path d='M26 36L32 8l6 2z' fill='#f28b2c'/><path d='M22 8l-2-6M34 8l1-6' stroke='#2e9a5e' stroke-width='3' stroke-linecap='round'/></svg>",
+ water:"<svg viewBox='0 0 46 40'><rect x='16' y='8' width='14' height='30' rx='5' fill='#bfe6ff' stroke='#6aa9d6' stroke-width='2'/><rect x='19' y='3' width='8' height='6' rx='2' fill='#6aa9d6'/></svg>",
+ chocolate:"<svg viewBox='0 0 46 40'><rect x='6' y='10' width='34' height='22' rx='3' fill='#7a4a2a'/><path d='M17 10v22M28 10v22M6 21h34' stroke='#5b3519' stroke-width='2'/><rect x='6' y='22' width='34' height='10' fill='#d23c3c'/></svg>"
+};
+const SHELVES=[["eggs","yoghurt"],["cheese","carrots"],["water","chocolate"]];
+const B=[
+ {t:"There are ___ eggs.",k:"some",w:"Die Eier sind da, positiver Satz → some"},
+ {t:"There isn't ___ milk.",k:"any",w:"Keine Milch, Satz mit not → any"},
+ {t:"There's ___ juice.",k:"no",w:"Kein Saft, aber kein not im Satz → no"},
+ {t:"Is there ___ cheese? – Yes, there is.",k:"any",w:"Frage → any"},
+ {t:"There are ___ carrots.",k:"some",w:"Die Karotten sind da → some"},
+ {t:"There aren't ___ bananas.",k:"any",w:"Satz mit not (aren't) → any"},
+ {t:"There's ___ ham.",k:"no",w:"Kein Schinken, kein not im Satz → no"},
+ {t:"There's ___ chocolate from Christmas – but not before training!",k:"some",w:"Die Schokolade ist da → some"}
+];
+const BANK=["something","anything","nothing","somebody","anybody","nobody","somewhere","anywhere","nowhere"];
+const C=[
+ {t:"I'm so hungry after training! Is there ___ to eat?",k:["anything"],w:"Frage + Sache → anything"},
+ {t:"I looked for my water bottle, but I couldn't find it ___.",k:["anywhere"],w:"not (couldn't) + Ort → anywhere"},
+ {t:"___ left a sports bag in the changing room. Whose is it?",k:["somebody","someone"],w:"Positiver Satz + Person → somebody"},
+ {t:"The fridge is empty. There's ___ in it.",k:["nothing"],w:"Kein not im Satz + Sache → nothing"},
+ {t:"I knocked on the door, but ___ opened it.",k:["nobody","no one"],w:"Niemand, kein not → nobody"},
+ {t:"Let's go ___ warm for our training camp – maybe Spain!",k:["somewhere"],w:"Positiver Satz + Ort → somewhere"},
+ {t:"Did ___ see my new trainers?",k:["anybody","anyone"],w:"Frage + Person → anybody"},
+ {t:"I want to eat ___ healthy before the match – a banana, maybe.",k:["something"],w:"Positiver Satz + Sache → something"},
+ {t:"We stayed at home. We went ___ in the holidays.",k:["nowhere"],w:"Nirgendwohin, kein not → nowhere"},
+ {t:"I don't know ___ about sports nutrition. Can you help me?",k:["anything"],w:"not (don't) + Sache → anything"}
+];
+const D=[
+ {t:"I didn't see anybody at the gym.",o:["I saw anybody at the gym.","I saw nobody at the gym.","I didn't see nobody at the gym."],k:1},
+ {t:"We didn't go anywhere.",o:["We went nowhere.","We went somewhere.","We didn't go nowhere."],k:0},
+ {t:"There isn't anything to drink.",o:["There's anything to drink.","There isn't nothing to drink.","There's nothing to drink."],k:2},
+ {t:"She doesn't eat any sweets.",o:["She eats no sweets.","She eats any sweets.","She doesn't eat no sweets."],k:0},
+ {t:"I haven't got anything for you.",o:["I've got something for you.","I've got nothing for you.","I haven't got nothing for you."],k:1}
+];
+const E=[
+ {t:"I didn't do nothing in the holidays.",k:"wrong",w:"Doppelte Verneinung! → I didn't do anything. / I did nothing."},
+ {t:"Would you like some tea, Grandma?",k:"right",w:"Angebot → some. Richtig!"},
+ {t:"Anybody came to my New Year's party.",k:"wrong",w:"Gemeint ist «niemand» → Nobody came to my party."},
+ {t:"Is there any pasta left from Christmas dinner?",k:"right",w:"Frage → any. Richtig!"},
+ {t:"There isn't some bread for breakfast.",k:"wrong",w:"Satz mit not → There isn't any bread."},
+ {t:"I can't find my skates anywhere.",k:"right",w:"not (can't) + anywhere. Richtig!"},
+ {t:"Nobody didn't help me with the dishes.",k:"wrong",w:"Nur ein «nein» pro Satz → Nobody helped me."},
+ {t:"Can I have some orange juice, please?",k:"right",w:"Bitte → some. Richtig!"}
+];
+const GRID=[
+ ["(alone)",["some","I've got some apples.","Ich habe ein paar Äpfel."],["any","Have you got any apples?","Hast du Äpfel? / I haven't got any. – Ich habe keine."],["no","I've got no apples.","Ich habe keine Äpfel."]],
+ ["-thing",["something","I'd like something to drink.","etwas"],["anything","Do you need anything? – No, I don't need anything.","etwas (Frage) / nichts (mit not)"],["nothing","There's nothing in the fridge.","nichts"]],
+ ["-body",["somebody","Somebody is at the door.","jemand"],["anybody","Is anybody hungry?","jemand (Frage) / niemand (mit not)"],["nobody","Nobody likes cold pasta.","niemand"]],
+ ["-where",["somewhere","My shin pads are somewhere in my bag.","irgendwo"],["anywhere","I can't find my ball anywhere.","irgendwo (Frage) / nirgends (mit not)"],["nowhere","We went nowhere in the holidays.","nirgendwo(hin)"]]
+];
+const TARGET=["some","any","no","something","anything","nothing","somebody","anybody","nobody","someone","anyone","no one","somewhere","anywhere","nowhere"];
+const TOTAL=A.length+B.length+C.length+D.length+E.length;
+const KEY="someany2027";
+let st;
+const $=i=>document.getElementById(i);
+const blank=()=>({a:{},b:{},c:{},cc:{},d:{},e:{},f:"",g:"1-0"});
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?]$/,"");
+const okC=i=>C[i].k.includes(norm(st.c[i]||""));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function gapS(t,val,cls){return t.replace("___",`<span class="gap">${val||"&nbsp;"}</span>`)}
+
+function renderGrid(){
+  $("gridCells").innerHTML=GRID.map((r,ri)=>`<div class="rl">${r[0]}</div>`+[1,2,3].map(ci=>`<button class="cell" data-g="${ri}-${ci-1}" aria-pressed="${st.g===ri+"-"+(ci-1)}">${r[ci][0]}</button>`).join("")).join("");
+  const [ri,ci]=st.g.split("-").map(Number),c=GRID[ri][ci+1];
+  $("example").innerHTML=`<div class="w1">${c[0]}</div><p class="en">${c[1]}</p><p class="de">Deutsch: ${c[2]}</p>`;
+}
+function choiceList(id,data,store,opts,letter){
+  $(id).innerHTML=data.map((q,i)=>{
+    const a=store[i],ok=a!==undefined&&a===q.k;
+    const cls=a===undefined?"":ok?"ok":"bad";
+    return `<li class="it ${cls}"><span class="s">${gapS(q.t,a)}</span><div class="opts">${opts.map(o=>`<button class="opt" data-x="${letter}" data-i="${i}" data-v="${o}" aria-pressed="${a===o}">${o}</button>`).join("")}</div>${a===undefined?"":`<p class="fb">${ok?"Yes! ":"Not quite. "}${ok?q.w:"Try again – Tipp: "+hint(q.w)}</p>`}</li>`;
+  }).join("");
+}
+const hint=w=>w.split("→")[0].trim();
+function renderA(){choiceList("listA",A,st.a,["some","any"],"a")}
+function renderB(){choiceList("listB",B,st.b,["some","any","no"],"b")}
+function renderD(){
+  $("listD").innerHTML=D.map((q,i)=>{const a=st.d[i],ok=a===q.k,cls=a===undefined?"":ok?"ok":"bad";
+    return `<li class="it ${cls}"><span class="s"><b>${q.t}</b></span><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-x="d" data-i="${i}" data-v="${j}" aria-pressed="${a===j}">${o}</button>`).join("")}</div>${a===undefined?"":`<p class="fb">${ok?"Yes! Same meaning.":"Not quite. Remember: only one negative word, and not … any = no."}</p>`}</li>`}).join("");
+}
+function renderE(){
+  $("listE").innerHTML=E.map((q,i)=>{const a=st.e[i],ok=a===q.k,cls=a===undefined?"":ok?"ok":"bad";
+    return `<li class="it ${cls}"><span class="s">«${q.t}»</span><div class="opts">${["right","wrong"].map(o=>`<button class="opt" data-x="e" data-i="${i}" data-v="${o}" aria-pressed="${a===o}">${o}</button>`).join("")}</div>${a===undefined?"":`<p class="fb">${ok?"Well done! ":"Look again. "}${ok?q.w:""}</p>`}</li>`}).join("");
+}
+function markC(i){
+  const li=$("listC").children[i];if(!li)return;
+  const chk=st.cc[i];li.className="it "+(chk?(okC(i)?"ok":"bad"):"");
+  li.querySelector(".fb").textContent=chk?(okC(i)?"Yes! "+C[i].w:"Not quite. Tipp: "+hint(C[i].w)):"";
+}
+function renderC(){
+  $("bank").innerHTML=BANK.map(b=>`<button class="chip" data-b="${b}">${b}</button>`).join("");
+  $("listC").innerHTML=C.map((q,i)=>`<li class="it"><span class="s">${q.t.replace("___",`<input class="inp" id="c${i}" data-c="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${i+1}">`)}</span><p class="fb"></p></li>`).join("");
+  C.forEach((q,i)=>{$("c"+i).value=st.c[i]||"";markC(i)});
+}
+function renderF(){
+  const txt=(st.f||"").toLowerCase();
+  const used=TARGET.filter(w=>new RegExp("\\b"+w.replace(" ","\\s+")+"\\b").test(txt));
+  $("found").innerHTML=TARGET.map(w=>`<span class="tag ${used.includes(w)?"on":""}">${w}</span>`).join("");
+  const n=used.length;
+  $("goal").textContent=n>=5?`Super! You used ${n} different words.`:`You used ${n} of 5 different words.`;
+}
+function score(){
+  let p=0;
+  A.forEach((q,i)=>st.a[i]===q.k&&p++);B.forEach((q,i)=>st.b[i]===q.k&&p++);
+  C.forEach((q,i)=>st.cc[i]&&okC(i)&&p++);D.forEach((q,i)=>st.d[i]===q.k&&p++);E.forEach((q,i)=>st.e[i]===q.k&&p++);
+  const c=(o,d)=>d.filter((q,i)=>o(i)).length;
+  $("pA").textContent=c(i=>st.a[i]===A[i].k,A)+" / "+A.length;
+  $("pB").textContent=c(i=>st.b[i]===B[i].k,B)+" / "+B.length;
+  $("pC").textContent=c(i=>st.cc[i]&&okC(i),C)+" / "+C.length;
+  $("pD").textContent=c(i=>st.d[i]===D[i].k,D)+" / "+D.length;
+  $("pE").textContent=c(i=>st.e[i]===E[i].k,E)+" / "+E.length;
+  $("pts").textContent=p+" / "+TOTAL;
+  $("meter").style.width=(p/TOTAL*100)+"%";
+  $("endT").textContent=p===TOTAL?"Perfect start into 2027!":p>=TOTAL*.75?"Great job!":"Happy New Year!";
+  $("endP").textContent=p===TOTAL?`${p} of ${TOTAL} points. Nobody can stop you this year!`:`You have ${p} of ${TOTAL} points. Is there anything you want to try again? Scroll up and go for it!`;
+  save();
+}
+function renderFridge(){SHELVES.forEach((r,i)=>{$("sh"+(i+1)).innerHTML=r.map(f=>`<span class="food">${FOOD[f]}${f}</span>`).join("")})}
+function renderAll(){renderFridge();renderGrid();renderA();renderB();renderC();renderD();renderE();$("res").value=st.f||"";renderF();score()}
+function keepFocus(fn,sel){const a=document.activeElement,k=a&&a.dataset?[a.dataset.x,a.dataset.i,a.dataset.v,a.dataset.g]:null;fn();if(!k)return;
+  const q=k[3]!==undefined?`[data-g="${k[3]}"]`:`[data-x="${k[0]}"][data-i="${k[1]}"][data-v="${k[2]}"]`;const el=document.querySelector(q);if(el)el.focus({preventScroll:true})}
+
+let lastC=0,resetArm=false;
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");
+  if(g){st.g=g.dataset.g;keepFocus(renderGrid);save();return}
+  const o=e.target.closest(".opt");
+  if(o){const x=o.dataset.x,i=+o.dataset.i,v=x==="d"?+o.dataset.v:o.dataset.v;st[x][i]=v;
+    keepFocus({a:renderA,b:renderB,d:renderD,e:renderE}[x]);score();return}
+  const b=e.target.closest("[data-b]");
+  if(b){const inp=$("c"+lastC);inp.value=b.dataset.b;st.c[lastC]=inp.value;st.cc[lastC]=false;markC(lastC);score();
+    const nx=C.findIndex((q,i)=>i>lastC&&!(st.c[i]||"").trim());if(nx>=0){lastC=nx;$("c"+nx).focus()}else inp.focus();return}
+});
+$("listC").addEventListener("focusin",e=>{if(e.target.dataset.c!==undefined)lastC=+e.target.dataset.c});
+$("listC").addEventListener("input",e=>{const i=+e.target.dataset.c;st.c[i]=e.target.value;st.cc[i]=false;markC(i);score()});
+$("listC").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.c!==undefined){const i=+e.target.dataset.c;st.cc[i]=true;markC(i);score();const n=$("c"+(i+1));if(n)n.focus()}});
+$("checkC").addEventListener("click",()=>{C.forEach((q,i)=>{if((st.c[i]||"").trim())st.cc[i]=true;markC(i)});score()});
+$("clearC").addEventListener("click",()=>{C.forEach((q,i)=>{if(st.cc[i]&&!okC(i)){st.c[i]="";st.cc[i]=false;$("c"+i).value=""}markC(i)});score()});
+$("res").addEventListener("input",e=>{st.f=e.target.value;renderF();save()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(st.f||"");$("copied").textContent="Copied!"}catch(err){$("copied").textContent="Copy didn't work – select the text and press Ctrl+C."}});
+$("reset").addEventListener("click",e=>{
+  if(!resetArm){resetArm=true;e.target.textContent="Sure? Click again to delete everything";setTimeout(()=>{resetArm=false;e.target.textContent="Start again"},4000);return}
+  resetArm=false;e.target.textContent="Start again";st=blank();renderAll();scrollTo({top:0});
+});
+
+function start(d){
+  let s=d&&d.a?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+  st=Object.assign(blank(),s||{});
+  renderAll();
+  window.claude?.hot?.snapshot?.(()=>st);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

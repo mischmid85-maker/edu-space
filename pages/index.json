@@ -40,7 +40,12 @@
           "folders": {
             "02 Erlebnisse aus der Arbeitswelt": {
               "files": [],
-              "folders": {}
+              "folders": {
+                "W1 Geschichten-Club": {
+                  "files": [],
+                  "folders": {}
+                }
+              }
             }
           }
         },

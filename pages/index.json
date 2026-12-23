@@ -42,7 +42,20 @@
               "files": [],
               "folders": {
                 "W1 Geschichten-Club": {
-                  "files": [],
+                  "files": [
+                    {
+                      "name": "1798036418120-ueberarbeitungsscheibe_1.html",
+                      "path": "pages/deutsch/Deutsch 7/02 Erlebnisse aus der Arbeitswelt/W1 Geschichten-Club/1798036418120-ueberarbeitungsscheibe_1.html"
+                    },
+                    {
+                      "name": "1798036419603-ueberarbeitungsscheibe_2.html",
+                      "path": "pages/deutsch/Deutsch 7/02 Erlebnisse aus der Arbeitswelt/W1 Geschichten-Club/1798036419603-ueberarbeitungsscheibe_2.html"
+                    },
+                    {
+                      "name": "1798036420973-ueberarbeitungsscheibe_3.html",
+                      "path": "pages/deutsch/Deutsch 7/02 Erlebnisse aus der Arbeitswelt/W1 Geschichten-Club/1798036420973-ueberarbeitungsscheibe_3.html"
+                    }
+                  ],
                   "folders": {}
                 }
               }

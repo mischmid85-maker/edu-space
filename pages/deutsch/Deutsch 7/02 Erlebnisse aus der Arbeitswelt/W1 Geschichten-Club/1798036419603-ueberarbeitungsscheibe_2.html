@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Überarbeitungsscheibe 2</title>
+<meta name="claude:search" content="Interaktive Überarbeitungsscheibe für den Deutschunterricht. Ein Klick auf die runde Papierscheibe dreht sie weiter, und im Ausschnitt erscheinen Fragen zu Sprache und Ausdruck, mit denen man den eigenen Text prüft. Weisse Deckscheibe auf blauem Grund; auch Drehscheibe, Kriterienrad oder Feedback-Rad genannt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&family=Work+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#9cc6ee,#13304d);--ink:light-dark(#1b1f1c,#edf4fb);--mark:light-dark(#c9bcea,#5a4694);--btn:light-dark(#1b1f1c,#edf4fb);--btnink:light-dark(#fff,#13304d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Bitter,Georgia,serif;overflow-x:clip}
+main{min-height:100%;max-width:1240px;margin:auto;padding:20px 16px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "wheel" "ctrl" "foot";align-content:center;justify-items:center;gap:12px}
+h1,button,.pos,footer,.unit,svg{font-family:"Work Sans",Arial,sans-serif}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:". wheel" "head wheel" "ctrl wheel" "foot wheel";grid-template-rows:1fr auto auto 1fr;justify-items:start;column-gap:40px;padding-inline:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{grid-area:head;text-align:center}
+.unit{margin:0 0 10px;font-size:clamp(13px,3.4vw,14px)}
+h1{margin:0;font-size:clamp(27px,4.2vw,42px);line-height:1.15;font-weight:600}
+h1 span{background:var(--mark);padding:.08em .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+header p:last-child{margin:14px auto 0;max-width:36ch}
+@media(min-width:900px){h1{font-size:clamp(24px,2.75vw,36px)}header{text-align:left}header p:last-child{margin-inline:0}}
+</style>
+<header>
+<p class="unit">2 Erlebnisse aus der Arbeitswelt | W1 Geschichten-Club</p>
+<h1><span>Überarbeitungsscheibe&nbsp;2</span></h1>
+<p>Prüfe deinen Text mit den Fragen im Ausschnitt. Klicke auf die Scheibe, um sie weiterzudrehen.</p>
+</header>
+
+<style>
+.stage{grid-area:wheel;width:100%;overflow:hidden;display:flex;justify-content:center;padding-block:6px 10px}
+#wheel{flex:none;display:block;width:clamp(500px,92vw,640px);aspect-ratio:1;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+#wheel:focus-visible .focus{stroke:#5a4694;stroke-width:5}
+#disc{transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+#wheel.drag{cursor:grabbing}#wheel.drag #disc{transition:none}
+#disc text{font-size:17.5px;font-weight:500;text-anchor:middle;fill:#1b1f1c}
+@media(max-width:560px){.stage{width:calc(100% + 32px)}.copy{display:none}}
+@media(min-width:900px){.stage{align-self:center;grid-row:1/-1}#wheel{width:max(520px,min(100%,92vh))}}
+</style>
+<div class="stage">
+<svg id="wheel" viewBox="-300 -300 600 600" role="button" tabindex="0" aria-label="Scheibe weiterdrehen">
+<defs>
+<clipPath id="rim"><circle r="290"/></clipPath>
+<path id="cover" d="M165.2 227.3A281 281 0 1 0-165.2 227.3L0 0Z"/>
+<path id="hubarc" d="M-61 0A61 61 0 0 0 61 0"/>
+<path id="copyarc" d="M125-216.5A250 250 0 0 1 250 0"/>
+<path id="hintarc" d="M-196 0A196 196 0 0 1 196 0"/>
+<marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7a63bd"/></marker>
+</defs>
+<circle cx="5" cy="8" r="290" opacity=".16"/>
+<g id="disc"></g>
+<g clip-path="url(#rim)"><use href="#cover" x="5" y="8" opacity=".15"/></g>
+<use href="#cover" fill="#fff"/>
+<path d="M-112-126A168 168 0 0 1 112-126" fill="none" stroke="#7a63bd" stroke-width="5" marker-end="url(#tip)"/>
+<text font-size="19" font-weight="600" fill="#1b1f1c" text-anchor="middle"><textPath href="#hintarc" startOffset="50%">Klicken zum Drehen</textPath></text>
+<text class="copy" font-size="11" fill="#1b1f1c"><textPath href="#copyarc">Deutsch Sieben © Lehrmittelverlag Zürich</textPath></text>
+<circle r="80" fill="#6aabe1" stroke="#1b1f1c" stroke-width="1.6"/>
+<text font-size="17" font-weight="600" fill="#1b1f1c" text-anchor="middle"><textPath href="#hubarc" startOffset="50%">Sprache und Ausdruck</textPath></text>
+<circle cx="1.5" cy="2.5" r="12" opacity=".25"/><circle r="12" fill="#c79a3a"/><circle cx="-3" cy="-3.5" r="4.5" fill="#f0d48c"/>
+<circle class="focus" r="294" fill="none"/>
+</svg>
+</div>
+
+<style>
+.ctrl{grid-area:ctrl;display:flex;align-items:center;gap:14px}
+button{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--btn);color:var(--btnink);font-size:16px;font-weight:600;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pos{font-size:16px;font-weight:500;white-space:nowrap}
+footer{grid-area:foot;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:900px){.ctrl{margin-top:14px}footer{align-self:end}}
+</style>
+<div class="ctrl">
+<button id="prev" type="button">Zurück</button>
+<span class="pos" id="pos">Feld 1 von 5</span>
+<button id="next" type="button">Weiter</button>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+<footer>Deutsch Sieben © Lehrmittelverlag Zürich</footer>
+</main>
+<script>
+{
+// Jedes Feld: Liste von Fragen, jede Frage als Liste von Zeilen
+const fields=[
+ [["Sind die Sätze","abwechslungsreich gestaltet?"],["Variieren Satzlänge, Satzanfänge","und Satzverknüpfungen?"]],
+ [["Passt die Zeitform zum","beschriebenen Inhalt?"],["Gibt es unpassende","Zeitwechsel?"]],
+ [["Passen die Wörter","und der Satzbau","zur Textsorte?"]],
+ [["Sind die Wörter","aussagekräftig und genau","(z. B. Der Astronaut",'<tspan text-decoration="line-through">geht</tspan> schwebt in seine',"Schlafkabine)?"]],
+ [["Werden","Wortwiederholungen","vermieden?"]]
+];
+const N=fields.length,STEP=360/N,LINE=20.5,GAP=8;
+const $=id=>document.getElementById(id),wheel=$('wheel'),disc=$('disc');
+disc.innerHTML='<circle r="290" fill="#d6e6f7"/>'+fields.map((qs,i)=>{
+  const h=qs.flat().length*LINE+(qs.length-1)*GAP;
+  let y=199-h/2+15;
+  const t=qs.map(q=>{const s=q.map(l=>{const r=`<text y="${y}">${l}</text>`;y+=LINE;return r}).join('');y+=GAP;return s}).join('');
+  return `<g transform="rotate(${-STEP*i})"><path d="M0 0L170.5 234.6" stroke="#1b1f1c" stroke-width="1.4"/>${t}</g>`;
+}).join('');
+
+let rot=0,drag=null,moved=false;
+const show=()=>disc.style.transform=`rotate(${rot}deg)`;
+const settle=say=>{
+  rot=Math.round(rot/STEP)*STEP;show();
+  const i=((Math.round(rot/STEP)%N)+N)%N;
+  $('pos').textContent=`Feld ${i+1} von ${N}`;
+  if(say)$('live').textContent=fields[i].map(q=>q.join(' ')).join(' ').replace(/<[^>]*>geht<[^>]*> schwebt/,'nicht geht, sondern schwebt');
+};
+const turn=d=>{rot+=d*STEP;settle(true)};
+const angle=e=>{const b=wheel.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI};
+
+wheel.addEventListener('pointerdown',e=>{
+  if(e.button)return;
+  moved=false;drag={a:angle(e),x:e.clientX,y:e.clientY};
+  wheel.setPointerCapture(e.pointerId);
+});
+wheel.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+  if(!moved){moved=true;drag.a=angle(e);wheel.classList.add('drag')}
+  const a=angle(e);let d=a-drag.a;
+  if(d>180)d-=360;if(d<-180)d+=360;
+  drag.a=a;rot+=d;show();
+});
+const end=()=>{if(!drag)return;drag=null;wheel.classList.remove('drag');if(moved)settle(true)};
+wheel.addEventListener('pointerup',end);
+wheel.addEventListener('pointercancel',end);
+wheel.addEventListener('click',()=>{if(moved){moved=false;return}turn(1)});
+wheel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(1)}});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+$('next').addEventListener('click',()=>turn(1));
+$('prev').addEventListener('click',()=>turn(-1));
+settle(false);
+}
+</script>
+</body>
+</html>

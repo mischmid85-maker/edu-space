@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formative Lernkontrolle: Nomen</title>
+<style>
+:root{
+  --ink:#1f2a37; --muted:#5b6675; --line:#dde3ea; --bg:#f6f4ef; --card:#ffffff;
+  --brand:#1d5c63; --brand-2:#2f8f83; --accent:#e9a23b; --ok:#2e7d4f; --ok-bg:#e6f4ec;
+  --bad:#b3412f; --bad-bg:#fbe9e5; --tip:#8a5a00; --tip-bg:#fff4dc; --sol:#3e4fa0; --sol-bg:#ebeefb;
+  --yellow:#ffe36e; --green:#9fe0a8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px}
+button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top-inner{max-width:960px;margin:0 auto;padding:10px 18px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:1.15rem;margin:0;font-weight:700;flex:1;min-width:200px}
+.progress{flex:1;min-width:160px;max-width:300px}
+.progress .bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress small{display:block;font-size:.75rem;opacity:.9;margin-top:2px}
+.btn{border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;background:var(--brand);color:#fff;transition:transform .05s,filter .15s}
+.btn:hover{filter:brightness(1.1)} .btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.light{background:#fff;color:var(--brand)}
+.btn.accent{background:var(--accent);color:#2b1d00}
+.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+main{max-width:960px;margin:0 auto;padding:18px 18px 80px}
+.intro{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:22px}
+.intro h2{margin:0 0 6px;font-size:1.4rem}
+.fields{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.fields label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:3px}
+.fields input{padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;min-width:200px;color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.rule{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.rule b{display:block;color:var(--brand)}
+.area{margin:30px 0 10px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);font-weight:700;border-bottom:2px solid var(--brand);padding-bottom:4px}
+.round-title{margin:40px 0 6px;font-size:1.5rem;color:var(--brand)}
+.round{scroll-margin-top:130px}
+.block{scroll-margin-top:130px;background:var(--card);border-radius:16px;padding:18px 20px 16px;margin:14px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.block-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.block h3{margin:0;font-size:1.15rem}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;background:var(--bg);padding:3px 10px;border-radius:20px}
+.lz{display:flex;gap:10px;align-items:flex-start;background:#eef6f4;border-left:4px solid var(--brand-2);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:.93rem}
+.lz .tag{font-weight:700;color:var(--brand);white-space:nowrap}
+.instr{margin:8px 0 12px;color:var(--ink)}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;transition:border-color .2s,background .2s}
+.item.ok{border-color:var(--ok);background:var(--ok-bg)}
+.item.fail{border-color:var(--sol);background:var(--sol-bg)}
+.item-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.num{font-weight:700;color:var(--muted);min-width:1.6em}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--brand-2)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.sol{background:var(--sol);border-color:var(--sol);color:#fff}
+.opt:disabled{cursor:default}
+.opts.vertical{flex-direction:column;align-items:stretch}
+.opts.vertical .opt{text-align:left}
+.gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--ink);text-align:center;font-weight:700;padding:0 4px}
+u.n{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+input.ans,select.ans{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input.ans{min-width:220px;flex:1;max-width:360px}
+input.ans:disabled,select.ans:disabled{background:transparent;border-color:transparent;color:var(--ink);font-weight:600}
+textarea.ans{width:100%;min-height:52px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;resize:vertical}
+.fb{margin-top:8px;font-size:.93rem;padding:7px 10px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.tip{background:var(--tip-bg);color:var(--tip)}
+.fb.sol{background:var(--sol-bg);color:var(--sol)}
+.fb b{font-weight:700}
+.word-label{font-weight:600;min-width:7em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+/* word cloud */
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;padding:18px;border:2px dashed var(--line);border-radius:18px;background:#fbfaf7}
+.cw{cursor:pointer;border-radius:8px;padding:2px 8px;border:2px solid transparent;user-select:none;font-weight:700;letter-spacing:.03em;transition:background .15s}
+.cw:hover{background:#eef3f6}
+.cw.on{background:var(--accent);color:#2b1d00}
+.cw.r-ok{background:var(--ok);color:#fff}
+.cw.r-miss{border:2px dashed var(--sol);color:var(--sol);background:var(--sol-bg)}
+.cw.r-false{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+/* text marking */
+.mtext{line-height:2.3;font-size:1.05rem;background:#fbfaf7;border-radius:12px;padding:12px 16px;border:1.5px solid var(--line)}
+.mtext h4{margin:0 0 4px;font-size:1.1rem}
+.tw{cursor:pointer;border-radius:5px;padding:1px 1px;white-space:nowrap}
+.tw:hover{background:#eef3f6}
+.tw .f{display:inline-block}
+.tw.on .f{text-transform:uppercase;background:var(--accent);border-radius:3px;padding:0 2px;color:#2b1d00}
+.tw.y{background:var(--yellow)} .tw.g{background:var(--green)}
+.tw.r-ok{box-shadow:0 0 0 2px var(--ok)}
+.tw.r-ok .f{text-transform:uppercase}
+.tw.r-miss{outline:2px dashed var(--sol);outline-offset:1px;color:var(--sol)}
+.tw.r-miss .f{text-transform:uppercase;font-weight:800}
+.tw.r-false{text-decoration:line-through;color:var(--bad);background:var(--bad-bg)}
+.tw.locked,.cw.locked{cursor:default}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.block-actions{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.meaning-q{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.example{font-style:italic}
+/* evaluation */
+.eval{text-align:left;scroll-margin-top:130px;background:var(--card);border-radius:16px;padding:20px 22px;margin:26px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:6px solid var(--accent)}
+.eval h2{margin:0 0 4px}
+.total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.total .big{font-size:2rem;font-weight:800;color:var(--brand)}
+.lz-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.lz-table th{text-align:left;color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding:6px;border-bottom:2px solid var(--line)}
+.lz-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.meter{height:10px;background:#edf0f3;border-radius:6px;overflow:hidden;min-width:90px}
+.meter i{display:block;height:100%}
+.lvl{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.lvl-0{background:var(--bad-bg);color:var(--bad)} .lvl-1{background:var(--tip-bg);color:var(--tip)}
+.lvl-2{background:#e3f1f6;color:#1d5c7a} .lvl-3{background:var(--ok-bg);color:var(--ok)}
+.next{margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:12px}
+.warn{background:var(--tip-bg);color:var(--tip);padding:10px 12px;border-radius:10px;margin-top:10px}
+.center{text-align:center}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.dialog{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.dialog h3{margin:0 0 8px}
+.dialog label{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:.95rem}
+.dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.status{font-size:.9rem;margin-top:10px;color:var(--muted)}
+.status a{color:var(--brand);font-weight:600}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{max-width:960px;margin:0 auto;padding:0 14px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab{background:transparent;border:0;color:#d7ecea;padding:8px 13px 10px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:7px;font-size:.92rem}
+.tab:hover{background:rgba(255,255,255,.1);color:#fff}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--brand)}
+.tab .n{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.2);font-size:.75rem}
+.tab[aria-selected="true"] .n{background:var(--brand);color:#fff}
+.tab .bd{font-size:.72rem;background:rgba(255,255,255,.18);border-radius:10px;padding:1px 7px;font-weight:700}
+.tab .bd:empty{display:none}
+.tab[aria-selected="true"] .bd{background:#e1ecea}
+.tab .bd.done{background:var(--ok);color:#fff}
+.tab[hidden]{display:none}
+.panel[hidden]{display:none}
+.phead{margin:4px 0 6px}
+.phead h2{margin:0 0 6px;font-size:1.45rem;color:var(--brand)}
+.phead .lzlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--muted)}
+.phead .lzlist b{color:var(--brand)}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.ov{background:var(--card);border-radius:16px;padding:18px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ov h3{margin:0 0 10px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ov-card{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:#fff;text-align:left;color:var(--ink)}
+.ov-card:hover{border-color:var(--brand-2)}
+.ov-card b{color:var(--brand)}
+.ov-card small{color:var(--muted);font-size:.83rem;line-height:1.35}
+.estatus{background:var(--card);border-radius:16px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:10px}
+.estatus .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.estatus .row:last-child{border-bottom:0}
+.dekl{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:8px;flex:1;min-width:280px}
+.dekl label{display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:2px}
+.dekl input.ans{min-width:0;max-width:none;width:100%}
+.inl{display:inline-block;min-width:170px;max-width:240px;margin:0 4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:.93rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.toast a{color:#ffd27a;font-weight:600}
+.fb .note{margin-top:4px;font-weight:600}
+.selfcheck{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:.92rem;color:var(--muted)}
+.selfcheck[hidden]{display:none}
+.warn-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.scale{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:600px){
+  body{font-size:16px} .top h1{font-size:1rem} input.ans{min-width:0;flex:1 1 150px}
+  .top{top:calc(-1 * var(--hdr,0px))}
+  main{padding:14px 10px 60px} .block{padding:14px 12px} .intro,.ov,.eval{padding:16px 14px}
+  .item-row>span[style*="min-width:2"]{min-width:0!important;flex:1 1 75%!important}
+  .word-label[style]{min-width:0!important}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .dekl{grid-template-columns:1fr;min-width:0;flex:1 1 100%} .dekl input.ans{flex:none}
+  .inl{min-width:130px;max-width:100%}
+  .lz{flex-direction:column;gap:2px}
+  .mcol,.lz-table thead{display:none}
+  .lz-table,.lz-table tbody{display:block}
+  .lz-table tr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .lz-table td{border:0;padding:0} .lz-table td:first-child{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <h1>Formative Lernkontrolle: Nomen</h1>
+  <div class="progress"><div class="bar"><i id="pbar"></i></div><small id="ptext">0 von 0 Aufgaben gelöst</small></div>
+  <div class="tbtns">
+    <button class="btn light" id="saveBtn" title="Aktuellen Stand als JSON-Datei auf dem Computer speichern">Speichern</button>
+    <button class="btn light" id="loadBtn" title="Gespeicherten Stand (JSON-Datei) wieder laden">Laden</button>
+    <button class="btn accent" id="pdfBtn" title="Lernkontrolle als PDF zum Ausdrucken erstellen">PDF</button>
+  </div>
+  <input type="file" id="loadFile" accept=".json,application/json" hidden>
+</div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Register"></nav>
+</header>
+
+<main id="app">
+  <section class="intro" id="intro">
+    <h2>Nomen – Wie gut kannst du es schon?</h2>
+    <p style="margin:0">Diese Lernkontrolle zeigt dir, wo du stehst. Sie zählt nicht für die Note. Zu jeder Aufgabe siehst du das Lernziel, das überprüft wird.</p>
+    <div class="fields">
+      <label>Name<input id="fName" autocomplete="off"></label>
+      <label>Klasse<input id="fClass" autocomplete="off"></label>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>1. Versuch falsch?</b>Du erhältst einen Tipp und darfst es nochmals versuchen.</div>
+      <div class="rule"><b>2. Versuch falsch?</b>Dann wird dir die richtige Lösung angezeigt.</div>
+      <div class="rule"><b>Punkte</b>1. Versuch: 1 Punkt, 2. Versuch: ½ Punkt. In den Aufgaben 1, 2 und 10 kostet jedes fehlende oder falsch markierte Wort ½ Punkt pro Versuch.</div>
+      <div class="rule"><b>Am Schluss</b>Gesamtauswertung pro Lernziel und neue Übungen für deine Fehler.</div>
+      <div class="rule"><b>Speichern &amp; Laden</b>«Speichern» lädt deinen Stand als Datei herunter. Mit «Laden» machst du später dort weiter.</div>
+    </div>
+  </section>
+  <div id="panels"></div>
+</main>
+
+<div class="modal" id="pdfModal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+    <h3 id="pdfTitle">Lernkontrolle als PDF</h3>
+    <p style="margin:0 0 6px;color:var(--muted);font-size:.93rem">Für alle, die lieber auf Papier arbeiten. Das PDF enthält dieselben Aufgaben wie die Webseite.</p>
+    <label><input type="checkbox" id="optSol"> Lösungsblatt anhängen (zur Selbstkorrektur)</label>
+    <label><input type="checkbox" id="optName" checked> Name und Klasse von der Webseite übernehmen</label>
+    <div class="row">
+      <button class="btn ghost" id="pdfCancel">Abbrechen</button>
+      <button class="btn" id="pdfMake">PDF erstellen</button>
+    </div>
+    <div class="status" id="pdfStatus"></div>
+  </div>
+</div>
+
+<div class="modal" id="loadModal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="loadTitle">
+    <h3 id="loadTitle">Gespeicherten Stand laden?</h3>
+    <p id="loadInfo" style="margin:0;font-size:.95rem"></p>
+    <p style="margin:8px 0 0;color:var(--muted);font-size:.9rem">Achtung: Was du jetzt auf dieser Seite gelöst hast, wird dabei ersetzt.</p>
+    <div class="row">
+      <button class="btn ghost" id="loadCancel">Abbrechen</button>
+      <button class="btn" id="loadOk">Laden</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="restartModal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="restartTitle">
+    <h3 id="restartTitle">Wirklich neu starten?</h3>
+    <p style="margin:0;font-size:.95rem">Deine Antworten und die Auswertung werden gelöscht. Speichere zuerst, wenn du sie behalten willst.</p>
+    <div class="row">
+      <button class="btn ghost" id="restartCancel">Abbrechen</button>
+      <button class="btn ghost" id="restartSave">Speichern</button>
+      <button class="btn" id="restartOk">Neu starten</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= DATEN ================= */
+const LZ = {
+  1:{short:"Nomen erkennen", text:"Ich kann mit der Nomenprobe oder mit Signalwörtern und Signalmorphemen Nomen erkennen."},
+  2:{short:"Nomen im Text grossschreiben", text:"Ich kann in einem Text die Nomen erkennen und diese grossschreiben."},
+  3:{short:"Nomen ableiten", text:"Ich kann aus Wörtern Nomen bilden, indem ich eine entsprechende Endung anfüge."},
+  4:{short:"Artikel setzen", text:"Ich kann den richtigen Artikel vor ein Nomen im Singular setzen."},
+  5:{short:"Geschlecht bestimmen", text:"Ich kann das Geschlecht des Nomens innerhalb eines Satzes bestimmen und dieses mit den Fachbegriffen angeben."},
+  6:{short:"Bedeutungsunterschiede", text:"Ich kann den Bedeutungsunterschied gleichlautender Nomen mit unterschiedlichem Artikel mit Hilfe eines Satzes aufzeigen."},
+  7:{short:"Zahl bestimmen", text:"Ich kann bei einem Nomen die Zahl bestimmen und mit den Fachbegriffen angeben."},
+  8:{short:"Pluralformen bilden", text:"Ich kann Nomen in die richtige Pluralform setzen und den Artikel der Zahl anpassen."},
+  9:{short:"Nur Singular / nur Plural", text:"Ich kenne Nomen, von denen es nur eine Plural- bzw. Singularform gibt."},
+  10:{short:"Fall bestimmen", text:"Ich kann mit der Frageprobe und der Ersatzprobe den Fall eines Nomens bestimmen."},
+  11:{short:"Nomen deklinieren", text:"Ich kann Nomen mit ihren Begleitern in den verlangten Fall setzen."},
+  12:{short:"Fallfehler verbessern", text:"Ich kann Fallfehler erkennen und verbessern."}
+};
+const AREAS = {A:"Teilbereich: Nomen erkennen", B:"Teilbereich: Das Geschlecht des Nomens", C:"Teilbereich: Die Zahl des Nomens", D:"Teilbereich: Die vier Fälle"};
+const AREA_NO = {A:1,B:2,C:3,D:4};
+
+const TYPES = {
+  cloud:{area:"A", lz:1, title:"Nomen in der Wortwolke erkennen",
+    instr:"Klicke in der Wortwolke alle Nomen an. Ein zweiter Klick entfernt die Markierung. Prüfe am Schluss mit «Überprüfen».",
+    pdf:"Umkreise in der Wortwolke alle Nomen."},
+  caps:{area:"A", lz:2, title:"Grossschreibung im Text",
+    instr:"Klicke alle Wörter an, deren Anfangsbuchstabe grossgeschrieben werden muss. Die Satzanfänge sind bereits richtig. Tipp: Lies zuerst den ganzen Text einmal durch, damit du eine Übersicht hast.",
+    pdf:"Markiere alle Anfangsbuchstaben, welche grossgeschrieben werden müssen. Die Satzanfänge sind bereits richtig. Tipp: Lies zuerst den ganzen Text einmal durch."},
+  derive:{area:"A", lz:3, title:"Nomen ableiten",
+    instr:"Leite von jedem Wort ein Nomen ab, indem du eine Endung anfügst. Wähle auch den bestimmten Artikel. Erlaubte Endungen: -erei, -heit, -keit, -ling, -nis, -ung, -tum, -schaft.",
+    pdf:"Leite von jedem Wort ein Nomen ab, indem du eine Endung anfügst. Schreibe auch den bestimmten Artikel dazu. Erlaubte Endungen: -erei, -heit, -keit, -ling, -nis, -ung, -tum, -schaft."},
+  article:{area:"B", lz:4, title:"Den richtigen Artikel setzen",
+    instr:"Wähle den richtigen bestimmten Artikel. Achtung: Hier sind lauter knifflige Nomen versammelt! Bei einigen sind zwei Artikel richtig, dann genügt einer.",
+    pdf:"Setze den richtigen bestimmten Artikel. Achtung: knifflige Nomen! Bei einigen Nomen sind zwei Artikel richtig."},
+  gap:{area:"B", lz:5, title:"Artikel im Satz einfügen",
+    instr:"Füge den richtigen Artikel ein. Achte darauf, was das Nomen in diesem Satz bedeutet.",
+    pdf:"Füge den richtigen Artikel ein. Achte darauf, was das Nomen in diesem Satz bedeutet."},
+  genus:{area:"B", lz:5, title:"Das Geschlecht bestimmen",
+    instr:"Bestimme das Geschlecht des unterstrichenen Nomens mit dem passenden Fachbegriff.",
+    pdf:"Bestimme das Geschlecht des unterstrichenen Nomens. Schreibe den passenden (ausgeschriebenen) Fachbegriff auf."},
+  meaning:{area:"B", lz:6, title:"Gleiches Nomen – andere Bedeutung",
+    instr:"Bilde mit jedem Nomen einen ganzen Satz, sodass die Bedeutung klar wird – auch im Unterschied zum gleichen Nomen mit einem anderen Artikel. Wähle danach aus, welche Bedeutung das Nomen hat.",
+    pdf:"Bilde mit jedem Nomen einen ganzen Satz, sodass die Bedeutung klar wird. Der Unterschied zum gleichen Nomen mit einem anderen Artikel muss durch deinen Satz deutlich werden."},
+  zahl:{area:"C", lz:7, title:"Singular oder Plural?",
+    instr:"Steht das unterstrichene Nomen im Singular oder im Plural? Achtung: Hier gibt nur der 1. Versuch einen Punkt.",
+    pdf:"Steht das unterstrichene Nomen im Singular oder im Plural? Kreuze an."},
+  plural:{area:"C", lz:8, title:"Ausdrücke in den Plural setzen",
+    instr:"Setze die Ausdrücke inklusive Artikel in den Plural. Passe auch die Adjektive an. Gibt es keinen Plural, schreibe einen Strich (-).",
+    pdf:"Setze die Ausdrücke inklusive Artikel in den Plural. Passe auch die Adjektive an. Gibt es keinen Plural, schreibe einen Strich (–)."},
+  mark2:{area:"C", lz:9, title:"Nur Plural oder nur Singular",
+    instr:"Färbe die Nomen, die es nur im Plural gibt, gelb und die Nomen, die es nur im Singular gibt, grün. Klicke ein Nomen 1× für gelb, 2× für grün, 3× zum Entfernen.",
+    pdf:"Markiere mit Gelb jene Nomen, die es nur im Plural gibt. Markiere mit Grün jene Nomen, die es nur im Singular gibt."},
+  fall:{area:"D", lz:10, title:"Den Fall bestimmen",
+    instr:"Bestimme den Fall des unterstrichenen Ausdrucks. Hilf dir mit der Frageprobe (Wer oder was? Wessen? Wem? Wen oder was?) oder mit der Ersatzprobe: Setze das Fantasiewort «der Mork» ein (der, des, dem, den Mork).",
+    pdf:"Bestimme den Fall des unterstrichenen Ausdrucks mit der Frageprobe oder der Ersatzprobe. Schreibe den Fall auf. Ersatzprobe: Setze das Fantasiewort «der Mork» ein (der, des, dem, den Mork)."},
+  form:{area:"D", lz:11, title:"In den richtigen Fall setzen",
+    instr:"Setze den Ausdruck in der Klammer in den richtigen Fall und schreibe ihn in die Lücke.",
+    pdf:"Setze den Ausdruck in der Klammer in den richtigen Fall und schreibe ihn in die Lücke."},
+  dekl:{area:"D", lz:11, title:"Nomen in alle Fälle setzen",
+    instr:"Setze die Nomen mit dem bestimmten Artikel in alle Fälle. Tipp: Überlege dir für jeden Fall einen kurzen Satz (z. B. «Ich denke an …» für den Akkusativ).",
+    pdf:"Setze die Nomen mit dem bestimmten Artikel in alle Fälle."},
+  fix:{area:"D", lz:12, title:"Fallfehler verbessern",
+    instr:"In jedem Satz steckt ein Fallfehler. Klicke ihn zuerst an. Schreibe dann den unterstrichenen Ausdruck richtig auf.",
+    pdf:"In jedem Satz steckt ein Fallfehler. Unterstreiche ihn und schreibe den ganzen Ausdruck richtig auf die Linie."}
+};
+
+/* --- Wortwolke --- k: s=Signalmorphem, a=abstrakt/Gefühl, n=Name, t=Gegenstand/Lebewesen */
+const CLOUD_MAIN = {
+  nouns:[["ZEUGNIS","s"],["TRAURIGKEIT","s"],["FRÜHLING","s"],["MANNSCHAFT","s"],["WOHNUNG","s"],["REICHTUM","s"],["FREUDE","a"],["GEDULD","a"],["ELEFANT","t"],["LUZERN","n"]],
+  others:["SCHNELL","LEISE","SCHREIBT","OBWOHL","HINTER","UNSER","GLÜCKLICH","DIESER","VIELLEICHT","LACHTE"]
+};
+const CLOUD_POOL = {
+  nouns:[["ÄRGERNIS","s"],["KÄLTE","a"],["NEUGIER","a"],["LEHRERIN","t"],["BÄCKEREI","s"],["ERLEBNIS","s"],["FREIHEIT","s"],["HOFFNUNG","s"],["FEINDSCHAFT","s"],["SCHMETTERLING","s"],["WUT","a"],["MUT","a"],["TISCH","t"],["GENF","n"],["KATZE","t"],["HEIMAT","a"],["TAPFERKEIT","s"],["ZEITUNG","s"],["GEHEIMNIS","s"],["ANNA","n"],["SEHNSUCHT","a"],["RUCKSACK","t"],["EIGENTUM","s"],["LIEBLING","s"]],
+  others:["MÜDE","NIEMALS","ABER","ERKLÄRT","SPIELST","DURCH","WEIL","UNTER","JENER","BEVOR","FRÖHLICH","LANGSAM","TRAURIG","DORT","WIR","DENKST","FAND","BEREIT","OHNE","MEINE","GESTERN","HELL"]
+};
+
+/* --- Grossschreibung: # = Satzanfang (schon korrekt). Grossgeschriebene Wörter = Lösung --- */
+const CAPS_TEXTS = [
+ {id:"spyri", title:"Johanna Spyri", text:"#Johanna Heusser wurde am 12. Juni 1827 im Dorf Hirzel im Kanton Zürich geboren. #Ihr Vater arbeitete als Arzt, ihre Mutter schrieb Gedichte und Lieder. #Als junge Frau zog sie nach Zürich und heiratete 1852 den Juristen Bernhard Spyri. #Drei Jahre später kam ihr einziger Sohn zur Welt. #In der Stadt fühlte sie sich oft einsam und dachte voller Sehnsucht an die Wiesen und Berge ihrer Kindheit. #Diese Erinnerungen flossen in ihre Geschichten ein. #Im Jahr 1880 erschien das Buch über das Mädchen Heidi, das bei seinem Grossvater auf einer Alp lebt. #Die Erzählung wurde ein grosser Erfolg und in viele Sprachen übersetzt. #Johanna Spyri starb am 7. Juli 1901 in Zürich."},
+ {id:"pilatus", title:"Ausflug auf den Pilatus", text:"#Am Samstag fuhr unsere Klasse mit dem Zug nach Luzern. #Von dort brachte uns ein Schiff über den See nach Alpnachstad. #Mit der steilsten Zahnradbahn der Welt ging es hinauf auf den Pilatus. #Oben wehte ein kalter Wind, doch die Aussicht auf die Berge war herrlich. #Unsere Lehrerin erzählte uns die Sage vom Drachen, der früher in einer Höhle am Berg gelebt haben soll. #Zum Mittagessen gab es Brötchen mit Käse und für alle einen heissen Tee. #Am Abend kamen wir müde, aber glücklich in Bern an."},
+ {id:"igel", title:"Besuch im Garten", text:"#Gestern Abend entdeckte meine Schwester einen Igel in unserem Garten. #Das kleine Tier suchte unter den Blättern nach Würmern und Käfern. #Mein Vater erklärte uns, dass Igel in der Nacht aktiv sind und im Winter schlafen. #Wir stellten ihm eine Schale mit Wasser hin, denn Milch vertragen die Tiere nicht. #Am nächsten Morgen war der Besucher verschwunden, doch im Sand neben der Hecke sahen wir noch seine Spuren."}
+];
+
+/* --- Nomen ableiten --- */
+const DERIVE_MAIN = [
+ {w:"frech", a:["die Frechheit"], h:""},
+ {w:"erleben", a:["das Erlebnis"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"Freund", a:["die Freundschaft"], h:"Gesucht ist das, was Freunde miteinander verbindet."},
+ {w:"übertreiben", a:["die Übertreibung"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"dankbar", a:["die Dankbarkeit"], h:""},
+ {w:"Held", a:["das Heldentum"], h:"Zwischen das Wort und die Endung kommt noch «en»."},
+ {w:"zeichnen", a:["die Zeichnung"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"dumm", a:["die Dummheit"], h:""},
+ {w:"lehren (Person)", a:["der Lehrling"], h:"Lass zuerst die Endung «-en» weg. Gesucht ist eine Person, die einen Beruf lernt."},
+ {w:"Fisch", a:["die Fischerei"], h:"Gesucht ist die Arbeit der Fischer."}
+];
+const DERIVE_POOL = [
+ {w:"heilig", a:["die Heiligkeit","das Heiligtum"], h:"Es gibt mehrere Möglichkeiten."},
+ {w:"finster", a:["die Finsternis","der Finsterling"], h:""},
+ {w:"wachsen", a:["das Wachstum"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"ewig", a:["die Ewigkeit"], h:""},
+ {w:"krank", a:["die Krankheit"], h:""},
+ {w:"sauber", a:["die Sauberkeit"], h:""},
+ {w:"prüfen", a:["die Prüfung","der Prüfling"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"Herr", a:["die Herrschaft"], h:""},
+ {w:"irren", a:["der Irrtum"], h:"Lass zuerst die Endung «-en» weg. Achtung beim Artikel: Hier gilt eine Ausnahme."},
+ {w:"neu", a:["die Neuheit","der Neuling","die Neuigkeit"], h:"Es gibt mehrere Möglichkeiten."},
+ {w:"reich", a:["der Reichtum"], h:"Achtung beim Artikel: Hier gilt eine Ausnahme."},
+ {w:"gefangen", a:["die Gefangenschaft"], h:""},
+ {w:"ärgern", a:["das Ärgernis"], h:"Lass zuerst das «-n» am Schluss weg."},
+ {w:"hoffen", a:["die Hoffnung"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"ordnen", a:["die Ordnung"], h:"Lass zuerst die Endung «-en» weg."},
+ {w:"Bürger", a:["die Bürgerschaft","das Bürgertum"], h:"Es gibt mehrere Möglichkeiten."},
+ {w:"zärtlich", a:["die Zärtlichkeit"], h:""},
+ {w:"gesund", a:["die Gesundheit"], h:""},
+ {w:"flüchten", a:["der Flüchtling"], h:"Lass zuerst die Endung «-en» weg. Gesucht ist eine Person."},
+ {w:"lieb", a:["der Liebling","die Liebschaft"], h:"Gesucht ist eine Person oder ein Gefühl zwischen zwei Menschen."},
+ {w:"wissen", a:["die Wissenschaft"], h:"Hier bleibt das «-en» stehen."},
+ {w:"bilden", a:["die Bildung"], h:"Lass zuerst die Endung «-en» weg."}
+];
+
+/* --- Artikel setzen --- */
+const ARTICLE_MAIN = [
+ {w:"Petersilie",a:["die"]},
+ {w:"Ventil",a:["das"]},
+ {w:"Kompass",a:["der"]},
+ {w:"Ziffer",a:["die"]},
+ {w:"Thermometer",a:["das","der"],n:"Standardsprachlich «das Thermometer», in der Schweiz auch «der Thermometer»."},
+ {w:"Bouillon",a:["die"]},
+ {w:"Pfirsich",a:["der"]},
+ {w:"Etikett",a:["das"]},
+ {w:"Wade",a:["die"]},
+ {w:"Prozent",a:["das"]},
+ {w:"Efeu",a:["der","das"],n:"«der Efeu», auch «das Efeu»."},
+ {w:"Schürze",a:["die"]},
+ {w:"Kaktus",a:["der"]},
+ {w:"Pedal",a:["das"]},
+ {w:"Couch",a:["die","der"],n:"«die Couch», in der Schweiz auch «der Couch»."}
+];
+const ARTICLE_POOL = [
+ {w:"Sakko",a:["der","das"],n:"«der Sakko», auch «das Sakko»."},
+ {w:"Polster",a:["das"]},
+ {w:"Meter",a:["der"]},
+ {w:"Zentimeter",a:["der"]},
+ {w:"Gramm",a:["das"]},
+ {w:"Muskel",a:["der"]},
+ {w:"Ende",a:["das"],h:"Achtung: Nicht alle Nomen auf «-e» sind feminin. Probiere: «am Ende» – «an dem …» oder «an der …»?"},
+ {w:"Klima",a:["das"]},
+ {w:"Radar",a:["der","das"],n:"Beide Artikel sind richtig."},
+ {w:"Puder",a:["der","das"],n:"«der Puder», umgangssprachlich auch «das Puder»."},
+ {w:"Filter",a:["der","das"],n:"«der Filter», in der Fachsprache meist «das Filter»."},
+ {w:"Dotter",a:["der","das"],n:"«der Dotter», auch «das Dotter»."},
+ {w:"Sellerie",a:["der","die"],n:"«der Sellerie», auch «die Sellerie»."},
+ {w:"Spargel",a:["der","die"],n:"«der Spargel», in der Schweiz auch «die Spargel»."},
+ {w:"Bikini",a:["der"]},
+ {w:"Kamera",a:["die"]},
+ {w:"Foto",a:["das","die"],n:"«das Foto», in der Schweiz auch «die Foto»."},
+ {w:"Café",a:["das"]},
+ {w:"Aquarium",a:["das"]},
+ {w:"Biskuit",a:["das","der"],n:"«das Biskuit», auch «der Biskuit»."},
+ {w:"Knäuel",a:["der","das"],n:"Beide Artikel sind richtig."},
+ {w:"Kakao",a:["der"]},
+ {w:"Risotto",a:["der","das"],n:"«der Risotto», auch «das Risotto»."},
+ {w:"Sirup",a:["der"]},
+ {w:"Achsel",a:["die"]},
+ {w:"Kapsel",a:["die"]},
+ {w:"Fessel",a:["die"]},
+ {w:"Wimper",a:["die"]},
+ {w:"Orgel",a:["die"]},
+ {w:"Zwiebel",a:["die"]},
+ {w:"Nessel",a:["die"]},
+ {w:"Liter",a:["der"],n:"In der Schweiz gilt nur «der Liter»."},
+ {w:"Tunnel",a:["der"]},
+ {w:"Keks",a:["der","das"],n:"«der Keks», seltener auch «das Keks»."},
+ {w:"Pyjama",a:["der","das"],n:"«der Pyjama», in der Schweiz auch «das Pyjama»."},
+ {w:"Spray",a:["der","das"],n:"Beide Artikel sind richtig."},
+ {w:"Gulasch",a:["das","der"],n:"Beide Artikel sind richtig."},
+ {w:"Poster",a:["das","der"],n:"«das Poster», auch «der Poster»."},
+ {w:"Zubehör",a:["das","der"],n:"«das Zubehör», seltener «der Zubehör»."},
+ {w:"Echo",a:["das"]},
+ {w:"Leder",a:["das"]},
+ {w:"Ski",a:["der"]},
+ {w:"Znüni",a:["das","der"],n:"Beide Artikel sind üblich."},
+ {w:"Joghurt",a:["der","das"],n:"Beide Artikel sind richtig."},
+ {w:"Kaugummi",a:["der","das"],n:"Beide Artikel sind richtig."},
+ {w:"Ketchup",a:["der","das"],n:"Beide Artikel sind richtig."},
+ {w:"E-Mail",a:["die","das"],n:"«die E-Mail», in der Schweiz oft «das E-Mail»."}
+];
+
+/* --- Artikel im Satz (gleichlautende Nomen) --- */
+const GAP_MAIN = [
+ {s:"___ Pony des Mädchens war so lang, dass sie kaum etwas sah.", a:"Der", m:"die Frisur (Haare über der Stirn)", n:"Pony"},
+ {s:"___ Tor des Schlosses war mit schweren Eisenbeschlägen gesichert.", a:"Das", m:"eine grosse Tür, ein Eingang", n:"Tor"},
+ {s:"Am frühen Morgen glitzerte ___ Tau auf den Grashalmen.", a:"der", m:"die Wassertropfen am Morgen", n:"Tau"},
+ {s:"___ Laster blockierte die ganze Strasse.", a:"Der", m:"ein Lastwagen", n:"Laster"},
+ {s:"Ende Monat wird ___ Gehalt auf ihr Konto überwiesen.", a:"das", m:"der Lohn", n:"Gehalt"},
+ {s:"Im August blühte ___ Heide in leuchtendem Violett.", a:"die", m:"eine Landschaft mit Heidekraut", n:"Heide"}
+];
+const GAP_POOL = [
+ {s:"___ Leiter unserer Pfadigruppe kennt jeden Weg im Wald.", a:"Der", m:"eine Person, die eine Gruppe führt", n:"Leiter"},
+ {s:"Vorsichtig stieg der Maler auf ___ Leiter.", a:"die", m:"ein Gerät zum Hinaufsteigen", n:"Leiter"},
+ {s:"___ Kiefer im Garten ist über hundert Jahre alt.", a:"Die", m:"ein Nadelbaum", n:"Kiefer"},
+ {s:"Nach dem Sturz tat ihm ___ Kiefer weh.", a:"der", m:"ein Knochen im Gesicht", n:"Kiefer"},
+ {s:"Vor der Küste Norwegens ist ___ See oft sehr rau.", a:"die", m:"das Meer", n:"See"},
+ {s:"Im Januar war ___ See vollständig zugefroren.", a:"der", m:"ein stehendes Gewässer im Land", n:"See"},
+ {s:"___ Band spielte bis Mitternacht.", a:"Die", m:"eine Musikgruppe", n:"Band"},
+ {s:"___ dritte Band der Buchreihe ist am spannendsten.", a:"Der", m:"ein Buch einer Reihe", n:"Band"},
+ {s:"Sie band sich ___ rote Band ins Haar.", a:"das", m:"ein Streifen aus Stoff", n:"Band"},
+ {s:"___ Schild des Ritters war verbeult.", a:"Der", m:"eine Schutzwaffe", n:"Schild"},
+ {s:"___ Schild am Wegrand zeigt zum Bahnhof.", a:"Das", m:"eine Tafel mit Aufschrift", n:"Schild"},
+ {s:"Bis Ende März muss ___ Steuer bezahlt werden.", a:"die", m:"Geld, das man dem Staat bezahlt", n:"Steuer"},
+ {s:"Die Kapitänin hielt ___ Steuer fest in den Händen.", a:"das", m:"ein Lenkrad", n:"Steuer"},
+ {s:"___ Erbe des Königs war erst zehn Jahre alt.", a:"Der", m:"eine Person, die etwas erbt", n:"Erbe"},
+ {s:"___ Erbe der Grossmutter bestand aus einem alten Haus.", a:"Das", m:"der Besitz, den jemand hinterlässt", n:"Erbe"},
+ {s:"Der Matrose warf ___ Tau über den Poller.", a:"das", m:"ein dickes Seil", n:"Tau"},
+ {s:"___ Pony frass Heu aus der Krippe.", a:"Das", m:"ein kleines Pferd", n:"Pony"},
+ {s:"___ Gehalt an Zucker in diesem Getränk ist sehr hoch.", a:"Der", m:"der Anteil, der Inhalt", n:"Gehalt"},
+ {s:"___ Laster des Rauchens ist schwer loszuwerden.", a:"Das", m:"eine schlechte Gewohnheit", n:"Laster"},
+ {s:"___ Kunde wartete geduldig an der Kasse.", a:"Der", m:"ein Käufer", n:"Kunde"},
+ {s:"___ Mangel an Regen bedroht die Ernte.", a:"Der", m:"das Fehlen von etwas", n:"Mangel"}
+];
+
+/* --- Geschlecht bestimmen --- [[ ]] = unterstrichen; sg = Singular mit Artikel */
+const GENUS_MAIN = [
+ {s:"Die [[Äpfel]] in der Schale sind schon braun.", a:"maskulin", sg:"der Apfel", pl:true},
+ {s:"Ohne [[Schirm]] wirst du heute nass.", a:"maskulin", sg:"der Schirm"},
+ {s:"Für den Kuchen brauchen wir noch [[Mehl]].", a:"Neutrum", sg:"das Mehl"},
+ {s:"Die [[Kerzen]] auf dem Tisch flackern.", a:"feminin", sg:"die Kerze", pl:true},
+ {s:"Ich habe keine [[Lust]] auf Hausaufgaben.", a:"feminin", sg:"die Lust"},
+ {s:"Alle [[Mädchen]] der Klasse spielen Unihockey.", a:"Neutrum", sg:"das Mädchen", pl:true},
+ {s:"Die [[Zähne]] muss man zweimal täglich putzen.", a:"maskulin", sg:"der Zahn", pl:true},
+ {s:"Ohne [[Brille]] sehe ich fast nichts.", a:"feminin", sg:"die Brille"},
+ {s:"Frisches [[Gemüse]] ist gesund.", a:"Neutrum", sg:"das Gemüse"},
+ {s:"Nach dem Training hatte er grossen [[Durst]].", a:"maskulin", sg:"der Durst"}
+];
+const GENUS_POOL = [
+ {s:"Die [[Mäuse]] knabberten am Käse.", a:"feminin", sg:"die Maus", pl:true},
+ {s:"Ohne [[Fleiss]] kein Preis.", a:"maskulin", sg:"der Fleiss"},
+ {s:"Die [[Häuser]] am See sind teuer.", a:"Neutrum", sg:"das Haus", pl:true},
+ {s:"Uns fehlt die [[Zeit]] für ein weiteres Spiel.", a:"feminin", sg:"die Zeit"},
+ {s:"Im Wald leben wieder [[Wölfe]].", a:"maskulin", sg:"der Wolf", pl:true},
+ {s:"Zum Frühstück trinke ich [[Milch]].", a:"feminin", sg:"die Milch"},
+ {s:"Die [[Bilder]] im Museum sind sehr alt.", a:"Neutrum", sg:"das Bild", pl:true},
+ {s:"Die [[Würste]] auf dem Grill sind fertig.", a:"feminin", sg:"die Wurst", pl:true},
+ {s:"Kein [[Mensch]] war auf der Strasse zu sehen.", a:"maskulin", sg:"der Mensch"},
+ {s:"Auf der Weide springen junge [[Lämmer]].", a:"Neutrum", sg:"das Lamm", pl:true},
+ {s:"Mit etwas [[Glück]] gewinnen wir das Spiel.", a:"Neutrum", sg:"das Glück"},
+ {s:"[[Nüsse]] sind ein gesunder Znüni.", a:"feminin", sg:"die Nuss", pl:true},
+ {s:"Wasch dir vor dem Essen die [[Hände]]!", a:"feminin", sg:"die Hand", pl:true},
+ {s:"In der Nacht schleichen [[Füchse]] durchs Dorf.", a:"maskulin", sg:"der Fuchs", pl:true},
+ {s:"Die [[Gläser]] stehen im Schrank.", a:"Neutrum", sg:"das Glas", pl:true},
+ {s:"Auf das Brot streiche ich [[Honig]].", a:"maskulin", sg:"der Honig"},
+ {s:"Die [[Blumen]] im Garten blühen.", a:"feminin", sg:"die Blume", pl:true},
+ {s:"Hinter dem Haus stehen hohe [[Bäume]].", a:"maskulin", sg:"der Baum", pl:true}
+];
+
+/* --- Bedeutung (gleichlautende Nomen) --- o[0] ist jeweils richtig, Reihenfolge wird gemischt */
+const MEANING_MAIN = [
+ {n:"die Leiter", o:["ein Gerät mit Sprossen zum Hinaufsteigen","eine Person, die eine Gruppe oder Firma führt","ein elektrisches Kabel"], ex:"Der Maler stellt die Leiter an die Hauswand und steigt hinauf.", h:"«Der Leiter» führt eine Gruppe. «Die Leiter» bedeutet etwas anderes."},
+ {n:"der Kiefer", o:["ein Knochen, in dem die Zähne sitzen","ein Nadelbaum (Föhre)","ein Werkzeug zum Schneiden"], ex:"Beim Zahnarzt tat mir der Kiefer vom langen Offenhalten weh.", h:"«Die Kiefer» ist ein Nadelbaum. «Der Kiefer» bedeutet etwas anderes."},
+ {n:"das Steuer", o:["das Lenkrad eines Fahrzeugs oder Schiffs","Geld, das man dem Staat bezahlen muss","die Richtung des Windes"], ex:"Das Steuer des alten Busses liess sich kaum drehen.", h:"«Die Steuer» ist Geld für den Staat. «Das Steuer» bedeutet etwas anderes."},
+ {n:"der Schild", o:["eine Schutzwaffe eines Ritters","eine Tafel mit einer Aufschrift","das Dach eines Hauses"], ex:"Der Schild des Ritters zerbrach beim ersten Schlag.", h:"«Das Schild» steht am Strassenrand. «Der Schild» bedeutet etwas anderes."},
+ {n:"das Erbe", o:["der Besitz, den jemand nach dem Tod eines Menschen erhält","eine Person, die etwas erbt","ein grosses Familienfest"], ex:"Das Erbe der Tante bestand aus Büchern und einem Klavier.", h:"«Der Erbe» ist eine Person. «Das Erbe» bedeutet etwas anderes."},
+ {n:"die Mangel", o:["ein Gerät zum Glätten von Wäsche","das Fehlen von etwas (z. B. von Wasser)","ein Schmuckstück"], ex:"Früher wurden die Leintücher durch die Mangel gedreht, bis sie glatt waren.", h:"«Der Mangel» sagt, dass etwas fehlt. «Die Mangel» bedeutet etwas anderes."},
+ {n:"das Bund", o:["ein Bündel, z. B. ein Bund Petersilie","ein Zusammenschluss, ein Bündnis","ein Schloss an einer Tür"], ex:"Das Bund Radieschen kostet zwei Franken.", h:"«Der Bund» ist ein Zusammenschluss. «Das Bund» bedeutet etwas anderes."},
+ {n:"das Laster", o:["eine schlechte Gewohnheit","ein Lastwagen","ein Werkzeug zum Heben"], ex:"Süssigkeiten sind das Laster meines Onkels.", h:"«Der Laster» fährt auf der Strasse. «Das Laster» bedeutet etwas anderes."}
+];
+const MEANING_POOL = [
+ {n:"der Leiter", o:["eine Person, die eine Gruppe oder Firma führt","ein Gerät mit Sprossen zum Hinaufsteigen","ein Teil eines Fahrrads"], ex:"Der Leiter des Lagers erklärte das Programm.", h:"«Die Leiter» ist ein Gerät. «Der Leiter» bedeutet etwas anderes."},
+ {n:"die Kiefer", o:["ein Nadelbaum (Föhre)","ein Knochen, in dem die Zähne sitzen","eine Muschelart"], ex:"Die Kiefer hinter dem Schulhaus ist ein Nadelbaum.", h:"«Der Kiefer» gehört zum Körper. «Die Kiefer» bedeutet etwas anderes."},
+ {n:"die Steuer", o:["Geld, das man dem Staat bezahlen muss","das Lenkrad eines Fahrzeugs","ein Teil eines Schiffs"], ex:"Meine Eltern müssen jedes Jahr die Steuer bezahlen.", h:"«Das Steuer» hält man beim Fahren in den Händen. «Die Steuer» bedeutet etwas anderes."},
+ {n:"das Schild", o:["eine Tafel mit einer Aufschrift","eine Schutzwaffe eines Ritters","eine Art Mütze"], ex:"Das Schild am Eingang ist kaum zu lesen.", h:"«Der Schild» schützt im Kampf. «Das Schild» bedeutet etwas anderes."},
+ {n:"der Erbe", o:["eine Person, die etwas erbt","der Besitz, den jemand hinterlässt","ein altes Gesetz"], ex:"Der einzige Erbe des Bauernhofs war sein Neffe.", h:"«Das Erbe» ist ein Besitz. «Der Erbe» bedeutet etwas anderes."},
+ {n:"der Mangel", o:["das Fehlen von etwas","ein Gerät zum Glätten von Wäsche","eine Krankheit der Pflanzen"], ex:"Der Mangel an Schnee führte zur Absage des Skirennens.", h:"«Die Mangel» ist ein Gerät für die Wäsche. «Der Mangel» bedeutet etwas anderes."},
+ {n:"der Bund", o:["ein Zusammenschluss, ein Bündnis","ein Bündel Gemüse","ein Knoten im Seil"], ex:"Der Bund besteht aus 26 Kantonen.", h:"«Das Bund» kauft man auf dem Gemüsemarkt. «Der Bund» bedeutet etwas anderes."},
+ {n:"der Laster", o:["ein Lastwagen","eine schlechte Gewohnheit","ein Baustellengerät zum Bohren"], ex:"Der Laster brachte Kies auf die Baustelle.", h:"«Das Laster» ist eine schlechte Gewohnheit. «Der Laster» bedeutet etwas anderes."},
+ {n:"das Tor", o:["eine grosse Tür, ein Eingang","ein dummer Mensch (veraltet)","ein Musikinstrument"], ex:"Das Tor zur Burg war verschlossen.", h:"«Der Tor» ist ein altes Wort für einen dummen Menschen. «Das Tor» bedeutet etwas anderes."},
+ {n:"der Pony", o:["eine Frisur: Haare, die in die Stirn fallen","ein kleines Pferd","ein Spielzeug"], ex:"Der Pony fällt ihr bis in die Augen.", h:"«Das Pony» ist ein Tier. «Der Pony» bedeutet etwas anderes."},
+ {n:"die See", o:["das Meer","ein stehendes Gewässer im Land","ein Teich im Garten"], ex:"Die Fischer fuhren bei Sturm auf die raue See hinaus.", h:"«Der See» liegt im Land, zum Beispiel der Zürichsee. «Die See» bedeutet etwas anderes."},
+ {n:"der Tau", o:["Wassertropfen, die sich am Morgen bilden","ein dickes Seil","ein Vogel"], ex:"Der Tau verschwand, als die Sonne aufging.", h:"«Das Tau» ist ein dickes Seil. «Der Tau» bedeutet etwas anderes."},
+ {n:"das Gehalt", o:["der Lohn","der Anteil, der Inhalt von etwas","ein Gefäss"], ex:"Das erste Gehalt gab sie für ein neues Velo aus.", h:"«Der Gehalt» ist ein Anteil, zum Beispiel an Zucker. «Das Gehalt» bedeutet etwas anderes."},
+ {n:"die Band", o:["eine Musikgruppe","ein Buch einer Reihe","ein Streifen aus Stoff"], ex:"Die Band spielte am Schulfest drei Zugaben.", h:"«Der Band» ist ein Buch, «das Band» ist ein Streifen aus Stoff. «Die Band» bedeutet etwas anderes."},
+ {n:"die Heide", o:["eine Landschaft mit Heidekraut","ein Mensch, der nicht an Gott glaubt","ein Gewürz"], ex:"Im Spätsommer leuchtet die Heide violett.", h:"«Der Heide» ist ein Mensch. «Die Heide» bedeutet etwas anderes."}
+];
+
+/* --- Singular oder Plural --- */
+const ZAHL_MAIN = [
+ {s:"Die [[Lehrer]] unserer Schule machen einen Ausflug.", a:"Plural"},
+ {s:"Das [[Fenster]] im Schulzimmer klemmt seit gestern.", a:"Singular"},
+ {s:"Hast du meine [[Schlüssel]] gesehen? Es sind drei.", a:"Plural"},
+ {s:"Nach dem Sport trinke ich viel [[Wasser]].", a:"Singular"},
+ {s:"Die [[Messer]] liegen in der Schublade.", a:"Plural"},
+ {s:"Mein Bruder hat einen neuen [[Koffer]] gekauft.", a:"Singular"},
+ {s:"In der Pause essen viele [[Kinder]] einen Apfel.", a:"Plural"},
+ {s:"Die [[Ferien]] beginnen schon bald.", a:"Plural"}
+];
+const ZAHL_POOL = [
+ {s:"Der [[Wagen]] steht vor dem Haus.", a:"Singular"},
+ {s:"Die [[Wagen]] stehen in einer langen Reihe.", a:"Plural"},
+ {s:"An der Wand hängen zwei [[Bilder]].", a:"Plural"},
+ {s:"Die [[Kartoffel]] ist noch zu heiss.", a:"Singular"},
+ {s:"Viele [[Fischer]] fahren früh am Morgen hinaus.", a:"Plural"},
+ {s:"Dieses [[Zimmer]] ist hell und freundlich.", a:"Singular"},
+ {s:"Alle [[Zimmer]] im Hotel sind belegt.", a:"Plural"},
+ {s:"Die [[Eltern]] kommen zum Elternabend.", a:"Plural"},
+ {s:"Mein [[Daumen]] tut weh.", a:"Singular"},
+ {s:"Meine [[Socken]] sind nass geworden.", a:"Plural"},
+ {s:"Das [[Gold]] glänzt in der Sonne.", a:"Singular"},
+ {s:"Die [[Mädchen]] spielen Fussball.", a:"Plural"},
+ {s:"Vor dem Kino warten viele [[Leute]].", a:"Plural"},
+ {s:"Sein [[Rucksack]] ist schwer.", a:"Singular"},
+ {s:"Die [[Lehrerin]] erklärt die Aufgabe.", a:"Singular"},
+ {s:"Die [[Kissen]] auf dem Sofa sind weich.", a:"Plural"}
+];
+
+/* --- Pluralformen --- none:true = es gibt keinen Plural (Lernziel 9) */
+const PLURAL_MAIN = [
+ {sg:"der alte Baum", a:["die alten Bäume"]},
+ {sg:"ein kleines Dorf", a:["kleine Dörfer"]},
+ {sg:"die schwere Tasche", a:["die schweren Taschen"]},
+ {sg:"das dicke Lexikon", a:["die dicken Lexika","die dicken Lexiken"], h:"Dieses Fremdwort hat eine besondere Pluralform. Denk an andere Fremdwörter, die du kennst."},
+ {sg:"ein spannender Krimi", a:["spannende Krimis"]},
+ {sg:"der kluge Fuchs", a:["die klugen Füchse"]},
+ {sg:"der Durst", none:true},
+ {sg:"eine reife Banane", a:["reife Bananen"]},
+ {sg:"das schnelle Velo", a:["die schnellen Velos"]},
+ {sg:"ein wichtiges Thema", a:["wichtige Themen"], h:"Dieses Fremdwort hat eine besondere Pluralform. Denk an andere Fremdwörter, die du kennst."},
+ {sg:"der volle Bus", a:["die vollen Busse"], h:"Achte auf die Schreibweise: Sprich den Plural laut. Ist der Vokal kurz oder lang?"},
+ {sg:"das Gold", none:true},
+ {sg:"ein grosses Risiko", a:["grosse Risiken","grosse Risikos"], h:"Dieses Fremdwort hat eine besondere Pluralform. Denk an andere Fremdwörter, die du kennst."},
+ {sg:"der alte Globus", a:["die alten Globusse","die alten Globen"], h:"Dieses Fremdwort hat eine besondere Pluralform. Denk an andere Fremdwörter, die du kennst."}
+];
+const PLURAL_POOL = [
+ {sg:"ein heller Stern", a:["helle Sterne"]},
+ {sg:"die nasse Socke", a:["die nassen Socken"]},
+ {sg:"das bunte Tuch", a:["die bunten Tücher"]},
+ {sg:"ein steiler Weg", a:["steile Wege"]},
+ {sg:"der hohe Turm", a:["die hohen Türme"]},
+ {sg:"eine schwierige Frage", a:["schwierige Fragen"]},
+ {sg:"ein dickes Buch", a:["dicke Bücher"]},
+ {sg:"die kalte Hand", a:["die kalten Hände"]},
+ {sg:"der tapfere Ritter", a:["die tapferen Ritter"]},
+ {sg:"ein gutes Foto", a:["gute Fotos"]},
+ {sg:"das antike Drama", a:["die antiken Dramen"], h:"Dieses Fremdwort hat eine besondere Pluralform. Denk an andere Fremdwörter, die du kennst."},
+ {sg:"ein fleissiger Schüler", a:["fleissige Schüler"]},
+ {sg:"die alte Stadt", a:["die alten Städte"]},
+ {sg:"ein grünes Blatt", a:["grüne Blätter"]},
+ {sg:"das neue Album", a:["die neuen Alben"], h:"Dieses Fremdwort hat eine besondere Pluralform. Denk an andere Fremdwörter, die du kennst."},
+ {sg:"der schnelle Zug", a:["die schnellen Züge"]},
+ {sg:"das Glück", none:true},
+ {sg:"die Wut", none:true},
+ {sg:"der Hunger", none:true},
+ {sg:"das Obst", none:true},
+ {sg:"der Lärm", none:true},
+ {sg:"das Laub", none:true},
+ {sg:"der Mut", none:true}
+];
+
+/* --- Nur Plural / nur Singular: {P} nur Plural, {S} nur Singular, {N} anderes Nomen --- */
+const MARK2_TEXTS = [
+ {id:"berge", title:"Ferien in den Bergen", text:"In den Ferien{P} fuhren meine Eltern{P}, meine Geschwister{P} und ich zu den Grosseltern{P} in die Berge{N}. Nach der langen Fahrt{N} war unser Gepäck{S} schwer, und wir hatten grossen Hunger{S}. Grossmutter{N} stellte sofort einen Korb{N} mit Obst{S} auf den Tisch{N}. Am Nachmittag{N} wanderten wir durch den Wald{N}, wo das Laub{S} unter unseren Schuhen{N} raschelte. Viele Leute{P} waren unterwegs, und auf dem Gipfel{N} war der Lärm{S} einer Baustelle{N} zu hören. Die Kosten{P} für die Seilbahn{N} waren hoch, aber die Aussicht{N} war es wert."},
+ {id:"masern", title:"Eine Woche im Bett", text:"Letzten Winter{N} hatte mein Bruder{N} die Masern{P} und musste eine Woche{N} im Bett{N} bleiben. Er hatte kaum Hunger{S}, aber grossen Durst{S}. Unsere Eltern{P} brachten ihm Tee{N} und Obst{S} ans Bett{N}. Seine Geschwister{P} durften ihn nicht besuchen, weil er ansteckend war. Er brauchte viel Geduld{S}, denn draussen hörte er den Lärm{S} der anderen Kinder{N} auf dem Pausenplatz{N}. Am Ende{N} übernahm die Krankenkasse{N} die Kosten{P} für den Arzt{N}."},
+ {id:"hof", title:"Erntezeit", text:"Auf dem Bauernhof{N} meines Onkels{N} gibt es viel Vieh{S}: Kühe{N}, Schweine{N} und Hühner{N}. Im Herbst{N} helfen viele Leute{P} aus dem Dorf{N} bei der Ernte{N}. Die Kinder{N} sammeln Obst{S} in grosse Körbe{N}, die Erwachsenen{N} tragen schwere Säcke{N}. Meine Geschwister{P} und ich lieben diese Tage{N}, denn danach gibt es ein Fest{N} mit einer Band{N} und viel Gelächter{S}. Die Kosten{P} für das Essen{N} teilen sich die Familien{N}."}
+];
+
+/* --- Die vier Fälle: Fall bestimmen --- q = Frageprobe, m = Ersatzprobe */
+const FALL_MAIN = [
+ {s:"[[Der Hund]] bellt den Briefträger an.", a:"Nominativ", q:"Wer oder was bellt den Briefträger an?", m:"Der Mork bellt den Briefträger an."},
+ {s:"Der Hund bellt [[den Briefträger]] an.", a:"Akkusativ", q:"Wen oder was bellt der Hund an?", m:"Der Hund bellt den Mork an."},
+ {s:"Ich schenke [[meiner Schwester]] ein Buch.", a:"Dativ", q:"Wem schenke ich ein Buch?", m:"Ich schenke dem Mork ein Buch."},
+ {s:"Das Fell [[der Katze]] glänzt in der Sonne.", a:"Genitiv", q:"Wessen Fell glänzt in der Sonne?", m:"Das Fell des Morks glänzt in der Sonne."},
+ {s:"Nach [[dem Training]] sind alle müde.", a:"Dativ", q:"Nach wem oder was sind alle müde?", m:"Nach dem Mork sind alle müde."},
+ {s:"Wir besuchen morgen [[das Museum]].", a:"Akkusativ", q:"Wen oder was besuchen wir morgen?", m:"Wir besuchen morgen den Mork."},
+ {s:"[[Die Kinder]] bauen eine Sandburg.", a:"Nominativ", q:"Wer oder was baut eine Sandburg?", m:"Der Mork baut eine Sandburg."},
+ {s:"Trotz [[des Regens]] spielten wir draussen.", a:"Genitiv", q:"Trotz wessen spielten wir draussen?", m:"Trotz des Morks spielten wir draussen."},
+ {s:"Das Velo gehört [[meinem Bruder]].", a:"Dativ", q:"Wem gehört das Velo?", m:"Das Velo gehört dem Mork."},
+ {s:"Sie fand [[ihre Brille]] unter dem Sofa.", a:"Akkusativ", q:"Wen oder was fand sie unter dem Sofa?", m:"Sie fand den Mork unter dem Sofa."}
+];
+const FALL_POOL = [
+ {s:"Am Morgen weckte [[der Wecker]] die ganze Familie.", a:"Nominativ", q:"Wer oder was weckte die ganze Familie?", m:"Am Morgen weckte der Mork die ganze Familie."},
+ {s:"Am Morgen weckte der Wecker [[die ganze Familie]].", a:"Akkusativ", q:"Wen oder was weckte der Wecker?", m:"Am Morgen weckte der Wecker den Mork."},
+ {s:"Der Lehrer hilft [[den Schülern]] bei der Aufgabe.", a:"Dativ", q:"Wem hilft der Lehrer?", m:"Der Lehrer hilft dem Mork bei der Aufgabe."},
+ {s:"Die Farbe [[des Autos]] gefällt mir.", a:"Genitiv", q:"Wessen Farbe gefällt mir?", m:"Die Farbe des Morks gefällt mir."},
+ {s:"Während [[der Pause]] essen wir einen Apfel.", a:"Genitiv", q:"Während wessen essen wir einen Apfel?", m:"Während des Morks essen wir einen Apfel."},
+ {s:"Mit [[dem Zug]] fahren wir nach Bern.", a:"Dativ", q:"Mit wem oder was fahren wir nach Bern?", m:"Mit dem Mork fahren wir nach Bern."},
+ {s:"Ohne [[seinen Rucksack]] geht er nie wandern.", a:"Akkusativ", q:"Ohne wen oder was geht er nie wandern?", m:"Ohne den Mork geht er nie wandern."},
+ {s:"[[Mein Onkel]] wohnt in Basel.", a:"Nominativ", q:"Wer oder was wohnt in Basel?", m:"Der Mork wohnt in Basel."},
+ {s:"Die Grossmutter erzählt [[den Enkeln]] eine Geschichte.", a:"Dativ", q:"Wem erzählt die Grossmutter eine Geschichte?", m:"Die Grossmutter erzählt dem Mork eine Geschichte."},
+ {s:"Die Grossmutter erzählt den Enkeln [[eine Geschichte]].", a:"Akkusativ", q:"Wen oder was erzählt die Grossmutter?", m:"Die Grossmutter erzählt den Enkeln den Mork."},
+ {s:"Das Ende [[des Films]] war überraschend.", a:"Genitiv", q:"Wessen Ende war überraschend?", m:"Das Ende des Morks war überraschend."},
+ {s:"Für [[die Prüfung]] lerne ich jeden Tag.", a:"Akkusativ", q:"Für wen oder was lerne ich jeden Tag?", m:"Für den Mork lerne ich jeden Tag."},
+ {s:"Wegen [[des Sturms]] fiel der Unterricht aus.", a:"Genitiv", q:"Wegen wessen fiel der Unterricht aus?", m:"Wegen des Morks fiel der Unterricht aus."},
+ {s:"Wir danken [[unserer Lehrerin]] für die Reise.", a:"Dativ", q:"Wem danken wir für die Reise?", m:"Wir danken dem Mork für die Reise."},
+ {s:"[[Das Gewitter]] dauerte die ganze Nacht.", a:"Nominativ", q:"Wer oder was dauerte die ganze Nacht?", m:"Der Mork dauerte die ganze Nacht."}
+];
+/* --- In den richtigen Fall setzen --- */
+const FORM_MAIN = [
+ {w:"der Schlüssel", s:"Ich suche schon lange ___.", a:["den Schlüssel"], q:"Wen oder was suche ich schon lange?"},
+ {w:"die Nachbarin", s:"Wir helfen ___ beim Umzug.", a:["der Nachbarin"], q:"Wem helfen wir beim Umzug?"},
+ {w:"das Haus", s:"Das Dach ___ muss repariert werden.", a:["des Hauses"], q:"Wessen Dach muss repariert werden?"},
+ {w:"ein Hund", s:"___ schläft vor der Tür.", a:["Ein Hund"], q:"Wer oder was schläft vor der Tür?"},
+ {w:"ein Brief", s:"Opa schreibt seiner Freundin ___.", a:["einen Brief"], q:"Wen oder was schreibt Opa?"},
+ {w:"der Arzt", s:"Die Patientin dankt ___.", a:["dem Arzt"], q:"Wem dankt die Patientin?"},
+ {w:"die Ferien", s:"Trotz ___ musste sie arbeiten.", a:["der Ferien"], alt:["den Ferien"], altN:"«Trotz den Ferien» (Dativ) ist in der Schweiz auch richtig. Besser ist der Genitiv: «trotz der Ferien».", q:"Trotz wessen musste sie arbeiten?"},
+ {w:"das Kind", s:"Der Clown schenkt ___ einen Ballon.", a:["dem Kind","dem Kinde"], q:"Wem schenkt der Clown einen Ballon?"}
+];
+const FORM_POOL = [
+ {w:"der Vogel", s:"Die Katze beobachtet ___.", a:["den Vogel"], q:"Wen oder was beobachtet die Katze?"},
+ {w:"die Lehrerin", s:"Wir gratulieren ___ zum Geburtstag.", a:["der Lehrerin"], q:"Wem gratulieren wir zum Geburtstag?"},
+ {w:"der Berg", s:"Der Gipfel ___ ist schneebedeckt.", a:["des Berges","des Bergs"], q:"Wessen Gipfel ist schneebedeckt?"},
+ {w:"ein Kuchen", s:"Mama backt heute ___.", a:["einen Kuchen"], q:"Wen oder was backt Mama heute?"},
+ {w:"das Fenster", s:"Er schaut aus ___.", a:["dem Fenster"], q:"Aus wem oder was schaut er?"},
+ {w:"der Präsident", s:"Die Rede ___ dauerte lange.", a:["des Präsidenten"], q:"Wessen Rede dauerte lange?"},
+ {w:"die Freunde", s:"Ich treffe mich heute mit ___.", a:["den Freunden"], q:"Mit wem treffe ich mich heute?"},
+ {w:"der Nachbar", s:"Wir laden ___ zum Fest ein.", a:["den Nachbarn"], q:"Wen oder was laden wir zum Fest ein?"},
+ {w:"ein Junge", s:"___ spielt auf der Strasse.", a:["Ein Junge"], q:"Wer oder was spielt auf der Strasse?"},
+ {w:"das Wetter", s:"Wegen ___ bleiben wir zu Hause.", a:["des Wetters"], q:"Wegen wessen bleiben wir zu Hause?"},
+ {w:"der Garten", s:"Die Kinder spielen hinter ___.", a:["dem Garten"], q:"Hinter wem oder was spielen die Kinder?"},
+ {w:"die Brücke", s:"Der Bus fährt langsam über ___.", a:["die Brücke"], q:"Über wen oder was fährt der Bus?"},
+ {w:"die Tiere", s:"Der Tierpfleger gibt ___ Futter.", a:["den Tieren"], q:"Wem gibt der Tierpfleger Futter?"}
+];
+/* --- In alle Fälle setzen --- weak = schwaches Nomen (-en), pl = Plural */
+const DEKL_MAIN = [
+ {n:"der Löffel", g:["des Löffels"], d:["dem Löffel"], a:["den Löffel"]},
+ {n:"die Schule", g:["der Schule"], d:["der Schule"], a:["die Schule"]},
+ {n:"das Pferd", g:["des Pferdes","des Pferds"], d:["dem Pferd","dem Pferde"], a:["das Pferd"]},
+ {n:"der Bär", g:["des Bären"], d:["dem Bären"], a:["den Bären"], weak:true},
+ {n:"die Kinder", g:["der Kinder"], d:["den Kindern"], a:["die Kinder"], pl:true}
+];
+const DEKL_POOL = [
+ {n:"der Tisch", g:["des Tisches","des Tischs"], d:["dem Tisch","dem Tische"], a:["den Tisch"]},
+ {n:"die Strasse", g:["der Strasse"], d:["der Strasse"], a:["die Strasse"]},
+ {n:"das Fahrrad", g:["des Fahrrads","des Fahrrades"], d:["dem Fahrrad","dem Fahrrade"], a:["das Fahrrad"]},
+ {n:"der Junge", g:["des Jungen"], d:["dem Jungen"], a:["den Jungen"], weak:true},
+ {n:"die Bäume", g:["der Bäume"], d:["den Bäumen"], a:["die Bäume"], pl:true},
+ {n:"der Mensch", g:["des Menschen"], d:["dem Menschen"], a:["den Menschen"], weak:true},
+ {n:"das Zimmer", g:["des Zimmers"], d:["dem Zimmer"], a:["das Zimmer"]},
+ {n:"die Freundinnen", g:["der Freundinnen"], d:["den Freundinnen"], a:["die Freundinnen"], pl:true},
+ {n:"die Hand", g:["der Hand"], d:["der Hand"], a:["die Hand"]},
+ {n:"das Auto", g:["des Autos"], d:["dem Auto"], a:["das Auto"]},
+ {n:"die Tische", g:["der Tische"], d:["den Tischen"], a:["die Tische"], pl:true},
+ {n:"der Hase", g:["des Hasen"], d:["dem Hasen"], a:["den Hasen"], weak:true},
+ {n:"der Apfel", g:["des Apfels"], d:["dem Apfel"], a:["den Apfel"]}
+];
+/* --- Fallfehler verbessern --- */
+const FIX_MAIN = [
+ {s:"Ich habe [[ein neuer Rucksack]] gekauft.", a:["einen neuen Rucksack"], q:"Wen oder was habe ich gekauft?"},
+ {s:"Wir fahren mit [[das Velo]] zur Schule.", a:["dem Velo"], q:"Mit wem oder was fahren wir zur Schule?"},
+ {s:"Er hilft [[sein Freund]] bei den Hausaufgaben.", a:["seinem Freund"], q:"Wem hilft er bei den Hausaufgaben?"},
+ {s:"Wegen [[dem Schnee]] fiel das Training aus.", a:["des Schnees"], q:"Wegen wessen fiel das Training aus?"},
+ {s:"Die Tierärztin untersucht [[der kranke Hund]].", a:["den kranken Hund"], q:"Wen oder was untersucht die Tierärztin?"},
+ {s:"Wir danken [[die Feuerwehr]] für ihre Hilfe.", a:["der Feuerwehr"], q:"Wem danken wir für ihre Hilfe?"},
+ {s:"Sie gab [[die Kinder]] ein Eis.", a:["den Kindern"], q:"Wem gab sie ein Eis?"}
+];
+const FIX_POOL = [
+ {s:"Ich sehe [[der Mond]] am Himmel.", a:["den Mond"], q:"Wen oder was sehe ich am Himmel?"},
+ {s:"Wir spielen mit [[unsere Freunde]] Fussball.", a:["unseren Freunden"], q:"Mit wem spielen wir Fussball?"},
+ {s:"Der Hund [[des Nachbar]] bellt laut.", a:["des Nachbarn","des Nachbars"], q:"Wessen Hund bellt laut?"},
+ {s:"Ich gratuliere [[mein Grossvater]] zum Geburtstag.", a:["meinem Grossvater"], q:"Wem gratuliere ich zum Geburtstag?"},
+ {s:"Er erzählt [[seine Schwester]] einen Witz.", a:["seiner Schwester"], q:"Wem erzählt er einen Witz?"},
+ {s:"Kennst du [[der neue Schüler]]?", a:["den neuen Schüler"], q:"Wen oder was kennst du?"},
+ {s:"Am Ende [[der Film]] haben alle geklatscht.", a:["des Films","des Filmes"], q:"Am Ende wessen haben alle geklatscht?"},
+ {s:"Sie kauft [[ein grüner Apfel]].", a:["einen grünen Apfel"], q:"Wen oder was kauft sie?"},
+ {s:"Der Klang [[die Glocke]] ist weit zu hören.", a:["der Glocke"], q:"Wessen Klang ist weit zu hören?"},
+ {s:"Ich schreibe [[meine Tante]] eine Karte.", a:["meiner Tante"], q:"Wem schreibe ich eine Karte?"},
+ {s:"Das Spiel endete mit [[ein Unentschieden]].", a:["einem Unentschieden"], q:"Mit wem oder was endete das Spiel?"},
+ {s:"[[Den Lehrer]] erklärt die Aufgabe.", a:["Der Lehrer"], q:"Wer oder was erklärt die Aufgabe?"}
+];
+
+/* ================= HILFSFUNKTIONEN ================= */
+function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else if(attrs[k]!==false&&attrs[k]!=null)e.setAttribute(k,attrs[k]===true?"":attrs[k]);}for(const k of kids){if(k==null)continue;e.append(k.nodeType?k:document.createTextNode(k));}return e;}
+function norm(s){return (s||"").replace(/[‘’]/g,"'").replace(/\s+/g," ").trim();}
+function fmt(n){const s=(Math.round(n*2)/2).toString();return s.replace(".5","½").replace(/^0½$/,"½");}
+function listJoin(a){if(a.length<=1)return a.join("");return a.slice(0,-1).join(", ")+" und "+a[a.length-1];}
+/* Rich-Text: [[x]] -> unterstrichen */
+function richNodes(s){const out=[];s.split(/(\[\[.*?\]\])/).forEach(p=>{if(!p)return;const m=p.match(/^\[\[(.*)\]\]$/);out.push(m?el("u",{class:"n"},m[1]):document.createTextNode(p));});return out;}
+function plain(s){return s.replace(/\[\[|\]\]/g,"");}
+
+/* Wörter im Text zerlegen */
+const LET="A-Za-zÄÖÜäöüéèàÉ";
+function tokenize(raw){const m=raw.match(new RegExp("^([^"+LET+"]*)(["+LET+"][-"+LET+"]*)(.*)$"));return m?{pre:m[1],word:m[2],post:m[3]}:null;}
+function parseCaps(src){const toks=[];let s=0;src.split(/\s+/).forEach(raw=>{let init=false;if(raw[0]==="#"){init=true;raw=raw.slice(1);}const t=tokenize(raw);if(!t||init)toks.push({plain:raw,s});else toks.push({pre:t.pre,word:t.word,post:t.post,target:/^[A-ZÄÖÜ]/.test(t.word),s});if(/[.!?]$/.test(raw)&&!/^\d+\.$/.test(raw))s++;});return toks;}
+function parseMark2(src){const toks=[];let s=0;src.split(/\s+/).forEach(raw=>{const m=raw.match(/^(.*?)\{([PSN])\}(.*)$/);if(m){const t=tokenize(m[1]);toks.push({pre:t?t.pre:"",word:t?t.word:m[1],post:m[3],tag:m[2],s});}else toks.push({plain:raw,s});if(/[.!?]$/.test(raw))s++;});return toks;}
+function lowerFirst(w){return w.charAt(0).toLowerCase()+w.slice(1);}
+
+/* ================= ZUSTAND ================= */
+const used = {cloud:new Set(),caps:new Set(),derive:new Set(),article:new Set(),gap:new Set(),genus:new Set(),meaning:new Set(),zahl:new Set(),plural:new Set(),mark2:new Set(),fall:new Set(),form:new Set(),dekl:new Set(),fix:new Set()};
+const rounds = [];
+/* Protokoll aller Eingaben: daraus wird ein gespeicherter Stand wiederhergestellt */
+const LOG=[];let replaying=false,dirty=false;
+function logA(e){if(!replaying){LOG.push(e);dirty=true;}}
+let blockCounter=0;
+
+function newItemState(){return {tries:0,done:false,score:0,first:false};}
+
+function makeBlock(type,data,num){
+  const b={id:"b"+(++blockCounter),type,num,lz:TYPES[type].lz,data,st:{tries:0,done:false,score:0,e1:0,e2:0,first:false}};
+  if(Array.isArray(data)) b.items=data.map(d=>Object.assign({d,lz:(type==="plural"&&d.none)?9:TYPES[type].lz},newItemState()));
+  return b;
+}
+function keyOf(type,d){switch(type){case"derive":case"article":return d.w;case"gap":case"genus":case"zahl":return d.s;case"meaning":return d.n;case"plural":return d.sg;case"fall":case"form":case"fix":return d.s;case"dekl":return d.n;default:return d.id;}}
+function markUsed(type,list){list.forEach(d=>used[type].add(keyOf(type,d)));}
+
+function buildMain(){
+  const r=rng(20241);
+  const cloudWords=shuffle([...CLOUD_MAIN.nouns.map(n=>({w:n[0],noun:true,k:n[1]})),...CLOUD_MAIN.others.map(w=>({w,noun:false}))],r);
+  CLOUD_MAIN.nouns.forEach(n=>used.cloud.add(n[0]));CLOUD_MAIN.others.forEach(w=>used.cloud.add(w));
+  used.caps.add("spyri");used.mark2.add("berge");
+  [["derive",DERIVE_MAIN],["article",ARTICLE_MAIN],["gap",GAP_MAIN],["genus",GENUS_MAIN],["meaning",MEANING_MAIN],["zahl",ZAHL_MAIN],["plural",PLURAL_MAIN],["fall",FALL_MAIN],["form",FORM_MAIN],["dekl",DEKL_MAIN],["fix",FIX_MAIN]].forEach(([t,l])=>markUsed(t,l));
+  const blocks=[
+    makeBlock("cloud",{words:cloudWords,seed:7},1),
+    makeBlock("caps",CAPS_TEXTS[0],2),
+    makeBlock("derive",DERIVE_MAIN,3),
+    makeBlock("article",ARTICLE_MAIN,4),
+    makeBlock("gap",GAP_MAIN,5),
+    makeBlock("genus",GENUS_MAIN,6),
+    makeBlock("meaning",MEANING_MAIN,7),
+    makeBlock("zahl",ZAHL_MAIN,8),
+    makeBlock("plural",PLURAL_MAIN,9),
+    makeBlock("mark2",MARK2_TEXTS[0],10),
+    makeBlock("fall",FALL_MAIN,11),
+    makeBlock("dekl",DEKL_MAIN,12),
+    makeBlock("form",FORM_MAIN,13),
+    makeBlock("fix",FIX_MAIN,14)
+  ];
+  return {id:"main",title:null,blocks,evaluated:false,main:true};
+}
+
+/* ================= BEWERTUNG ================= */
+function blockMax(b){
+  if(b.items)return b.items.length;
+  if(b.type==="cloud")return b.data.words.filter(w=>w.noun).length;
+  if(b.type==="caps")return parseCaps(b.data.text).filter(t=>t.target).length;
+  if(b.type==="mark2")return parseMark2(b.data.text).filter(t=>t.tag==="P"||t.tag==="S").length;
+  return 0;
+}
+/* Antworten vergleichen: Satzzeichen am Ende zählen nicht, das erste Wort (Artikel, Adjektiv) darf gross oder klein sein */
+function cleanAns(s){return norm(s).replace(/[\s.,;:!?]+$/,"");}
+function firstLower(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+function sameForm(x,a){return firstLower(x)===firstLower(a);}
+function onlyCase(x,list){return list.some(a=>x.toLowerCase()===a.toLowerCase());}
+const TIP_GROSS="Fast! Nomen werden grossgeschrieben.";
+/* Gleiche Antwort nicht zweimal zählen (Doppelklick, zweimal Enter) */
+function addNote(fb,txt){let n=fb.querySelector(".note");if(!n){n=el("div",{class:"note"});fb.append(n);}n.textContent=txt;fb.classList.add("show");if(!fb.classList.contains("tip")&&!fb.classList.contains("ok")&&!fb.classList.contains("sol"))fb.classList.add("tip");}
+function isRepeat(o,key,fb){
+  if(o.last===key){if(!replaying&&Date.now()-(o.lastAt||0)>700)addNote(fb,"Das hast du schon versucht. Ändere zuerst etwas.");return true;}
+  o.last=key;o.lastAt=Date.now();return false;}
+function finishItem(item,ok){
+  item.tries++;
+  if(ok){item.done=true;item.first=item.tries===1;item.score=item.tries===1?1:0.5;return "ok";}
+  if(item.tries>=2){item.done=true;item.score=0;return "sol";}
+  return "tip";
+}
+function setFb(fb,kind,html,label){fb.className="fb show "+kind;fb.innerHTML="";
+  const pre=label||{ok:"Richtig! ",tip:"Tipp: ",sol:"Lösung: "}[kind];
+  fb.append(el("b",null,pre));if(typeof html==="string")fb.append(html);else fb.append(...html);}
+
+/* ================= RENDERING ================= */
+function renderRound(round){
+  const ri=rounds.indexOf(round);round.blocks.forEach((b,bi)=>{b.ri=ri;b.bi=bi;});
+  const actions=el("div",{class:"center",style:"margin-top:22px"});
+  const evalBtn=el("button",{class:"btn",onclick:()=>tryEvaluate(round,actions)},round.main?"Gesamtauswertung anzeigen":"Übungsrunde auswerten");
+  actions.append(evalBtn);
+  round.actions=actions;
+  if(round.main){
+    round.blocks.forEach(b=>panels[TYPES[b.type].area].body.append(renderBlock(b,round)));
+    panels.eval.body.append(actions);
+    round.el=panels.eval;return null;
+  }
+  const wrap=el("section",{class:"round",id:"round-"+round.id});
+  wrap.append(el("h2",{class:"round-title"},round.title),el("p",{style:"margin:0 0 6px;color:var(--muted)"},round.sub||""));
+  round.blocks.forEach(b=>wrap.append(renderBlock(b,round)));
+  wrap.append(actions);
+  round.el=wrap;
+  panels.train.body.append(wrap);
+  return wrap;
+}
+
+/* ================= REGISTER ================= */
+const TABS=[{id:"start",label:"Start"},{id:"A",label:"Nomen erkennen",n:1},{id:"B",label:"Geschlecht",n:2},{id:"C",label:"Zahl",n:3},{id:"D",label:"Die vier Fälle",n:4},{id:"eval",label:"Auswertung"},{id:"train",label:"Zusatzübungen"}];
+const panels={},tabBtns={};let currentTab="start";
+function areaLZ(area){return [...new Set(Object.values(TYPES).filter(T=>T.area===area).map(T=>T.lz).concat(area==="C"?[9]:[]))].sort((a,b)=>a-b);}
+function buildTabs(){
+  const nav=document.getElementById("tabs"),host=document.getElementById("panels");
+  TABS.forEach((t,i)=>{
+    const bd=el("span",{class:"bd"});
+    const b=el("button",{class:"tab",type:"button",role:"tab","aria-selected":"false","aria-controls":"panel-"+t.id,id:"tab-"+t.id,onclick:()=>showTab(t.id)},t.n?el("span",{class:"n"},String(t.n)):null,t.label,bd);
+    b._bd=bd;nav.append(b);tabBtns[t.id]=b;
+    const p=el("section",{class:"panel",role:"tabpanel",id:"panel-"+t.id,"aria-labelledby":"tab-"+t.id,hidden:true});
+    const body=el("div");p.body=body;
+    if(AREAS[t.id]){
+      p.append(el("div",{class:"phead"},el("h2",null,AREAS[t.id]),el("ul",{class:"lzlist"},...areaLZ(t.id).map(l=>el("li",null,el("b",null,"Lernziel "+l+": "),LZ[l].text)))),body);
+      const prev=TABS[i-1],next=TABS[i+1];
+      p.append(el("div",{class:"pnav"},el("button",{class:"btn ghost",type:"button",onclick:()=>showTab(prev.id)},"← "+(prev.n?prev.label:"Start")),
+        el("button",{class:"btn",type:"button",onclick:()=>showTab(next.id)},next.n?"Weiter: "+next.label+" →":"Weiter zur Auswertung →")));
+    }else if(t.id==="eval"){
+      p.status=el("div",{class:"estatus"});
+      p.append(el("div",{class:"phead"},el("h2",null,"Gesamtauswertung"),el("p",{style:"margin:0;color:var(--muted)"},"Hier siehst du, wie weit du bist. Wenn du fertig bist, zeigt dir die Auswertung deinen Stand pro Lernziel.")),p.status,body);
+    }else if(t.id==="train"){
+      p.append(el("div",{class:"phead"},el("h2",null,"Zusatzübungen"),el("p",{style:"margin:0;color:var(--muted)"},"Neue Aufgaben zu den Lernzielen, bei denen du Fehler gemacht hast.")),body);
+    }else{ // start
+      body.append(document.getElementById("intro"));
+      const grid=el("div",{class:"ov-grid"});
+      ["A","B","C","D"].forEach(a=>grid.append(el("button",{class:"ov-card",type:"button",onclick:()=>showTab(a)},el("b",null,AREA_NO[a]+" · "+AREAS[a].replace("Teilbereich: ","")),
+        el("small",null,areaLZ(a).map(l=>"LZ "+l+": "+LZ[l].short).join(" · ")))));
+      body.append(el("section",{class:"ov"},el("h3",null,"Die Register"),el("p",{style:"margin:-4px 0 12px;color:var(--muted);font-size:.93rem"},"Die Aufgaben sind nach Teilbereichen geordnet. Du kannst in jedem Register beginnen. Die Zahl im Register zeigt, wie viele Aufgaben du dort schon erledigt hast. Löse pro Lektion ein bis zwei Register und speichere danach."),grid,
+        el("div",{style:"margin-top:14px"},el("button",{class:"btn",type:"button",onclick:()=>showTab("A")},"Los geht's →"))));
+      p.append(body);
+    }
+    host.append(p);panels[t.id]=p;
+  });
+  tabBtns.train.hidden=true;
+  document.getElementById("intro").style.marginBottom="16px";
+}
+function showTab(id){
+  if(rounds[0]&&rounds[0].warnEl){rounds[0].warnEl.remove();rounds[0].warnEl=null;}
+  currentTab=id;
+  TABS.forEach(t=>{panels[t.id].hidden=t.id!==id;tabBtns[t.id].setAttribute("aria-selected",t.id===id?"true":"false");});
+  tabBtns[id].scrollIntoView({block:"nearest",inline:"nearest"});
+  window.scrollTo({top:0});
+}
+function areaCounts(){
+  const c={};const main=rounds[0];if(!main)return c;
+  main.blocks.forEach(b=>{const a=TYPES[b.type].area;c[a]=c[a]||{done:0,tot:0};
+    if(b.items){c[a].tot+=b.items.length;c[a].done+=b.items.filter(i=>i.done).length;}else{c[a].tot++;if(b.st.done)c[a].done++;}});
+  return c;
+}
+function updateTabs(){
+  const c=areaCounts();
+  ["A","B","C","D"].forEach(a=>{const v=c[a];if(!v)return;const bd=tabBtns[a]._bd;bd.textContent=v.done===v.tot?"✓":v.done+"/"+v.tot;bd.classList.toggle("done",v.done===v.tot);});
+  let td=0,tt=0;rounds.slice(1).forEach(r=>r.blocks.forEach(b=>{if(b.items){tt+=b.items.length;td+=b.items.filter(i=>i.done).length;}else{tt++;if(b.st.done)td++;}}));
+  const bd=tabBtns.train._bd;bd.textContent=tt?(td===tt?"✓":td+"/"+tt):"";bd.classList.toggle("done",tt>0&&td===tt);
+  const st=panels.eval.status;st.innerHTML="";
+  ["A","B","C","D"].forEach(a=>{const v=c[a];if(!v)return;const open=v.tot-v.done;
+    st.append(el("div",{class:"row"},el("span",null,el("b",null,AREA_NO[a]+" · "+AREAS[a].replace("Teilbereich: ","")+": "),v.done+" von "+v.tot+" erledigt"),
+      open?el("button",{class:"btn ghost",type:"button",style:"padding:5px 12px",onclick:()=>showTab(a)},open+" offen – öffnen"):el("span",{class:"lvl lvl-3"},"fertig")));});
+}
+function renderBlock(b,round){
+  const T=TYPES[b.type];
+  const pts=el("span",{class:"pts"});
+  b.ptsEl=pts;
+  const card=el("article",{class:"block",id:b.id},
+    el("div",{class:"block-head"},el("h3",null,(round.main?"Aufgabe "+b.num+": ":"Übung: ")+T.title),pts),
+    el("div",{class:"lz"},el("span",{class:"tag"},"Lernziel "+b.lz+(b.type==="plural"?" + 9":"")),el("span",null,LZ[b.lz].text+(b.type==="plural"?" / "+LZ[9].text:""))),
+    el("p",{class:"instr"},T.instr));
+  const body=({cloud:renderCloud,caps:renderMarkText,mark2:renderMarkText,derive:renderDerive,plural:renderPlural,meaning:renderMeaning,form:renderCaseText,fix:renderCaseText,dekl:renderDekl})[b.type];
+  card.append(body?body(b):renderChoice(b));
+  b.card=card;updatePts(b);
+  return card;
+}
+function updatePts(b){
+  const max=blockMax(b);
+  let sc=0;if(b.items)sc=b.items.reduce((s,i)=>s+i.score,0);else sc=b.st.score;
+  b.ptsEl.textContent=fmt(sc)+" / "+max+" Punkte";
+  updateProgress();
+}
+function updateProgress(){
+  let tot=0,done=0;rounds.forEach(r=>r.blocks.forEach(b=>{if(b.items){tot+=b.items.length;done+=b.items.filter(i=>i.done).length;}else{tot++;if(b.st.done)done++;}}));
+  document.getElementById("pbar").style.width=(tot?done/tot*100:0)+"%";
+  document.getElementById("ptext").textContent=done+" von "+tot+" Aufgaben erledigt";
+  if(panels.eval)updateTabs();
+}
+
+/* ---- Auswahlaufgaben: article, gap, genus, zahl ---- */
+function renderChoice(b){
+  const list=el("div",{class:b.type==="article"?"grid3":"items"});
+  b.items.forEach((it,idx)=>{
+    const d=it.d;let opts,correct,label,tipFn,solTxt;
+    const fb=el("div",{class:"fb"});
+    const row=el("div",{class:"item-row"},el("span",{class:"num"},(idx+1)+"."));
+    let gapEl=null;
+    if(b.type==="article"){
+      opts=["der","die","das"];correct=d.a;
+      row.append(el("span",{class:"word-label"},d.w));
+      tipFn=()=>d.h||("Setze einen unbestimmten Artikel davor: «ein "+d.w+"» oder «eine "+d.w+"»? Hilft das nicht, probiere «dieser / diese / dieses "+d.w+"».");
+      solTxt=()=>d.a.join(" / ")+" "+d.w+(d.n?" – "+d.n:"");
+    }else if(b.type==="gap"){
+      const cap=d.s.startsWith("___");opts=cap?["Der","Die","Das"]:["der","die","das"];correct=[d.a];
+      const parts=d.s.split("___");gapEl=el("span",{class:"gap"}," ");
+      row.append(el("span",{style:"flex:1;min-width:240px"},parts[0],gapEl,parts[1]));
+      tipFn=()=>"Hier ist mit «"+d.n+"» "+d.m+" gemeint. Welcher Artikel gehört zu dieser Bedeutung? Achtung: Mit einem anderen Artikel hat «"+d.n+"» eine andere Bedeutung.";
+      solTxt=()=>d.s.replace("___",d.a)+" ("+d.n+" = "+d.m+")";
+    }else if(b.type==="genus"){
+      opts=["maskulin","feminin","Neutrum"];correct=[d.a];
+      row.append(el("span",{style:"flex:1;min-width:240px"},...richNodes(d.s)));
+      const w=d.s.match(/\[\[(.*?)\]\]/)[1];
+      tipFn=(chosen)=>d.pl?"Achtung: «"+w+"» steht im Plural – dort heisst der Artikel immer «die». Bilde zuerst den Singular und setze dann «der», «die» oder «das» davor."
+        :"Setze «der», «die» oder «das» vor «"+w+"». Denk daran: der → maskulin, die → feminin, das → Neutrum.";
+      solTxt=()=>d.a+" ("+d.sg+")";
+    }else if(b.type==="fall"){
+      opts=["Nominativ","Genitiv","Dativ","Akkusativ"];correct=[d.a];
+      row.append(el("span",{style:"flex:1;min-width:240px"},...richNodes(d.s)));
+      tipFn=()=>"Stelle selbst die Frage nach dem unterstrichenen Ausdruck. Ersetze ihn dann durch das Wort Mork: Heisst es der, des, dem oder den Mork?";
+      solTxt=()=>d.a+". Frageprobe: "+d.q+" Ersatzprobe: "+d.m;
+    }else{ // zahl
+      opts=["Singular","Plural"];correct=[d.a];
+      row.append(el("span",{style:"flex:1;min-width:240px"},...richNodes(d.s)));
+      tipFn=()=>"Schau auf die Begleiter und das Verb: «ist / hat / war» weist auf den Singular hin, «sind / haben / waren» auf den Plural. Manche Nomen sehen in beiden Formen gleich aus!";
+      solTxt=()=>d.a;
+    }
+    const optWrap=el("div",{class:"opts"});
+    const btns=opts.map(o=>{const bt=el("button",{class:"opt",type:"button"},o);bt.addEventListener("click",()=>{
+      if(it.done||bt.classList.contains("wrong"))return;
+      logA({t:"c",r:b.ri,b:b.bi,i:idx,v:o});
+      const ok=correct.includes(o);const res=finishItem(it,ok);if(b.type==="zahl"&&it.tries>1)it.score=0;
+      if(res==="ok"){bt.classList.add("right");box.classList.add("ok");setFb(fb,"ok",(it.score===1?"":b.type==="zahl"?"(2. Versuch, kein Punkt)":"(2. Versuch) ")+(b.type==="article"&&d.n?d.n:""));if(gapEl)gapEl.textContent=d.a;lock();}
+      else if(res==="tip"){bt.classList.add("wrong");setFb(fb,"tip",tipFn(o));}
+      else{bt.classList.add("wrong");reveal();}
+      updatePts(b);
+    });return bt;});
+    function lock(){btns.forEach(x=>x.disabled=true);}
+    function reveal(){btns.forEach(x=>{if(correct.includes(x.textContent))x.classList.add("sol");});box.classList.add("fail");setFb(fb,"sol",solTxt());if(gapEl)gapEl.textContent=d.a;lock();}
+    it.reveal=()=>{if(!it.done){it.done=true;it.score=0;reveal();updatePts(b);}};
+    optWrap.append(...btns);row.append(optWrap);
+    const box=el("div",{class:"item"},row,fb);
+    list.append(box);
+  });
+  return list;
+}
+
+/* ---- Nomen ableiten ---- */
+function renderDerive(b){
+  const list=el("div",{class:"items"});
+  b.items.forEach((it,idx)=>{
+    const d=it.d;const fb=el("div",{class:"fb"});
+    const sel=el("select",{class:"ans","aria-label":"Artikel"},el("option",{value:""},"Artikel"),el("option",null,"der"),el("option",null,"die"),el("option",null,"das"));
+    const inp=el("input",{class:"ans",placeholder:"Nomen",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false","aria-label":"Nomen zu "+d.w});
+    const btn=el("button",{class:"btn",type:"button"},"Prüfen");
+    const box=el("div",{class:"item"},el("div",{class:"item-row"},el("span",{class:"num"},(idx+1)+"."),el("span",{class:"word-label"},d.w),el("span",null,"→"),sel,inp,btn),fb);
+    function check(){
+      if(it.done)return;const art=sel.value,noun=cleanAns(inp.value).replace(/^(der|die|das)\s+/i,"");
+      if(!art||!noun){if(it.tries)addNote(fb,"Wähle einen Artikel und schreibe das Nomen.");else setFb(fb,"tip","Wähle einen Artikel und schreibe das Nomen.");return;}
+      if(isRepeat(it,art+"|"+noun,fb))return;
+      logA({t:"x",r:b.ri,b:b.bi,i:idx,v:[sel.value,inp.value]});
+      const ans=art+" "+noun;const ok=d.a.includes(ans);
+      let tip;
+      if(!ok){
+        const nouns=d.a.map(x=>x.split(" ")[1]);
+        const ending=/(erei|heit|keit|ling|nis|ung|tum|schaft)$/i.test(noun);
+        if(nouns.includes(noun))tip="Das Nomen stimmt, aber prüfe den Artikel. Nomen auf -heit, -keit, -ung, -schaft und -erei sind feminin. Nomen auf -ling sind maskulin. Nomen auf -tum und -nis sind meistens Neutrum, es gibt aber Ausnahmen.";
+        else if(nouns.map(x=>x.toLowerCase()).includes(noun.toLowerCase()))tip=TIP_GROSS;
+        else if(!ending)tip="Verwende eine der erlaubten Endungen: -erei, -heit, -keit, -ling, -nis, -ung, -tum, -schaft. "+d.h;
+        else tip=("Sprich das Wort mit jeder erlaubten Endung laut aus. Welches Nomen kennst du? "+d.h).trim();
+      }
+      const res=finishItem(it,ok);
+      if(res==="ok"){box.classList.add("ok");setFb(fb,"ok",it.score===1?"":"(2. Versuch)");lockI();}
+      else if(res==="tip")setFb(fb,"tip",tip);
+      else reveal();
+      updatePts(b);
+    }
+    function lockI(){sel.disabled=true;inp.disabled=true;btn.disabled=true;btn.style.display="none";}
+    function reveal(){box.classList.add("fail");setFb(fb,"sol",d.a.join(" oder "));lockI();}
+    it.reveal=()=>{if(!it.done){it.done=true;it.score=0;reveal();updatePts(b);}};
+    btn.addEventListener("click",check);inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+    list.append(box);
+  });
+  return list;
+}
+
+/* ---- Plural bilden ---- */
+const DASH=/^(-+|–|—|((es )?gibt )?kein(e|en)? (plural|mehrzahl))$/i;
+function renderPlural(b){
+  const list=el("div",{class:"items"});
+  b.items.forEach((it,idx)=>{
+    const d=it.d;const fb=el("div",{class:"fb"});
+    const inp=el("input",{class:"ans",placeholder:"Plural",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false","aria-label":"Plural von "+d.sg});
+    const btn=el("button",{class:"btn",type:"button"},"Prüfen");
+    const box=el("div",{class:"item"},el("div",{class:"item-row"},el("span",{class:"num"},(idx+1)+"."),el("span",{class:"word-label",style:"min-width:11em"},d.sg),el("span",null,"→"),inp,btn),fb);
+    function check(){
+      if(it.done)return;const s=cleanAns(inp.value);
+      if(!s){if(it.tries)addNote(fb,"Schreibe zuerst eine Antwort.");else setFb(fb,"tip","Schreibe zuerst eine Antwort.");return;}
+      if(isRepeat(it,s,fb))return;
+      logA({t:"x",r:b.ri,b:b.bi,i:idx,v:[inp.value]});
+      let ok,tip;
+      if(d.none){ok=DASH.test(s);tip="Bilde einen Satz mit «zwei …» oder «viele …». Klingt er richtig? Lies auch den Auftrag nochmals.";}
+      else{
+        ok=d.a.some(a=>sameForm(s,a));
+        if(!ok){
+          const w=s.split(" ");const first=w[0].toLowerCase();const last=w[w.length-1];
+          const nouns=d.a.map(x=>x.split(" ").pop());
+          const hasDef=d.sg.startsWith("der ")||d.sg.startsWith("die ")||d.sg.startsWith("das ");
+          if(onlyCase(s,d.a))tip=TIP_GROSS;
+          else if(DASH.test(s))tip="Dieses Nomen hat eine Pluralform. Versuche es nochmals.";
+          else if(["ein","eine","einen","einer"].includes(first))tip="Der unbestimmte Artikel (ein, eine) fällt im Plural weg.";
+          else if(["der","das"].includes(first))tip="Im Plural heisst der bestimmte Artikel bei allen Geschlechtern «die».";
+          else if(hasDef&&first!=="die")tip="Vergiss den Artikel nicht – im Plural heisst er «die».";
+          else if(!hasDef&&first==="die")tip="Im Singular steht ein unbestimmter Artikel (ein/eine). Im Plural fällt er weg – setze also keinen Artikel.";
+          else if(/^[a-zäöü]/.test(last))tip=TIP_GROSS;
+          else if(nouns.includes(last))tip="Das Nomen stimmt. Prüfe die Endung des Adjektivs: mit Artikel «die alten …», ohne Artikel «alte …».";
+          else tip=d.h||"Bilde einen Satz mit «viele …». Ändert sich der Vokal? Welche Endung hörst du?";
+        }
+      }
+      const res=finishItem(it,ok);
+      if(res==="ok"){if(!d.none)inp.value=d.a.find(a=>sameForm(s,a));box.classList.add("ok");setFb(fb,"ok",it.score===1?"":"(2. Versuch)");lockI();}
+      else if(res==="tip")setFb(fb,"tip",tip);
+      else reveal();
+      updatePts(b);
+    }
+    function lockI(){inp.disabled=true;btn.style.display="none";}
+    function reveal(){box.classList.add("fail");setFb(fb,"sol",d.none?"Es gibt keinen Plural (–).":d.a.join(" oder "));lockI();}
+    it.reveal=()=>{if(!it.done){it.done=true;it.score=0;reveal();updatePts(b);}};
+    btn.addEventListener("click",check);inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+    list.append(box);
+  });
+  return list;
+}
+
+/* ---- Fälle: Klammerausdruck einsetzen / Fallfehler suchen und verbessern ---- */
+function renderCaseText(b){
+  const list=el("div",{class:"items"});const isForm=b.type==="form";
+  b.items.forEach((it,idx)=>{
+    const d=it.d;const fb=el("div",{class:"fb"});
+    const inp=el("input",{class:"ans"+(isForm?" inl":""),placeholder:isForm?"…":"richtige Form",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false","aria-label":isForm?"Lücke: "+d.w:"Verbesserung"});
+    const btn=el("button",{class:"btn",type:"button"},"Prüfen");
+    const all=d.a.concat(d.alt||[]);
+    const wrongTxt=isForm?d.w:d.s.match(/\[\[(.*?)\]\]/)[1];
+    let row,sent=null,fixPart=null;
+    if(isForm){const parts=d.s.split("___");row=el("div",{class:"item-row"},el("span",{class:"num"},(idx+1)+"."),el("span",{style:"flex:1;min-width:260px;line-height:2.2"},el("b",null,"("+d.w+") "),parts[0],inp,parts[1]),btn);}
+    else{
+      sent=el("span",{style:"flex:1;min-width:240px"});
+      const m=d.s.match(/^(.*?)\[\[(.*?)\]\](.*)$/);let k=0;
+      const put=(txt,err)=>txt.split(/(\s+)/).forEach(p=>{if(!p)return;const q=p.match(/^([^A-Za-zÄÖÜäöü]*)([A-Za-zÄÖÜäöü-]+)(.*)$/);if(!q){sent.append(p);return;}
+        const i=k++;const w=el("span",{class:"tw",role:"button",tabindex:"0"},q[2]);w.dataset.k=i;
+        const act=()=>locate(i,err,w);w.addEventListener("click",act);w.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}});
+        sent.append(q[1],w,q[3]);});
+      put(m[1],false);put(m[2],true);put(m[3],false);
+      fixPart=el("span",{style:"display:flex;gap:8px;align-items:center;flex-wrap:wrap"},el("span",{style:"color:var(--muted);font-size:.9rem"},"Richtig:"),inp,btn);fixPart.hidden=true;fixPart.style.display="none";
+      row=el("div",{class:"item-row"},el("span",{class:"num"},(idx+1)+"."),sent,fixPart);
+      it.miss=0;it.found=false;
+    }
+    const box=el("div",{class:"item"},row,fb);
+    function showPlace(){it.found=true;sent.innerHTML="";sent.append(...richNodes(d.s));fixPart.hidden=false;fixPart.style.display="flex";}
+    function locate(k,err,w){
+      if(it.done||it.found||w.classList.contains("r-false"))return;
+      logA({t:"l",r:b.ri,b:b.bi,i:idx,k});
+      if(err){showPlace();setFb(fb,"ok","Schreibe den unterstrichenen Ausdruck jetzt richtig auf.","Gefunden! ");if(!replaying)inp.focus();return;}
+      it.miss++;w.classList.add("r-false");
+      if(it.miss===1)setFb(fb,"tip","Hier steckt der Fehler nicht. Prüfe jedes Nomen im Satz mit der Frageprobe.");
+      else{showPlace();setFb(fb,"tip","Der Fehler steckt im unterstrichenen Ausdruck. Schreibe ihn richtig auf.","Der Ort: ");}
+    }
+    function check(){
+      if(it.done)return;const s=cleanAns(inp.value);
+      if(!s){if(it.tries)addNote(fb,"Schreibe zuerst eine Antwort.");else setFb(fb,"tip","Schreibe zuerst eine Antwort.");return;}
+      if(isRepeat(it,s,fb))return;
+      logA({t:"x",r:b.ri,b:b.bi,i:idx,v:[inp.value]});
+      const isAlt=(d.alt||[]).some(a=>sameForm(s,a));
+      const ok=all.some(a=>sameForm(s,a));let tip;
+      if(!ok){
+        const f=s.split(" ")[0].toLowerCase();const af=all.map(a=>a.split(" ")[0].toLowerCase());
+        const frage="Stelle selbst die Frage nach dem Ausdruck: Wer oder was? Wessen? Wem? Wen oder was?";
+        if(onlyCase(s,all))tip=TIP_GROSS;
+        else if(s.toLowerCase()===wrongTxt.toLowerCase())tip=(isForm?"Du hast den Ausdruck unverändert übernommen. ":"Dieser Ausdruck enthält den Fehler noch. ")+frage;
+        else if(af.includes(f))tip="Der Begleiter stimmt. Prüfe "+(s.split(" ").length>2?"noch Adjektiv und Nomen.":"die Endung des Nomens.")+" Manche Nomen bekommen im Genitiv, im Dativ Plural oder sogar in mehreren Fällen eine Endung.";
+        else tip=frage+" Die Ersatzprobe hilft: der, des, dem oder den Mork?";
+      }
+      const res=finishItem(it,ok);
+      if(res==="ok"){inp.value=all.find(a=>sameForm(s,a));if(it.miss){it.first=false;it.score=0.5;}
+        box.classList.add("ok");setFb(fb,"ok",(it.score===1?"":it.tries>1?"(2. Versuch) ":"(½ Punkt, weil du den Fehler zuerst am falschen Ort gesucht hast) ")+(isAlt?d.altN:""));lockI();}
+      else if(res==="tip")setFb(fb,"tip",tip);
+      else reveal();
+      updatePts(b);
+    }
+    function lockI(){inp.disabled=true;btn.style.display="none";}
+    function reveal(){if(!isForm&&!it.found)showPlace();box.classList.add("fail");setFb(fb,"sol",d.a.join(" oder ")+" (Frageprobe: "+d.q+")"+(d.altN?" "+d.altN:""));lockI();}
+    it.reveal=()=>{if(!it.done){it.done=true;it.score=0;reveal();updatePts(b);}};
+    btn.addEventListener("click",check);inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+    list.append(box);
+  });
+  return list;
+}
+/* ---- Fälle: Deklinationstabelle ---- */
+function renderDekl(b){
+  const list=el("div",{class:"items"});
+  const CASES=[["g","Genitiv"],["d","Dativ"],["a","Akkusativ"]];
+  b.items.forEach((it,idx)=>{
+    const d=it.d;const fb=el("div",{class:"fb"});
+    const inps=CASES.map(([k,l])=>el("input",{class:"ans",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false","aria-label":l+" von "+d.n}));
+    const btn=el("button",{class:"btn",type:"button"},"Prüfen");
+    const grid=el("div",{class:"dekl"},...CASES.map(([k,l],i)=>el("label",null,l,inps[i])));
+    const box=el("div",{class:"item"},el("div",{class:"item-row",style:"align-items:flex-end"},el("span",{class:"num"},(idx+1)+"."),
+      el("label",{style:"display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:2px;min-width:8em"},"Nominativ",el("b",{style:"font-size:1.05rem;color:var(--ink);padding:6px 0"},d.n)),grid,btn),fb);
+    function check(){
+      if(it.done)return;const v=inps.map(x=>cleanAns(x.value));
+      if(v.some(x=>!x)){if(it.tries)addNote(fb,"Fülle alle drei Felder aus.");else setFb(fb,"tip","Fülle alle drei Felder aus.");return;}
+      if(isRepeat(it,v.join("|"),fb))return;
+      logA({t:"x",r:b.ri,b:b.bi,i:idx,v:inps.map(x=>x.value)});
+      const wrong=CASES.filter(([k],i)=>!d[k].some(a=>sameForm(v[i],a)));const ok=wrong.length===0;
+      const klein=wrong.some(([k])=>onlyCase(v[CASES.findIndex(c=>c[0]===k)],d[k]));
+      const res=finishItem(it,ok);
+      if(res==="ok"){CASES.forEach(([k],i)=>{inps[i].value=d[k].find(a=>sameForm(v[i],a));});box.classList.add("ok");setFb(fb,"ok",it.score===1?"":"(2. Versuch)");lockI();}
+      else if(res==="tip"){
+        const tips={g:"Genitiv: «des …(e)s» bei maskulinen und sächlichen Nomen, «der …» bei femininen Nomen und im Plural.",d:"Dativ: «dem …» bzw. «der …»; im Plural «den …n».",a:"Akkusativ: Nur bei maskulinen Nomen wird «der» zu «den»."};
+        let s="Noch nicht richtig: "+listJoin(wrong.map(w=>w[1]))+". "+wrong.map(w=>tips[w[0]]).join(" ");
+        if(d.weak)s+=" Achtung: Dieses Nomen bekommt ausser im Nominativ die Endung -n oder -en.";
+        if(d.pl)s+=" Denk daran: Das Nomen steht im Plural.";
+        if(klein)s+=" Nomen werden grossgeschrieben.";
+        setFb(fb,"tip",s);}
+      else reveal();
+      updatePts(b);
+    }
+    function lockI(){inps.forEach(x=>x.disabled=true);btn.style.display="none";}
+    function reveal(){box.classList.add("fail");setFb(fb,"sol",CASES.map(([k,l])=>l+": "+d[k].join(" / ")).join(" · "));lockI();}
+    it.reveal=()=>{if(!it.done){it.done=true;it.score=0;reveal();updatePts(b);}};
+    btn.addEventListener("click",check);inps.forEach(x=>x.addEventListener("keydown",e=>{if(e.key==="Enter")check();}));
+    list.append(box);
+  });
+  return list;
+}
+
+/* ---- Bedeutung ---- */
+function renderMeaning(b){
+  const list=el("div",{class:"items"});
+  b.items.forEach((it,idx)=>{
+    const d=it.d;const fb=el("div",{class:"fb"});
+    const word=d.n.split(" ")[1];
+    const ta=el("textarea",{class:"ans",placeholder:"Dein Satz mit «"+d.n+"» …","aria-label":"Satz mit "+d.n});
+    const r=rng(hash(d.n));const order=shuffle(d.o.map((t,i)=>({t,i})),r);
+    const optWrap=el("div",{class:"opts vertical"});
+    const hint=el("div",{class:"meaning-q"},"Schreibe zuerst deinen Satz. Danach: Welche Bedeutung hat «"+d.n+"»?");
+    const btns=order.map(o=>{const bt=el("button",{class:"opt",type:"button",disabled:true},o.t);bt.dataset.i=o.i;bt.addEventListener("click",()=>{
+      if(it.done||bt.classList.contains("wrong"))return;
+      logA({t:"c",r:b.ri,b:b.bi,i:idx,v:o.t,s:ta.value});
+      const res=finishItem(it,o.i===0);
+      if(res==="ok"){bt.classList.add("right");box.classList.add("ok");setFb(fb,"ok",[it.score===1?"":"(2. Versuch) ","Deinen Satz kann das Programm nicht prüfen. Vergleiche selbst: Zeigt er diese Bedeutung, und stimmt der Artikel? Beispiel: ",el("span",{class:"example"},d.ex)],"Die Bedeutung stimmt. ");lockI();selfCheck();}
+      else if(res==="tip"){bt.classList.add("wrong");setFb(fb,"tip",d.h);}
+      else{bt.classList.add("wrong");reveal();}
+      updatePts(b);
+    });return bt;});
+    ta.addEventListener("input",()=>{const ws=ta.value.trim().toLowerCase().split(/\s+/);const okTxt=replaying||(new RegExp("(^|[^"+LET+"])"+word,"i").test(ta.value)&&ws.length>=4&&new Set(ws).size>=4);btns.forEach(x=>{if(!it.done&&!x.classList.contains("wrong"))x.disabled=!okTxt;});if(it.done)return;hint.textContent=okTxt?"Welche Bedeutung hat «"+d.n+"»?":"Schreibe zuerst einen ganzen Satz mit «"+d.n+"» (mindestens vier Wörter). Danach: Welche Bedeutung hat das Nomen?";});
+    function lockI(){btns.forEach(x=>x.disabled=true);ta.readOnly=true;}
+    const selfBox=el("div",{class:"selfcheck",hidden:true});
+    function selfCheck(){selfBox.hidden=false;selfBox.innerHTML="";ta.readOnly=true;
+      selfBox.append(el("span",null,"Selbstkontrolle (ohne Punkte):"),
+        el("button",{class:"opt",type:"button",onclick:()=>it.self("ok")},"Mein Satz passt"),
+        el("button",{class:"opt",type:"button",onclick:()=>it.self("edit")},"Ich ändere ihn"));}
+    it.self=v=>{logA({t:"s",r:b.ri,b:b.bi,i:idx,v});
+      if(v==="ok"){selfBox.innerHTML="";selfBox.append("Du hast deinen Satz selbst kontrolliert ✓");ta.readOnly=true;}
+      else{selfBox.innerHTML="";ta.readOnly=false;selfBox.append(el("span",null,"Verbessere deinen Satz oben."),el("button",{class:"opt",type:"button",onclick:()=>it.self("ok")},"Fertig"));if(!replaying)ta.focus();}};
+    function reveal(){btns.forEach(x=>{if(x.dataset.i==="0")x.classList.add("sol");});box.classList.add("fail");setFb(fb,"sol",["«"+d.n+"» bedeutet: "+d.o[0]+". Beispiel: ",el("span",{class:"example"},d.ex)]);lockI();if(ta.value.trim())selfCheck();}
+    it.reveal=()=>{if(!it.done){it.done=true;it.score=0;reveal();updatePts(b);}};
+    optWrap.append(...btns);
+    const box=el("div",{class:"item"},el("div",{class:"item-row"},el("span",{class:"num"},(idx+1)+"."),el("b",{style:"font-size:1.05rem"},d.n)),ta,hint,optWrap,fb,selfBox);
+    list.append(box);
+  });
+  return list;
+}
+
+/* ---- Wortwolke ---- */
+function renderCloud(b){
+  const r=rng(b.data.seed||1);const palette=["#1d5c63","#7a3e65","#2f6f9f","#8a5a00","#3e4fa0","#4d6b2f"];
+  const cloud=el("div",{class:"cloud"});
+  const spans=b.data.words.map((w,i)=>{const sz=(1+r()*0.75).toFixed(2);const s=el("span",{class:"cw",role:"button",tabindex:"0",style:"font-size:"+sz+"em;color:"+palette[i%palette.length]},w.w);
+    w.size=+sz;
+    const toggle=()=>{if(b.st.done)return;s.classList.toggle("on");s.style.color=s.classList.contains("on")?"":palette[i%palette.length];};s._toggle=toggle;
+    s.addEventListener("click",toggle);s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+    cloud.append(s);return s;});
+  const fb=el("div",{class:"fb"});
+  const btn=el("button",{class:"btn",type:"button"},"Überprüfen");
+  function evalNow(){
+    const missed=[],falsep=[];
+    b.data.words.forEach((w,i)=>{const on=spans[i].classList.contains("on");if(w.noun&&!on)missed.push(w);if(!w.noun&&on)falsep.push(w);});
+    return {missed,falsep,e:missed.length+falsep.length};
+  }
+  function check(){
+    if(b.st.done)return;const mk=b.getMarks();
+    if(!mk.some(x=>x)){if(b.st.tries)addNote(fb,"Markiere zuerst mindestens ein Wort.");else setFb(fb,"tip","Markiere zuerst mindestens ein Wort.","Noch leer: ");return;}
+    if(isRepeat(b.st,mk.join(""),fb))return;
+    logA({t:"k",r:b.ri,b:b.bi,m:mk});const {missed,falsep,e}=evalNow();b.st.tries++;
+    const max=blockMax(b);
+    if(e===0){b.st.done=true;b.st.first=b.st.tries===1;b.st.score=b.st.tries===1?max:Math.max(0,max-b.st.e1/2);setFb(fb,"ok",b.st.tries===1?"Du hast alle Nomen gefunden.":"Jetzt stimmt alles. (2. Versuch)");showResult(true);}
+    else if(b.st.tries===1){b.st.e1=e;
+      const parts=[];
+      if(missed.length)parts.push("Es fehlen noch "+missed.length+" Nomen.");
+      if(falsep.length)parts.push(falsep.length===1?"Ein markiertes Wort ist kein Nomen.":falsep.length+" markierte Wörter sind keine Nomen.");
+      const k=new Set(missed.map(m=>m.k));const hints=[];
+      if(falsep.length)hints.push("Prüfe deine Markierungen: Kannst du wirklich «der», «die» oder «das» davorsetzen?");
+      if(k.has("s"))hints.push("Achte auf Signalmorpheme wie -heit, -keit, -ung, -nis, -schaft, -tum, -ling, -erei.");
+      if(k.has("a"))hints.push("Denk an die Nomenprobe: Auch Gefühle und Dinge, die man nicht anfassen kann, sind Nomen.");
+      if(k.has("n"))hints.push("Auch Namen (von Menschen, Städten, Ländern …) sind Nomen.");
+      if(k.has("t"))hints.push("Frag dich bei jedem Wort: Kann ich es anfassen? Ist es ein Lebewesen?");
+      parts.push(...hints.slice(0,2));
+      setFb(fb,"tip",parts.join(" "));}
+    else{b.st.e2=e;b.st.done=true;b.st.score=Math.max(0,max-(b.st.e1+e)/2);setFb(fb,"sol","Grün = richtig markiert, blau gestrichelt = fehlendes Nomen, rot durchgestrichen = kein Nomen.");showResult(false);}
+    updatePts(b);
+  }
+  function showResult(){spans.forEach((s,i)=>{const w=b.data.words[i];const on=s.classList.contains("on");s.classList.remove("on");s.classList.add("locked");s.style.color="";
+    if(w.noun&&on)s.classList.add("r-ok");else if(w.noun)s.classList.add("r-miss");else if(on)s.classList.add("r-false");else s.style.color="#9aa3ad";});
+    btn.style.display="none";}
+  b.reveal=()=>{if(!b.st.done){const max=blockMax(b);b.st.done=true;b.st.score=0;b.st.e1=b.st.e1||max;setFb(fb,"sol","Grün = richtig markiert, blau gestrichelt = fehlendes Nomen, rot durchgestrichen = kein Nomen.");showResult();updatePts(b);}};
+  b.getMarks=()=>spans.map(s=>s.classList.contains("on")?1:0);
+  b.setMarks=m=>spans.forEach((s,i)=>{if((s.classList.contains("on")?1:0)!==(m[i]||0))s._toggle();});
+  btn.addEventListener("click",check);
+  return el("div",null,cloud,el("div",{class:"block-actions"},btn),fb);
+}
+
+/* ---- Text markieren (Grossschreibung / nur Singular-Plural) ---- */
+function renderMarkText(b){
+  const isCaps=b.type==="caps";
+  const toks=isCaps?parseCaps(b.data.text):parseMark2(b.data.text);
+  const box=el("div",{class:"mtext"});
+  if(b.data.title)box.append(el("h4",null,b.data.title));
+  const p=el("p",{style:"margin:0"});box.append(p);
+  const nodes=[];
+  toks.forEach((t,i)=>{
+    if(i>0)p.append(" ");
+    if(t.plain!==undefined){p.append(t.plain);return;}
+    p.append(t.pre);
+    let sp;
+    if(isCaps){const w=t.target?lowerFirst(t.word):t.word;sp=el("span",{class:"tw",role:"button",tabindex:"0"},el("span",{class:"f"},w.charAt(0)),w.slice(1));}
+    else sp=el("span",{class:"tw",role:"button",tabindex:"0"},t.word);
+    t.state=0;
+    const act=()=>{if(b.st.done)return;
+      if(isCaps){t.state=t.state?0:1;sp.classList.toggle("on",!!t.state);}
+      else{t.state=(t.state+1)%3;sp.classList.toggle("y",t.state===1);sp.classList.toggle("g",t.state===2);}};sp._act=act;
+    sp.addEventListener("click",act);sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}});
+    p.append(sp,t.post);nodes.push({t,sp});
+  });
+  const legend=isCaps?null:el("div",{class:"legend"},el("span",null,el("i",{class:"sw",style:"background:var(--yellow)"}),"1× klicken: nur Plural"),el("span",null,el("i",{class:"sw",style:"background:var(--green)"}),"2× klicken: nur Singular"),el("span",null,el("i",{class:"sw",style:"background:#fff"}),"3× klicken: entfernen"));
+  const fb=el("div",{class:"fb"});
+  const btn=el("button",{class:"btn",type:"button"},"Überprüfen");
+  function wrongOf(n){const t=n.t;if(isCaps)return (t.target?1:0)!==t.state;const want=t.tag==="P"?1:t.tag==="S"?2:0;return want!==t.state;}
+  function check(){
+    if(b.st.done)return;const mk=b.getMarks();
+    if(!mk.some(x=>x)){if(b.st.tries)addNote(fb,"Markiere zuerst mindestens ein Wort.");else setFb(fb,"tip","Markiere zuerst mindestens ein Wort.","Noch leer: ");return;}
+    if(isRepeat(b.st,mk.join(""),fb))return;
+    logA({t:"k",r:b.ri,b:b.bi,m:mk});b.st.tries++;
+    const wrong=nodes.filter(wrongOf);const e=wrong.length;const max=blockMax(b);
+    if(e===0){b.st.done=true;b.st.first=b.st.tries===1;b.st.score=b.st.tries===1?max:Math.max(0,max-b.st.e1/2);setFb(fb,"ok",b.st.tries===1?"Alles richtig markiert.":"Jetzt stimmt alles. (2. Versuch)");showResult();}
+    else if(b.st.tries===1){b.st.e1=e;
+      const sents=[...new Set(wrong.map(n=>n.t.s+1))].sort((a,c)=>a-c);
+      const parts=[];
+      if(isCaps){
+        const miss=wrong.filter(n=>n.t.target).length,fp=e-miss;
+        if(miss)parts.push(miss===1?"Ein Wort müsste noch grossgeschrieben werden.":miss+" Wörter müssten noch grossgeschrieben werden.");
+        if(fp)parts.push(fp===1?"Ein markiertes Wort wird kleingeschrieben.":fp+" markierte Wörter werden kleingeschrieben.");
+        if(miss)parts.push("Achte auf Signalwörter: Artikel, versteckte Artikel (im, zum, vom, beim), Präpositionen und Pronomen (ihr, seine, unsere). Auch Namen von Personen, Orten und Monaten werden grossgeschrieben.");
+        if(fp)parts.push("Verben, Adjektive und Pronomen schreibt man klein.");
+      }else{
+        const missP=wrong.filter(n=>n.t.tag==="P").length,missS=wrong.filter(n=>n.t.tag==="S").length,fp=wrong.filter(n=>n.t.tag==="N").length;
+        if(missP)parts.push(missP+"× fehlt Gelb oder ist falsch.");
+        if(missS)parts.push(missS+"× fehlt Grün oder ist falsch.");
+        if(fp)parts.push(fp===1?"1 gefärbtes Nomen hat Singular und Plural.":fp+" gefärbte Nomen haben Singular und Plural.");
+        parts.push("Nur Plural: Hier geht «ein / eine …» nicht. Nur Singular: Hier geht «zwei …» nicht (oft Stoffe, Gefühle, Sammelbegriffe).");
+      }
+      parts.push(sents.length>3?"Lies den ganzen Text nochmals Satz für Satz genau durch.":"Schau dir besonders "+(sents.length===1?"Satz ":"die Sätze ")+listJoin(sents.map(String))+" nochmals an.");
+      setFb(fb,"tip",parts.join(" "));
+    }else{b.st.e2=e;b.st.done=true;b.st.score=Math.max(0,max-(b.st.e1+e)/2);setFb(fb,"sol",isCaps?"Grün umrandet = richtig, blau gestrichelt = hättest du grossschreiben müssen, rot = wird kleingeschrieben.":"Die Lösung ist nun eingefärbt: Gelb = nur Plural, Grün = nur Singular. Rot durchgestrichen = Nomen mit Singular und Plural.");showResult();}
+    updatePts(b);
+  }
+  function showResult(){
+    nodes.forEach(n=>{const t=n.t,sp=n.sp;sp.classList.add("locked");
+      if(isCaps){sp.classList.remove("on");if(t.target&&t.state)sp.classList.add("r-ok");else if(t.target)sp.classList.add("r-miss");else if(t.state)sp.classList.add("r-false");}
+      else{const want=t.tag==="P"?1:t.tag==="S"?2:0;sp.classList.remove("y","g");
+        if(want===1)sp.classList.add("y");if(want===2)sp.classList.add("g");
+        if(want&&t.state===want)sp.classList.add("r-ok");else if(want)sp.classList.add("r-miss");else if(t.state)sp.classList.add("r-false");}
+    });btn.style.display="none";}
+  b.reveal=()=>{if(!b.st.done){const max=blockMax(b);b.st.done=true;b.st.score=0;b.st.e1=b.st.e1||max;setFb(fb,"sol","Die Lösung ist jetzt sichtbar.");showResult();updatePts(b);}};
+  b.getMarks=()=>nodes.map(n=>n.t.state);
+  b.setMarks=m=>nodes.forEach((n,i)=>{let g=0;while(n.t.state!==(m[i]||0)&&g++<3)n.sp._act();});
+  btn.addEventListener("click",check);
+  return el("div",null,box,legend,el("div",{class:"block-actions"},btn),fb);
+}
+
+/* ================= AUSWERTUNG ================= */
+function openCount(round){let n=0;round.blocks.forEach(b=>{if(b.items)n+=b.items.filter(i=>!i.done).length;else if(!b.st.done)n++;});return n;}
+function tryEvaluate(round,actions){
+  const open=openCount(round);
+  if(open===0){if(round.warnEl)round.warnEl.remove();round.warnEl=null;evaluate(round);return;}
+  if(round.warnEl)round.warnEl.remove();
+  const w=round.warnEl=el("div",{class:"warn"},(open===1?"Es ist noch 1 Aufgabe offen. Sie zählt als nicht gelöst und die Lösung wird angezeigt. ":"Es sind noch "+open+" Aufgaben offen. Sie zählen als nicht gelöst und die Lösungen werden angezeigt. "),
+    el("div",{class:"warn-btns"},
+      el("button",{class:"btn ghost",type:"button",onclick:()=>{w.remove();round.warnEl=null;}},"Weiterarbeiten"),
+      el("button",{class:"btn",type:"button",onclick:()=>{w.remove();round.warnEl=null;evaluate(round);}},"Trotzdem auswerten")));
+  actions.append(w);
+}
+function lzStats(round){
+  const st={};
+  const add=(lz,sc,mx)=>{st[lz]=st[lz]||{sc:0,mx:0};st[lz].sc+=sc;st[lz].mx+=mx;};
+  round.blocks.forEach(b=>{if(b.items)b.items.forEach(i=>add(i.lz,i.score,1));else add(b.lz,b.st.score,blockMax(b));});
+  return st;
+}
+function halfCeil(x){return Math.ceil(x*2-1e-9)/2;}
+function thresholds(mx){return [halfCeil(mx*0.75),halfCeil(mx*0.85),halfCeil(mx*0.95)];}
+function levelOf(sc,mx){const t=thresholds(mx);return sc>=t[2]?3:sc>=t[1]?2:sc>=t[0]?1:0;}
+const LVL=["nicht erreicht","erreicht","gut erreicht","sehr gut erreicht"];
+const LVLC=["var(--bad)","var(--accent)","#2f6f9f","var(--ok)"];
+
+function evaluate(round){
+  round.blocks.forEach(b=>{if(b.items)b.items.forEach(i=>i.reveal&&i.reveal());else b.reveal&&b.reveal();});
+  round.evaluated=true;round.actions.innerHTML="";logA({t:"e",r:rounds.indexOf(round)});
+  const st=lzStats(round);let S=0,M=0;Object.values(st).forEach(v=>{S+=v.sc;M+=v.mx;});
+  const name=norm(document.getElementById("fName").value);
+  const ev=el("section",{class:"eval"});
+  ev.append(el("h2",null,round.main?"Gesamtauswertung"+(name?" für "+name:""):"Auswertung der Übungsrunde"));
+  ev.append(el("div",{class:"total"},el("span",{class:"big"},fmt(S)+" / "+M),el("span",null,"Punkte ("+Math.round(S/M*100)+" %)")));
+  const tb=el("tbody");
+  Object.keys(st).sort((a,b)=>a-b).forEach(k=>{
+    const v=st[k];const lv=levelOf(v.sc,v.mx);const pct=v.mx?v.sc/v.mx:0;
+    tb.append(el("tr",null,
+      el("td",null,el("b",null,"LZ "+k+" "),LZ[k].short,el("div",{style:"font-size:.82rem;color:var(--muted)"},LZ[k].text)),
+      el("td",{style:"white-space:nowrap"},fmt(v.sc)+" / "+v.mx),
+      el("td",{class:"mcol",style:"width:22%"},el("div",{class:"meter"},el("i",{style:"width:"+(pct*100)+"%;background:"+LVLC[lv]}))),
+      el("td",null,el("span",{class:"lvl lvl-"+lv},LVL[lv]))));
+  });
+  ev.append(el("table",{class:"lz-table"},el("thead",null,el("tr",null,el("th",null,"Lernziel"),el("th",null,"Punkte"),el("th",{class:"mcol"},""),el("th",null,"Stand"))),tb));
+  ev.append(el("p",{class:"scale"},"Erreicht ab 75 %, gut erreicht ab 85 %, sehr gut erreicht ab 95 % der Punkte."));
+  // Fehler sammeln
+  const faulty=round.blocks.filter(b=>b.items?b.items.some(i=>!i.first):!b.st.first);
+  const next=el("div",{class:"next"});
+  if(faulty.length===0){next.append(el("b",null,"Hervorragend! "),"Du hast alles im ersten Versuch richtig gelöst. Du bist bereit für die Prüfung.");}
+  else{
+    const lzs=[...new Set(faulty.flatMap(b=>b.items?b.items.filter(i=>!i.first).map(i=>i.lz):[b.lz]))].sort((a,b)=>a-b);
+    const low=lzs.filter(l=>levelOf(st[l].sc,st[l].mx)<=1),high=lzs.filter(l=>!low.includes(l));
+    const names=a=>a.map(l=>"LZ "+l+" ("+LZ[l].short+")").join(", ");
+    const ri=rounds.indexOf(round);
+    const trainBtn=(cls,label,set,k)=>el("div",{style:"margin:8px 0 12px"},el("button",{class:"btn "+cls,type:"button","data-train":ri+k,onclick:()=>startTraining(faulty,set,ri+k)},label));
+    next.append(el("b",null,"So geht es weiter: "));
+    if(low.length)next.append("Übe zuerst diese Lernziele: ",el("b",null,names(low)),".",trainBtn("accent","Neue Übungsaufgaben erstellen",low,"a"));
+    else next.append("Du hast alle Lernziele gut erreicht. ");
+    if(high.length)next.append(low.length?"Diese Lernziele hast du schon gut erreicht, aber nicht fehlerfrei: ":"Einzelne Fehler hattest du noch hier: ",el("b",null,names(high)),". Üben ist freiwillig.",trainBtn("ghost","Auch dazu Übungen erstellen",high,"b"));
+  }
+  ev.append(next);
+  ev.append(el("div",{style:"margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"},
+    el("button",{class:"btn ghost",onclick:()=>{if(round.main)document.getElementById("restartModal").hidden=false;else window.scrollTo({top:0,behavior:"smooth"});}},round.main?"Lernkontrolle neu starten":"Nach oben")));
+  if(round.main&&!replaying)showTab("eval");
+  round.actions.append(ev);
+  if(!replaying)ev.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ================= ZUSATZAUFGABEN ================= */
+function pick(type,pool,n,filter){
+  let cand=pool.filter(d=>!used[type].has(keyOf(type,d))&&(!filter||filter(d)));
+  if(cand.length<n){const extra=shuffle(pool.filter(d=>(!filter||filter(d))&&!cand.includes(d)),Math.random);cand=cand.concat(extra);}
+  const out=shuffle(cand,Math.random).slice(0,n);markUsed(type,out);return out;
+}
+function pickText(type,list){let c=list.filter(t=>!used[type].has(t.id));if(!c.length)c=list;const t=c[Math.floor(Math.random()*c.length)];used[type].add(t.id);return t;}
+function pickArticles(){ /* ausgewogen, damit Durchklicken nicht reicht */
+  const all=ARTICLE_POOL.concat(ARTICLE_MAIN),one=x=>d=>d.a.length===1&&d.a[0]===x;
+  return shuffle([...pick("article",all,2,one("die")),...pick("article",all,2,one("das")),...pick("article",all,1,one("der")),...pick("article",all,1,d=>d.a.length>1)],Math.random);}
+function startTraining(faulty,set,key){
+  const blocks=[];
+  faulty.forEach(b=>{
+    const bad=b.items?b.items.filter(i=>!i.first&&set.includes(i.lz)):[];
+    if(b.items?!bad.length:!set.includes(b.lz))return;
+    const n=Math.min(5,Math.max(3,bad.length+1));
+    switch(b.type){
+      case"cloud":{const all=[...CLOUD_MAIN.nouns,...CLOUD_POOL.nouns];const oth=[...CLOUD_MAIN.others,...CLOUD_POOL.others];
+        let ns=all.filter(x=>!used.cloud.has(x[0]));if(ns.length<8)ns=all;let os=oth.filter(x=>!used.cloud.has(x));if(os.length<8)os=oth;
+        ns=shuffle(ns,Math.random).slice(0,8);os=shuffle(os,Math.random).slice(0,8);ns.forEach(x=>used.cloud.add(x[0]));os.forEach(x=>used.cloud.add(x));
+        blocks.push(makeBlock("cloud",{words:shuffle([...ns.map(x=>({w:x[0],noun:true,k:x[1]})),...os.map(w=>({w,noun:false}))],Math.random),seed:Math.floor(Math.random()*1e6)}));break;}
+      case"caps":blocks.push(makeBlock("caps",pickText("caps",CAPS_TEXTS)));break;
+      case"mark2":blocks.push(makeBlock("mark2",pickText("mark2",MARK2_TEXTS)));break;
+      case"derive":blocks.push(makeBlock("derive",pick("derive",DERIVE_POOL.concat(DERIVE_MAIN),n)));break;
+      case"article":blocks.push(makeBlock("article",pickArticles()));break;
+      case"gap":blocks.push(makeBlock("gap",pick("gap",GAP_POOL.concat(GAP_MAIN),n)));break;
+      case"genus":blocks.push(makeBlock("genus",pick("genus",GENUS_POOL.concat(GENUS_MAIN),n)));break;
+      case"meaning":blocks.push(makeBlock("meaning",pick("meaning",MEANING_POOL.concat(MEANING_MAIN),Math.min(5,n))));break;
+      case"zahl":blocks.push(makeBlock("zahl",pick("zahl",ZAHL_POOL.concat(ZAHL_MAIN),n)));break;
+      case"plural":{const all=PLURAL_POOL.concat(PLURAL_MAIN);
+        const w9=bad.some(i=>i.lz===9),w8=bad.some(i=>i.lz===8);
+        let list=[];if(w8)list=list.concat(pick("plural",all,w9?3:4,d=>!d.none));if(w9)list=list.concat(pick("plural",all,w8?2:3,d=>d.none));
+        blocks.push(makeBlock("plural",shuffle(list,Math.random)));break;}
+      case"fall":blocks.push(makeBlock("fall",pick("fall",FALL_POOL.concat(FALL_MAIN),n+1)));break;
+      case"form":blocks.push(makeBlock("form",pick("form",FORM_POOL.concat(FORM_MAIN),n)));break;
+      case"dekl":blocks.push(makeBlock("dekl",pick("dekl",DEKL_POOL.concat(DEKL_MAIN),Math.min(4,n))));break;
+      case"fix":blocks.push(makeBlock("fix",pick("fix",FIX_POOL.concat(FIX_MAIN),n)));break;
+    }
+  });
+  addTrainingRound(blocks.map(b=>({type:b.type,data:b.data})),key);
+}
+function addTrainingRound(specs,key){
+  logA({t:"t",key,specs:JSON.parse(JSON.stringify(specs))});
+  const blocks=specs.map(s=>{
+    if(s.type==="cloud")s.data.words.forEach(w=>used.cloud.add(w.w));
+    else if(s.type==="caps"||s.type==="mark2")used[s.type].add(s.data.id);
+    else markUsed(s.type,s.data);
+    return makeBlock(s.type,s.data);});
+  document.querySelectorAll("[data-train]").forEach(x=>{if(x.dataset.train===key)x.disabled=true;});
+  const idx=rounds.length;
+  const round={id:"t"+idx,title:"Übungsrunde "+idx,sub:"Neue Aufgaben zu den Lernzielen, bei denen du Fehler gemacht hast. Es gelten dieselben Regeln: Tipp nach dem 1. Fehler, Lösung nach dem 2. Fehler.",blocks,evaluated:false,main:false};
+  rounds.push(round);
+  tabBtns.train.hidden=false;
+  const elR=renderRound(round);
+  if(!replaying){showTab("train");elR.scrollIntoView({behavior:"smooth",block:"start"});}
+  updateProgress();
+}
+
+function restart(){
+  LOG.length=0;dirty=false;
+  Object.values(used).forEach(s=>s.clear());rounds.length=0;blockCounter=0;
+  ["A","B","C","D","eval","train"].forEach(k=>panels[k].body.innerHTML="");tabBtns.train.hidden=true;
+  const m=buildMain();rounds.push(m);renderRound(m);
+  updateProgress();showTab("start");
+}
+
+/* ================= PDF ================= */
+const WID={"r":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],"b":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]};
+const WINANSI={"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151};
+function enc(s){let o=[];for(const ch of s){const c=ch.codePointAt(0);if(c<128||(c>=160&&c<=255))o.push(c);else if(WINANSI[ch])o.push(WINANSI[ch]);else if(c===0x2192)o.push(45,62);else o.push(63);}return o;}
+function tw(s,font,size){const w=font==="B"?WID.b:WID.r;let t=0;for(const c of enc(s))t+=(w[c]||556);return t*size/1000;}
+function pdfStr(s){return "("+enc(s).map(c=>c===40||c===41||c===92?"\\"+String.fromCharCode(c):c<32||c>126?"\\"+c.toString(8).padStart(3,"0"):String.fromCharCode(c)).join("")+")";}
+
+function PDFDoc(){
+  const W=595.28,H=841.89,ML=56,MR=56,MT=56,MB=64;
+  const pages=[];let cur=null;const doc={W,H,ML,MR,cw:W-ML-MR,y:MT};
+  const F={R:"/F1",B:"/F2",I:"/F3"};
+  doc.newPage=function(){cur=[];pages.push(cur);doc.y=MT;};
+  doc.color=function(r,g,b){return r+" "+g+" "+b;};
+  doc.text=function(x,y,s,font="R",size=11,col="0 0 0"){cur.push("BT "+col+" rg "+F[font]+" "+size+" Tf 1 0 0 1 "+x.toFixed(2)+" "+(H-y).toFixed(2)+" Tm "+pdfStr(s)+" Tj ET");};
+  doc.line=function(x1,y1,x2,y2,w=0.6,col="0.55 0.55 0.55",dash){cur.push("q "+col+" RG "+w+" w "+(dash?"[2 2] 0 d ":"")+x1.toFixed(2)+" "+(H-y1).toFixed(2)+" m "+x2.toFixed(2)+" "+(H-y2).toFixed(2)+" l S Q");};
+  doc.rect=function(x,y,w,h,fill,stroke,lw=0.6){cur.push("q "+(fill?fill+" rg ":"")+(stroke?stroke+" RG "+lw+" w ":"")+x.toFixed(2)+" "+(H-y-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re "+(fill&&stroke?"B":fill?"f":"S")+" Q");};
+  /* Name und Klasse: lange Texte kleiner, Zeichen ausserhalb der PDF-Standardschrift (ć, š, ł …) als Bild */
+  const images=[];
+  doc.anyText=function(x,y,s,size,maxW){
+    const std=[...s].every(ch=>{const c=ch.codePointAt(0);return c<128||(c>=160&&c<=255)||WINANSI[ch];});
+    if(std){const w=tw(s,"R",size);if(w>maxW)size=size*maxW/w;doc.text(x,y,s,"R",size);return;}
+    const S=6,cv=document.createElement("canvas");let g=cv.getContext("2d");const font=px=>px+"px Helvetica,Arial,sans-serif";
+    g.font=font(size*S);let w=g.measureText(s).width/S;if(w>maxW){size=size*maxW/w;w=maxW;}
+    cv.width=Math.ceil(w*S)+4;cv.height=Math.ceil(size*1.5*S);g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.fillStyle="#000";g.font=font(size*S);g.textBaseline="alphabetic";g.fillText(s,0,size*1.1*S);
+    const px=g.getImageData(0,0,cv.width,cv.height).data;let raw="";for(let i=0;i<px.length;i+=4)raw+=String.fromCharCode(px[i]);
+    const id="Im"+(images.length+1);images.push({id,w:cv.width,h:cv.height,raw});
+    const pw=cv.width/S,ph=cv.height/S,top=y-size*1.1;
+    cur.push("q "+pw.toFixed(2)+" 0 0 "+ph.toFixed(2)+" "+x.toFixed(2)+" "+(H-top-ph).toFixed(2)+" cm /"+id+" Do Q");};
+  doc.need=function(h){if(doc.y+h>H-MB)doc.newPage();};
+  /* Rich-Text: segs=[{t,font,u}] ; Fliesstext mit Umbruch */
+  doc.wrap=function(segs,maxW,size){
+    const words=[];let spBefore=false;
+    segs.forEach(sg=>sg.t.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){spBefore=true;return;}words.push({t:p,font:sg.font||"R",u:sg.u,sp:spBefore});spBefore=false;}));
+    const lines=[];let line=[],w=0;const spW=tw(" ","R",size);
+    words.forEach(wd=>{const ww=tw(wd.t,wd.font,size);let g=line.length&&wd.sp?spW:0;
+      if(line.length&&w+g+ww>maxW){lines.push(line);line=[];w=0;g=0;}
+      line.push(Object.assign({},wd,{x:w+g}));w+=g+ww;});
+    if(line.length)lines.push(line);return lines;};
+  doc.para=function(segs,{x=ML,maxW=doc.cw,size=11,lh=null,col="0 0 0"}={}){lh=lh||size*1.45;const lines=doc.wrap(typeof segs==="string"?[{t:segs}]:segs,maxW,size);
+    lines.forEach(l=>{doc.need(lh);const by=doc.y+size;l.forEach((wd,j)=>{doc.text(x+wd.x,by,wd.t,wd.font,size,col);if(wd.u){const nx=l[j+1]&&l[j+1].u?x+l[j+1].x:x+wd.x+tw(wd.t,wd.font,size);doc.line(x+wd.x,by+1.8,nx,by+1.8,0.8,"0 0 0");}});doc.y+=lh;});};
+  doc.build=function(footer){
+    const objs=[];const add=s=>{objs.push(s);return objs.length;};
+    const cat=add(null),pgs=add(null);
+    const f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    const f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    const f3=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>");
+    const xo=images.map(im=>"/"+im.id+" "+add("<< /Type /XObject /Subtype /Image /Width "+im.w+" /Height "+im.h+" /ColorSpace /DeviceGray /BitsPerComponent 8 /Length "+im.raw.length+" >>\nstream\n"+im.raw+"\nendstream")+" 0 R").join(" ");
+    const kids=[];
+    pages.forEach((p,i)=>{cur=p;footer&&footer(i+1,pages.length);const content=p.join("\n");
+      const c=add("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+      kids.push(add("<< /Type /Page /Parent "+pgs+" 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 "+f1+" 0 R /F2 "+f2+" 0 R /F3 "+f3+" 0 R >>"+(xo?" /XObject << "+xo+" >>":"")+" >> /Contents "+c+" 0 R >>"));});
+    objs[cat-1]="<< /Type /Catalog /Pages "+pgs+" 0 R >>";
+    objs[pgs-1]="<< /Type /Pages /Kids ["+kids.map(k=>k+" 0 R").join(" ")+"] /Count "+kids.length+" >>";
+    let out="%PDF-1.4\n%âãÏÓ\n";const offs=[];
+    objs.forEach((o,i)=>{offs.push(out.length);out+=(i+1)+" 0 obj\n"+o+"\nendobj\n";});
+    const xref=out.length;out+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n"+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("");
+    out+="trailer\n<< /Size "+(objs.length+1)+" /Root "+cat+" 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+    const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return bytes;};
+  doc.newPage();
+  return doc;
+}
+function richSegs(s,font="R"){return s.split(/(\[\[.*?\]\])/).filter(Boolean).map(p=>{const m=p.match(/^\[\[(.*)\]\]$/);return m?{t:m[1],font:"B",u:true}:{t:p,font};});}
+
+function makePdf(withSol,withName){
+  const main=rounds[0];const d=PDFDoc();const {ML,cw}=d;
+  const brand="0.114 0.361 0.388",grey="0.35 0.38 0.42",light="0.93 0.96 0.95";
+  const name=withName?norm(document.getElementById("fName").value):"",klasse=withName?norm(document.getElementById("fClass").value):"";
+  // Kopf
+  d.text(ML,d.y+20,"Formative Lernkontrolle: Nomen","B",20,brand);d.y+=34;
+  d.para("Diese Lernkontrolle zeigt dir, wo du stehst. Sie zählt nicht für die Note.",{size:10,col:grey});
+  d.y+=6;
+  const fy=d.y+14;
+  d.text(ML,fy,"Name:","B",11);if(name)d.anyText(ML+40,fy-2,name,11,206);d.line(ML+38,fy+2,ML+250,fy+2);
+  d.text(ML+270,fy,"Klasse:","B",11);if(klasse)d.anyText(ML+318,fy-2,klasse,11,70);d.line(ML+314,fy+2,ML+390,fy+2);
+  d.text(ML+405,fy,"Datum:","B",11);d.line(ML+447,fy+2,ML+cw,fy+2);d.y+=30;
+  let lastArea=null;
+  main.blocks.forEach(b=>{
+    const T=TYPES[b.type];
+    if(T.area!==lastArea){d.need(170);d.y+=6;d.text(ML,d.y+12,AREAS[T.area].toUpperCase(),"B",9,brand);d.line(ML,d.y+16,ML+cw,d.y+16,1.2,brand);d.y+=26;lastArea=T.area;}
+    d.need({gap:250,fix:380}[b.type]||110);
+    const max=blockMax(b);
+    d.text(ML,d.y+13,"Aufgabe "+b.num+": "+T.title,"B",13);
+    const ptxt="____ / "+max+" P.";d.text(ML+cw-tw(ptxt,"R",10),d.y+13,ptxt,"R",10,grey);d.y+=22;
+    // Lernziel-Box
+    const lzText="Lernziel "+b.lz+": "+LZ[b.lz].text+(b.type==="plural"?" / Lernziel 9: "+LZ[9].text:"");
+    const lzLines=d.wrap([{t:lzText,font:"I"}],cw-20,9.5);const bh=lzLines.length*13+10;
+    d.rect(ML,d.y,cw,bh,light,null);d.rect(ML,d.y,3,bh,brand,null);
+    const y0=d.y;d.y+=5;d.para([{t:lzText,font:"I"}],{x:ML+12,maxW:cw-20,size:9.5,lh:13,col:"0.15 0.25 0.27"});d.y=y0+bh+8;
+    d.para(T.pdf,{size:10.5});d.y+=6;
+    pdfBlock(d,b);
+    d.y+=12;
+  });
+  // Selbsteinschätzung
+  d.need(640);d.y+=8;
+  d.text(ML,d.y+14,"Selbsteinschätzung","B",14,brand);d.y+=24;
+  d.para("Zähle deine Punkte pro Lernziel zusammen und kreuze an, wo du stehst.",{size:10,col:grey});d.y+=4;
+  const maxBy={};main.blocks.forEach(b=>{if(b.items)b.items.forEach(i=>maxBy[i.lz]=(maxBy[i.lz]||0)+1);else maxBy[b.lz]=(maxBy[b.lz]||0)+blockMax(b);});
+  const cols=[cw-4*56-46-44,46,44,56,56,56,56];
+  const tasksBy={};main.blocks.forEach(b=>{(b.items?[...new Set(b.items.map(i=>i.lz))]:[b.lz]).forEach(l=>(tasksBy[l]=tasksBy[l]||[]).push(b.num));});
+  const hdr=["Lernziel","Aufgabe","Punkte","nicht erreicht","erreicht","gut erreicht","sehr gut"];
+  const drawRow=(cells,h,bold,fill)=>{d.need(h);let x=ML;cells.forEach((c,i)=>{if(fill)d.rect(x,d.y,cols[i],h,fill,null);d.rect(x,d.y,cols[i],h,null,"0.6 0.6 0.6",0.5);
+      if(Array.isArray(c)){let yy=d.y+11;c.forEach(t=>{d.text(x+4,yy,t,bold?"B":"R",i===0?8.5:8);yy+=10.5;});}
+      else{d.text(x+4,d.y+12,c,bold?"B":"R",8);}x+=cols[i];});d.y+=h;};
+  drawRow(hdr,18,true,light);
+  Object.keys(maxBy).sort((a,b)=>a-b).forEach(k=>{const mx=maxBy[k];const t=thresholds(mx);
+    const r=(a,b)=>a>=b?fmt(b):fmt(a)+" – "+fmt(b);
+    const lines=d.wrap([{t:"LZ "+k+": "+LZ[k].text}],cols[0]-8,8.5).map(l=>l.map(w=>w.t).join(" "));
+    const h=Math.max(28,lines.length*10.5+8);
+    drawRow([lines,tasksBy[k].join(", "),"___ / "+mx,r(0,t[0]-0.5),r(t[0],t[1]-0.5),r(t[1],t[2]-0.5),r(t[2],mx)],h,false,null);
+  });
+  const pb=main.blocks.find(b=>b.type==="plural");const n9=pb.items.map((i,k)=>i.lz===9?k+1:0).filter(Boolean);
+  d.y+=8;d.para("Aufgabe "+pb.num+": Nummer "+listJoin(n9.map(String))+" zählen zu Lernziel 9, alle anderen zu Lernziel 8.",{size:9.5,col:"0.15 0.25 0.27"});
+  if(withSol)pdfSolutions(d,main);
+  return d.build((p,n)=>{const s="Formative Lernkontrolle Nomen  ·  Seite "+p+" von "+n;d.text(d.W/2-tw(s,"R",8.5)/2,d.H-30,s,"R",8.5,"0.5 0.5 0.5");});
+}
+function pdfBlock(d,b){
+  const {ML,cw}=d;
+  if(b.type==="cloud"){
+    const words=b.data.words;const rows=[];let row=[],w=0;const gap=18;
+    words.forEach(x=>{const sz=Math.round(10+(x.size-1)*14);const ww=tw(x.w,"B",sz);if(row.length&&w+gap+ww>cw-30){rows.push({row,w});row=[];w=0;}row.push({x,sz,ww});w+=(row.length>1?gap:0)+ww;});
+    if(row.length)rows.push({row,w});
+    const h=rows.length*30+16;d.need(h);d.rect(ML,d.y,cw,h,"0.985 0.98 0.97","0.7 0.7 0.7",0.6);
+    let y=d.y+30;const cols=["0.114 0.361 0.388","0.478 0.243 0.396","0.184 0.435 0.624","0.541 0.353 0","0.243 0.31 0.627","0.302 0.42 0.184"];
+    rows.forEach((r,ri)=>{let x=ML+(cw-r.w)/2;r.row.forEach((it,i)=>{d.text(x,y,it.x.w,"B",it.sz,cols[(i+ri*2)%cols.length]);x+=it.ww+gap;});y+=30;});
+    d.y+=h+4;return;
+  }
+  if(b.type==="caps"||b.type==="mark2"){
+    const isCaps=b.type==="caps";const toks=isCaps?parseCaps(b.data.text):parseMark2(b.data.text);
+    const txt=toks.map(t=>t.plain!==undefined?t.plain:t.pre+(isCaps&&t.target?lowerFirst(t.word):t.word)+t.post).join(" ");
+    if(b.data.title){d.need(20);d.text(ML,d.y+13,b.data.title,"B",12);d.y+=20;}
+    d.para(txt,{size:11.5,lh:22});
+    if(!isCaps){d.y+=4;d.need(16);d.rect(ML,d.y+2,14,10,"1 0.89 0.43","0.5 0.5 0.5",0.4);d.text(ML+20,d.y+11,"gelb = nur Plural","R",9.5);d.rect(ML+130,d.y+2,14,10,"0.62 0.88 0.66","0.5 0.5 0.5",0.4);d.text(ML+150,d.y+11,"grün = nur Singular","R",9.5);d.y+=16;}
+    return;
+  }
+  if(b.type==="derive"){
+    const half=cw/2;b.items.forEach((it,i)=>{const col=i%2;if(col===0)d.need(24);const x=ML+col*half;
+      d.text(x,d.y+14,(i+1)+"","B",10.5,"0.4 0.4 0.4");d.text(x+18,d.y+14,it.d.w,"R",11);d.line(x+100,d.y+16,x+half-14,d.y+16);if(col===1||i===b.items.length-1)d.y+=26;});return;
+  }
+  if(b.type==="article"){
+    const third=cw/3;b.items.forEach((it,i)=>{const col=i%3;if(col===0)d.need(24);const x=ML+col*third;
+      d.line(x,d.y+16,x+50,d.y+16);d.text(x+56,d.y+14,it.d.w,"R",11);if(col===2||i===b.items.length-1)d.y+=26;});return;
+  }
+  if(b.type==="gap"){
+    b.items.forEach((it,i)=>{d.need(24);d.text(ML,d.y+11,(i+1)+".","B",10.5,"0.4 0.4 0.4");const y0=d.y;d.para(it.d.s.replace("___","__________"),{x:ML+20,maxW:cw-20,size:11,lh:20});d.y+=4;});return;
+  }
+  if(b.type==="genus"){
+    const lineX=ML+cw-120;b.items.forEach((it,i)=>{d.need(24);const y0=d.y;d.text(ML,d.y+9,(i+1)+".","B",10.5,"0.4 0.4 0.4");
+      d.y-=2;d.para(richSegs(it.d.s),{x:ML+20,maxW:lineX-ML-30,size:11,lh:18});const yE=d.y;d.line(lineX,y0+16,ML+cw,y0+16);d.y=Math.max(yE,y0+22)+4;});return;
+  }
+  if(b.type==="meaning"){
+    b.items.forEach((it,i)=>{d.need(58);d.text(ML,d.y+14,(i+1)+".","B",10.5,"0.4 0.4 0.4");d.text(ML+20,d.y+14,it.d.n,"B",11);
+      d.line(ML+110,d.y+16,ML+cw,d.y+16);d.line(ML+20,d.y+40,ML+cw,d.y+40);d.y+=50;});return;
+  }
+  if(b.type==="zahl"){
+    const bx=ML+cw-150;b.items.forEach((it,i)=>{d.need(24);const y0=d.y;d.text(ML,d.y+9,(i+1)+".","B",10.5,"0.4 0.4 0.4");
+      d.y-=2;d.para(richSegs(it.d.s),{x:ML+20,maxW:bx-ML-30,size:11,lh:18});const yE=d.y;
+      d.rect(bx,y0+5,10,10,null,"0.2 0.2 0.2",0.7);d.text(bx+15,y0+14,"Singular","R",10.5);d.rect(bx+75,y0+5,10,10,null,"0.2 0.2 0.2",0.7);d.text(bx+90,y0+14,"Plural","R",10.5);
+      d.y=Math.max(yE,y0+22)+4;});return;
+  }
+  if(b.type==="fall"){
+    const lineX=ML+cw-110;b.items.forEach((it,i)=>{d.need(24);const y0=d.y;d.text(ML,d.y+9,(i+1)+".","B",10.5,"0.4 0.4 0.4");
+      d.y-=2;d.para(richSegs(it.d.s),{x:ML+20,maxW:lineX-ML-30,size:11,lh:18});const yE=d.y;d.line(lineX,y0+16,ML+cw,y0+16);d.y=Math.max(yE,y0+22)+4;});return;
+  }
+  if(b.type==="form"){
+    b.items.forEach((it,i)=>{d.need(26);d.text(ML,d.y+11,(i+1)+".","B",10.5,"0.4 0.4 0.4");
+      d.para([{t:"("+it.d.w+") ",font:"B"},{t:it.d.s.replace("___","____________________")}],{x:ML+20,maxW:cw-20,size:11,lh:20});d.y+=6;});return;
+  }
+  if(b.type==="fix"){
+    b.items.forEach((it,i)=>{d.need(44);d.text(ML,d.y+9,(i+1)+".","B",10.5,"0.4 0.4 0.4");
+      d.y-=2;d.para(plain(it.d.s),{x:ML+20,maxW:cw-20,size:11,lh:18});
+      d.text(ML+20,d.y+14,"Richtig:","R",10,"0.35 0.38 0.42");d.line(ML+66,d.y+16,ML+cw-150,d.y+16);d.y+=26;});return;
+  }
+  if(b.type==="dekl"){
+    const cols=["Nominativ","Genitiv","Dativ","Akkusativ"],cwid=cw/4;d.need(22);
+    cols.forEach((c,i)=>d.text(ML+i*cwid,d.y+12,c,"B",10,"0.35 0.38 0.42"));d.y+=20;
+    b.items.forEach(it=>{d.need(26);d.text(ML,d.y+14,it.d.n,"R",11);for(let i=1;i<4;i++)d.line(ML+i*cwid,d.y+16,ML+(i+1)*cwid-12,d.y+16);d.y+=27;});return;
+  }
+  if(b.type==="plural"){
+    const c1=180;d.need(20);d.text(ML+18,d.y+12,"Singular","B",10,"0.35 0.38 0.42");d.text(ML+18+c1,d.y+12,"Plural","B",10,"0.35 0.38 0.42");d.y+=18;
+    b.items.forEach((it,i)=>{d.need(24);d.text(ML,d.y+14,(i+1)+"","B",10.5,"0.4 0.4 0.4");d.text(ML+18,d.y+14,it.d.sg,"R",11);d.line(ML+18+c1,d.y+16,ML+cw,d.y+16);d.y+=25;});return;
+  }
+}
+function pdfSolutions(d,main){
+  const {ML,cw}=d;d.newPage();
+  d.text(ML,d.y+18,"Lösungen","B",18,"0.114 0.361 0.388");d.y+=30;
+  d.para("Vergleiche deine Antworten. Andere Lösungen sind manchmal auch möglich – frag im Zweifel nach.",{size:10,col:"0.35 0.38 0.42"});d.y+=6;
+  main.blocks.forEach(b=>{
+    d.need(50);d.text(ML,d.y+13,"Aufgabe "+b.num+": "+TYPES[b.type].title,"B",12);d.y+=20;
+    const P=(s,o)=>d.para(s,Object.assign({size:10.5,lh:15},o||{}));
+    if(b.type==="cloud")P("Nomen: "+b.data.words.filter(w=>w.noun).map(w=>w.w).join(", "));
+    else if(b.type==="caps"){const toks=parseCaps(b.data.text);P(toks.map(t=>t.plain!==undefined?t.plain:t.pre+t.word+t.post).join(" "),{lh:16});P("Grossgeschrieben werden: "+toks.filter(t=>t.target).map(t=>t.word).join(", "),{size:9.5,col:"0.35 0.38 0.42"});}
+    else if(b.type==="mark2"){const toks=parseMark2(b.data.text);P("Nur Plural (gelb): "+[...new Set(toks.filter(t=>t.tag==="P").map(t=>t.word))].join(", "));P("Nur Singular (grün): "+[...new Set(toks.filter(t=>t.tag==="S").map(t=>t.word))].join(", "));}
+    else b.items.forEach((it,i)=>{const x=it.d;let s;
+      switch(b.type){case"derive":s=x.w+" → "+x.a.join(" / ");break;case"article":s=x.a.join(" / ")+" "+x.w+(x.n?" ("+x.n+")":"");break;
+        case"gap":s=x.s.replace("___",x.a)+"  ("+x.n+" = "+x.m+")";break;case"genus":s=plain(x.s)+"  →  "+x.a+" ("+x.sg+")";break;
+        case"meaning":s=x.n+": "+x.o[0]+". Beispiel: "+x.ex;break;case"zahl":s=plain(x.s)+"  →  "+x.a;break;
+        case"plural":s=x.sg+" → "+(x.none?"– (kein Plural)":x.a.join(" / "));break;
+        case"fall":s=plain(x.s)+"  →  "+x.a+" ("+x.q+")";break;
+        case"form":s=x.s.replace("___",x.a.join(" / "))+"  ("+x.w+")"+(x.altN?"  "+x.altN:"");break;
+        case"dekl":s=x.n+" – "+x.g.join("/")+" – "+x.d.join("/")+" – "+x.a.join("/");break;
+        case"fix":s=plain(x.s)+"  →  "+x.a.join(" / ");break;}
+      d.para([{t:(i+1)+". ",font:"B"},{t:s}],{size:10.5,lh:15});});
+    d.y+=8;
+  });
+}
+
+/* Download: im Claude-Artefakt über die Download-Funktion, sonst normaler Browser-Download */
+let dlPromise=null;
+function getDownloads(){if(!dlPromise){dlPromise=(async()=>{try{if(window.claude&&typeof window.claude.use==="function")return await window.claude.use("downloads");}catch(e){}return null;})();}return dlPromise;}
+getDownloads();
+async function deliver(bytes,filename,statusEl,mime){
+  const blob=new Blob([bytes],{type:mime||"application/pdf"});
+  const dl=await Promise.race([getDownloads(),new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(dl){try{await dl.save({filename,data:blob});statusEl.textContent="Das PDF wurde gespeichert.";return;}catch(e){if(e&&e.code==="declined"){statusEl.textContent="Speichern abgebrochen.";return;}}}
+  const url=URL.createObjectURL(blob);
+  const a=el("a",{href:url,download:filename});document.body.append(a);a.click();a.remove();
+  statusEl.innerHTML="";statusEl.append(mime?"Die Datei wird heruntergeladen. ":"Das PDF wird heruntergeladen. Falls nichts passiert: ",mime?"":el("a",{href:url,target:"_blank",rel:"noopener"},"PDF öffnen"));
+  return true;
+}
+
+/* ================= SPEICHERN & LADEN ================= */
+const APP_ID="nomen-lernkontrolle",APP_VERSION=4;
+let toastTimer=null;
+function toast(msg){const t=document.getElementById("toast");t.innerHTML="";if(typeof msg==="string")t.textContent=msg;else t.append(msg);t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),5000);}
+function itemBoxes(b){return b.card.querySelectorAll(".item");}
+function collectState(){
+  const drafts=[];
+  rounds.forEach((R,ri)=>R.blocks.forEach((b,bi)=>{
+    if(b.items){b.items.forEach((it,i)=>{const box=itemBoxes(b)[i];if(!box)return;
+      const v=[...box.querySelectorAll("select.ans,input.ans,textarea.ans")].map(x=>x.value);if(v.some(x=>x))drafts.push({r:ri,b:bi,i,v});});}
+    else if(!b.st.done&&b.getMarks){const m=b.getMarks();if(m.some(x=>x))drafts.push({r:ri,b:bi,m});}
+  }));
+  return {app:APP_ID,version:APP_VERSION,saved:new Date().toISOString(),
+    name:document.getElementById("fName").value,klasse:document.getElementById("fClass").value,log:LOG.slice(),drafts};
+}
+async function saveState(){
+  const st=collectState();
+  const nm=norm(st.name).replace(/[^\p{L}\p{M}\p{N}-]+/gu,"_");
+  const d=new Date(),pad=n=>String(n).padStart(2,"0");
+  const fn="Nomen_Lernkontrolle"+(nm?"_"+nm:"")+"_"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"_"+pad(d.getHours())+"-"+pad(d.getMinutes())+".json";
+  const statusEl=el("span");
+  try{await deliver(new TextEncoder().encode(JSON.stringify(st)),fn,statusEl,"application/json");
+    if(/abgebrochen/.test(statusEl.textContent)){toast("Speichern abgebrochen.");return;}
+    dirty=false;toast("Dein Stand wurde gespeichert ("+fn+"). Bewahre die Datei gut auf.");}
+  catch(e){console.error(e);toast("Speichern hat nicht geklappt.");}
+}
+function applyState(st){
+  restart();
+  document.getElementById("fName").value=st.name||"";document.getElementById("fClass").value=st.klasse||"";
+  let fails=0;replaying=true;
+  const old=(st.version||1)<4;
+  if(old){ /* Vor Version 4: Aufgaben 4 und 14 sowie ein Satz in Aufgabe 13 waren anders, 12 und 13 vertauscht */
+    const map=e=>{if(e.r!==0)return null;if(e.b===3||e.b===13||(e.b===11&&e.i===5))return null;return Object.assign({},e,{b:e.b===11?12:e.b===12?11:e.b});};
+    const L=st.log||[];const cut=L.findIndex(e=>e.t==="e"&&e.r===0);
+    st.log=(cut>=0?L.slice(0,cut):L).map(map).filter(Boolean);st.drafts=(st.drafts||[]).map(map).filter(Boolean);}
+  try{
+    (st.log||[]).forEach(e=>{try{
+      const R=rounds[e.r];
+      if(e.t==="t"){addTrainingRound(e.specs,e.key);}
+      else if(e.t==="e"){evaluate(R);}
+      else if(e.t==="k"){const b=R.blocks[e.b];b.setMarks(e.m);b.card.querySelector(".block-actions .btn").click();}
+      else if(e.t==="l"){itemBoxes(R.blocks[e.b])[e.i].querySelector('.tw[data-k="'+e.k+'"]').click();}
+      else if(e.t==="s"){R.blocks[e.b].items[e.i].self(e.v);}
+      else{const b=R.blocks[e.b];const box=itemBoxes(b)[e.i];
+        if(e.t==="c"){const ta=box.querySelector("textarea");if(ta){ta.value=e.s||"";ta.dispatchEvent(new Event("input"));}
+          const bt=[...box.querySelectorAll(".opt")].find(x=>x.textContent===e.v);if(!bt)throw 0;bt.click();}
+        else if(e.t==="x"){const f=box.querySelectorAll("select.ans,input.ans");e.v.forEach((v,k)=>{if(f[k])f[k].value=v;});box.querySelector("button.btn").click();}
+      }
+      LOG.push(e);
+    }catch(err){fails++;}});
+    (st.drafts||[]).forEach(dr=>{try{const b=rounds[dr.r].blocks[dr.b];
+      if(dr.m)b.setMarks(dr.m);
+      else{const f=itemBoxes(b)[dr.i].querySelectorAll("select.ans,input.ans,textarea.ans");dr.v.forEach((v,k)=>{if(f[k]){f[k].value=v;f[k].dispatchEvent(new Event("input"));}});}
+    }catch(err){fails++;}});
+  }finally{replaying=false;}
+  dirty=false;updateProgress();
+  const when=st.saved?new Date(st.saved).toLocaleString("de-CH",{dateStyle:"medium",timeStyle:"short"}):"";
+  toast(old?"Dein Stand wurde geladen. Die Lernkontrolle wurde inzwischen überarbeitet: Löse die Aufgaben 4 und 14 und Satz 6 in Aufgabe 13 nochmals.":fails?"Stand geladen, aber "+fails+" Eingaben konnten nicht wiederhergestellt werden.":"Dein Stand"+(when?" vom "+when:"")+" wurde geladen. Du kannst weiterarbeiten.");
+  const last=rounds[rounds.length-1];let tab="start";
+  if(rounds.length>1&&!last.evaluated)tab="train";
+  else if(rounds[0].evaluated)tab=rounds.length>1?"train":"eval";
+  else if((st.log||[]).length||(st.drafts||[]).length){const c=areaCounts();tab=["A","B","C","D"].find(a=>c[a]&&c[a].done<c[a].tot)||"eval";}
+  showTab(tab);
+}
+let pendingState=null;
+function onLoadFile(file){
+  const fr=new FileReader();
+  fr.onload=()=>{let st;
+    try{st=JSON.parse(fr.result);}catch(e){toast("Diese Datei kann nicht gelesen werden. Wähle eine JSON-Datei, die du mit «Speichern» erstellt hast.");return;}
+    if(!st||st.app!==APP_ID||!Array.isArray(st.log)){toast("Diese Datei gehört nicht zu dieser Lernkontrolle.");return;}
+    if(st.version>APP_VERSION){toast("Diese Datei stammt aus einer neueren Version der Lernkontrolle.");return;}
+    const when=st.saved?new Date(st.saved).toLocaleString("de-CH",{dateStyle:"medium",timeStyle:"short"}):"unbekannt";
+    if(LOG.length===0&&!dirty){applyState(st);return;}
+    pendingState=st;
+    document.getElementById("loadInfo").textContent="Gespeichert am "+when+(st.name?" von "+st.name:"")+".";
+    document.getElementById("loadModal").hidden=false;};
+  fr.onerror=()=>toast("Die Datei konnte nicht geöffnet werden.");
+  fr.readAsText(file);
+}
+
+/* ================= START ================= */
+const modal=document.getElementById("pdfModal");
+document.getElementById("pdfBtn").addEventListener("click",()=>{document.getElementById("pdfStatus").textContent="";modal.hidden=false;});
+document.getElementById("pdfCancel").addEventListener("click",()=>{modal.hidden=true;});
+modal.addEventListener("click",e=>{if(e.target===modal)modal.hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.hidden=true;});
+document.getElementById("pdfMake").addEventListener("click",async()=>{
+  const st=document.getElementById("pdfStatus");st.textContent="PDF wird erstellt …";
+  try{const bytes=makePdf(document.getElementById("optSol").checked,document.getElementById("optName").checked);
+    const nm=norm(document.getElementById("fName").value).replace(/[^\p{L}\p{M}\p{N}-]+/gu,"_");
+    await deliver(bytes,"Lernkontrolle_Nomen"+(nm&&document.getElementById("optName").checked?"_"+nm:"")+".pdf",st);}
+  catch(e){console.error(e);st.textContent="Das PDF konnte nicht erstellt werden.";}
+});
+document.getElementById("saveBtn").addEventListener("click",saveState);
+const fileIn=document.getElementById("loadFile");
+document.getElementById("loadBtn").addEventListener("click",()=>{fileIn.value="";fileIn.click();});
+fileIn.addEventListener("change",()=>{if(fileIn.files[0])onLoadFile(fileIn.files[0]);});
+const loadModal=document.getElementById("loadModal");
+document.getElementById("loadCancel").addEventListener("click",()=>{loadModal.hidden=true;pendingState=null;});
+document.getElementById("loadOk").addEventListener("click",()=>{loadModal.hidden=true;if(pendingState){applyState(pendingState);pendingState=null;}});
+const restartModal=document.getElementById("restartModal");
+document.getElementById("restartCancel").addEventListener("click",()=>{restartModal.hidden=true;});
+document.getElementById("restartSave").addEventListener("click",saveState);
+document.getElementById("restartOk").addEventListener("click",()=>{restartModal.hidden=true;restart();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){loadModal.hidden=true;restartModal.hidden=true;}});
+/* Handy: beim Scrollen bleiben nur die Register stehen */
+const topInner=document.querySelector(".top-inner");
+function setHdr(){document.documentElement.style.setProperty("--hdr",topInner.offsetHeight+"px");}
+window.addEventListener("resize",setHdr);setHdr();
+document.addEventListener("input",e=>{if(!replaying&&e.target.id!=="loadFile")dirty=true;});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+buildTabs();
+restart();
+</script>
+</body>
+</html>

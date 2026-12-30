@@ -67,7 +67,12 @@
           }
         },
         "Nomen": {
-          "files": [],
+          "files": [
+            {
+              "name": "1798660683668-Nomen_Repetitionsaufgaben.html",
+              "path": "pages/deutsch/Nomen/1798660683668-Nomen_Repetitionsaufgaben.html"
+            }
+          ],
           "folders": {}
         },
         "Verben Teil 2": {
